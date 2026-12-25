@@ -1,0 +1,7 @@
+# Não levar segredos nem arquivos locais para a imagem
+.git
+.env
+.env.*
+!.env.example
+node_modules
+dist
