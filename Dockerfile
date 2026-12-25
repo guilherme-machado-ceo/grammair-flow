@@ -41,5 +41,8 @@ ENV AWS_LWA_PORT=8000 \
     HOME=/tmp TMPDIR=/tmp MPLCONFIGDIR=/tmp/matplotlib MPLBACKEND=Agg \
     PYTHONUNBUFFERED=1
 
+# Roda sem root (o Lambda já usa um usuário próprio)
+RUN useradd --no-create-home --uid 10001 app
+USER app
 EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
