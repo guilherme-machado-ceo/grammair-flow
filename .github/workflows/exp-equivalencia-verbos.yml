@@ -1,0 +1,24 @@
+name: Experimento - equivalência de verbos (CPU)
+on:
+  push:
+    branches: [exp/equivalencia-verbos]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rodar os modelos que cabem em CPU
+        working-directory: experimentos/equivalencia-verbos
+        run: |
+          python3 -m venv ~/v
+          ~/v/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          ~/v/bin/pip install -q "sentence-transformers>=5,<6" numpy huggingface_hub
+          git clone -q https://github.com/altomar-br/atlantico ~/atlantico
+          git -C ~/atlantico checkout -q 3922fa296384b6ee7f4f36790ceb960cb4f09f57
+          (cd ~/atlantico && cargo build -q --release --lib && cp target/release/libatlantico.so .)
+          ~/v/bin/python -c "from huggingface_hub import snapshot_download as s; import os; s('altomar-br/ambore-1', local_dir=os.path.expanduser('~/ambore-1'))"
+          ~/v/bin/python rodar.py igualdade-do-verbo ambore-1 pititinga-1 me5-small me5-base minilm-l12-multi mpnet-multi bge-m3 bertimbau-juridico-sts qwen3-emb-0.6b qwen3-emb-0.6b-instr
+          echo "===JSON==="; cat resultados.json; echo; echo "===FIM==="
