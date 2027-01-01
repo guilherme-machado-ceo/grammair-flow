@@ -1,0 +1,2443 @@
+{
+ "descricao": "Prova cega do motor do GrammAIr Flow 2.0. Gabarito escrito antes de executar o motor em qualquer frase.",
+ "regras": {
+  "verbo": "Lema do verbo avaliado na frase. Cada item avalia um só verbo.",
+  "participantes": "Conjunto exato de pares caso e núcleo. O núcleo é a palavra principal do participante, em minúsculas, como está no texto. No sujeito oculto de primeira pessoa, o núcleo é \"nós\" ou \"eu\".",
+  "casos": "Seguem a convenção do motor: sujeito da ativa e agente da passiva, NOM; objeto direto e sujeito da passiva, ACU; \"a\" e \"para\", DAT; \"de\", GEN; \"com\" e \"por\", INS; \"em\", \"sobre\" e \"perante\", LOC. Circunstância de tempo não é participante.",
+  "acepcao": "Identificador em sentidos.json, \"ambiguo\" ou null, quando o verbo não está no dicionário de sentidos. Em \"ambiguo\", \"possiveis\" traz o conjunto exato.",
+  "regencia": "null quando não se espera aviso. Um texto curto quando se espera aviso de regência para o verbo.",
+  "acerto": "O item só conta como acerto se verbo, participantes, acepção e regência estiverem todos certos."
+ },
+ "itens": [
+  {
+   "id": "P01",
+   "grupo": "privacidade",
+   "texto": "Coletamos seu endereço de e-mail no momento do cadastro.",
+   "clave": "ciencia.direito",
+   "verbo": "coletar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "endereço"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P02",
+   "grupo": "privacidade",
+   "texto": "O controlador trata os dados pessoais dos titulares para fins de segurança.",
+   "clave": "ciencia.direito",
+   "verbo": "tratar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "controlador"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    }
+   ],
+   "acepcao": "tratar-4",
+   "regencia": null
+  },
+  {
+   "id": "P03",
+   "grupo": "privacidade",
+   "texto": "Seus dados poderão ser transferidos a empresas parceiras.",
+   "clave": "ciencia.direito",
+   "verbo": "transferir",
+   "participantes": [
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "empresas"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P04",
+   "grupo": "privacidade",
+   "texto": "A plataforma armazena os registros de acesso em servidores seguros.",
+   "clave": "ciencia.direito",
+   "verbo": "armazenar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "plataforma"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "registros"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "servidores"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P05",
+   "grupo": "privacidade",
+   "texto": "Você pode revogar o consentimento a qualquer momento.",
+   "clave": "ciencia.direito",
+   "verbo": "revogar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "você"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "consentimento"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P06",
+   "grupo": "privacidade",
+   "texto": "O titular pode solicitar a exclusão de suas informações ao encarregado.",
+   "clave": "ciencia.direito",
+   "verbo": "solicitar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "titular"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "exclusão"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "encarregado"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P07",
+   "grupo": "privacidade",
+   "texto": "Não vendemos suas informações a terceiros.",
+   "clave": "ciencia.direito",
+   "verbo": "vender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "informações"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "terceiros"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P08",
+   "grupo": "privacidade",
+   "texto": "Os cookies são armazenados no seu navegador pelo nosso site.",
+   "clave": "ciencia.direito",
+   "verbo": "armazenar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "site"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "cookies"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "navegador"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P09",
+   "grupo": "privacidade",
+   "texto": "A empresa compartilha dados de navegação com anunciantes.",
+   "clave": "ciencia.direito",
+   "verbo": "compartilhar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "empresa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "anunciantes"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P10",
+   "grupo": "privacidade",
+   "texto": "O encarregado responde às solicitações dos titulares.",
+   "clave": "ciencia.direito",
+   "verbo": "responder",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "encarregado"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "solicitações"
+    }
+   ],
+   "acepcao": "responder-1",
+   "regencia": null,
+   "nota": "Responder a algo é dar resposta; responder por algo é ser responsável. A preposição decide, não a clave."
+  },
+  {
+   "id": "P11",
+   "grupo": "privacidade",
+   "texto": "A empresa responde pelos danos causados aos usuários.",
+   "clave": "ciencia.direito",
+   "verbo": "responder",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "empresa"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "danos"
+    }
+   ],
+   "acepcao": "responder-2",
+   "regencia": null
+  },
+  {
+   "id": "P12",
+   "grupo": "privacidade",
+   "texto": "Ao aceitar estes termos, você adere às regras da comunidade.",
+   "clave": "ciencia.direito",
+   "verbo": "aderir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "você"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "regras"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P13",
+   "grupo": "privacidade",
+   "texto": "O uso do serviço implica a aceitação desta política.",
+   "clave": "ciencia.direito",
+   "verbo": "implicar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "uso"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "aceitação"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P14",
+   "grupo": "privacidade",
+   "texto": "O acesso à conta depende da confirmação do e-mail.",
+   "clave": "ciencia.direito",
+   "verbo": "depender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "acesso"
+    },
+    {
+     "caso": "GEN",
+     "nucleo": "confirmação"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P15",
+   "grupo": "privacidade",
+   "texto": "Utilizamos seus dados para personalizar os anúncios.",
+   "clave": "ciencia.direito",
+   "verbo": "utilizar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P16",
+   "grupo": "privacidade",
+   "texto": "Os dados coletados pelo aplicativo são enviados aos nossos servidores.",
+   "clave": "ciencia.direito",
+   "verbo": "enviar",
+   "participantes": [
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "servidores"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P17",
+   "grupo": "privacidade",
+   "texto": "O sistema valida o cadastro do usuário antes de liberar o acesso.",
+   "clave": "ciencia.direito",
+   "verbo": "validar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "sistema"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "cadastro"
+    }
+   ],
+   "acepcao": "validar-3",
+   "regencia": null
+  },
+  {
+   "id": "P18",
+   "grupo": "privacidade",
+   "texto": "A política de privacidade trata do uso de cookies.",
+   "clave": "ciencia.direito",
+   "verbo": "tratar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "política"
+    },
+    {
+     "caso": "GEN",
+     "nucleo": "uso"
+    }
+   ],
+   "acepcao": "tratar-5",
+   "regencia": null,
+   "nota": "Tratar de um tema, em documento normativo. Não é tratar-4, que pede objeto direto."
+  },
+  {
+   "id": "P19",
+   "grupo": "privacidade",
+   "texto": "Em caso de incidente de segurança, a empresa notificará os titulares afetados.",
+   "clave": "ciencia.direito",
+   "verbo": "notificar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "empresa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "titulares"
+    }
+   ],
+   "acepcao": "notificar-2",
+   "regencia": null
+  },
+  {
+   "id": "P20",
+   "grupo": "privacidade",
+   "texto": "O aplicativo notifica o usuário sobre novas mensagens.",
+   "clave": "ciencia.tecnologia",
+   "verbo": "notificar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "aplicativo"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "usuário"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "mensagens"
+    }
+   ],
+   "acepcao": "notificar-4",
+   "regencia": null
+  },
+  {
+   "id": "P21",
+   "grupo": "privacidade",
+   "texto": "Conservamos os registros de conexão pelo prazo de seis meses.",
+   "clave": "ciencia.direito",
+   "verbo": "conservar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "registros"
+    }
+   ],
+   "acepcao": "conservar-3",
+   "regencia": null
+  },
+  {
+   "id": "P22",
+   "grupo": "privacidade",
+   "texto": "A empresa pode suspender o serviço durante a manutenção.",
+   "clave": "ciencia.direito",
+   "verbo": "suspender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "empresa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "serviço"
+    }
+   ],
+   "acepcao": "suspender-2",
+   "regencia": null
+  },
+  {
+   "id": "P23",
+   "grupo": "privacidade",
+   "texto": "Os usuários devem obedecer as regras de conduta.",
+   "clave": "ciencia.direito",
+   "verbo": "obedecer",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "usuários"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "regras"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "obedece-se a algo"
+  },
+  {
+   "id": "P24",
+   "grupo": "privacidade",
+   "texto": "O operador processa as informações conforme as instruções do controlador.",
+   "clave": "ciencia.direito",
+   "verbo": "processar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "operador"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "informações"
+    }
+   ],
+   "acepcao": "processar-4",
+   "regencia": null
+  },
+  {
+   "id": "P25",
+   "grupo": "privacidade",
+   "texto": "Guardamos o histórico de compras em ambiente protegido.",
+   "clave": "ciencia.direito",
+   "verbo": "guardar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "histórico"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "ambiente"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P26",
+   "grupo": "privacidade",
+   "texto": "A plataforma trata as informações dos visitantes.",
+   "clave": "geral",
+   "verbo": "tratar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "plataforma"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "informações"
+    }
+   ],
+   "acepcao": "ambiguo",
+   "regencia": null,
+   "possiveis": [
+    "tratar-4",
+    "tratar-6"
+   ],
+   "nota": "Sem clave, nada separa a operação com dado pessoal da transformação de dados."
+  },
+  {
+   "id": "P27",
+   "grupo": "privacidade",
+   "texto": "Esta política poderá ser alterada pela empresa a qualquer tempo.",
+   "clave": "ciencia.direito",
+   "verbo": "alterar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "empresa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "política"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null,
+   "nota": "\"A qualquer tempo\" é circunstância de tempo, não participante."
+  },
+  {
+   "id": "P28",
+   "grupo": "privacidade",
+   "texto": "O tratamento consiste na coleta e no armazenamento de dados.",
+   "clave": "ciencia.direito",
+   "verbo": "consistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "tratamento"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "coleta"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "armazenamento"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P29",
+   "grupo": "privacidade",
+   "texto": "Ao navegar no site, você concorda com o uso de cookies.",
+   "clave": "ciencia.direito",
+   "verbo": "concordar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "você"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "uso"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "P30",
+   "grupo": "privacidade",
+   "texto": "A autoridade nacional poderá auditar os sistemas do controlador.",
+   "clave": "ciencia.direito",
+   "verbo": "auditar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "autoridade"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "sistemas"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "J01",
+   "grupo": "juridico",
+   "texto": "O juiz julgou o recurso do Ministério Público.",
+   "clave": "ciencia.direito",
+   "verbo": "julgar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "juiz"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "recurso"
+    }
+   ],
+   "acepcao": "julgar-2",
+   "regencia": null
+  },
+  {
+   "id": "J02",
+   "grupo": "juridico",
+   "texto": "O oficial de justiça citou o réu em sua residência.",
+   "clave": "ciencia.direito",
+   "verbo": "citar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "oficial"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "réu"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "residência"
+    }
+   ],
+   "acepcao": "citar-2",
+   "regencia": null
+  },
+  {
+   "id": "J03",
+   "grupo": "juridico",
+   "texto": "O relator citou um trecho da doutrina em seu voto.",
+   "clave": "ciencia.direito",
+   "verbo": "citar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "relator"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "trecho"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "voto"
+    }
+   ],
+   "acepcao": "citar-1",
+   "regencia": null
+  },
+  {
+   "id": "J04",
+   "grupo": "juridico",
+   "texto": "O tribunal converteu a prisão em medida cautelar.",
+   "clave": "ciencia.direito",
+   "verbo": "converter",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "tribunal"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "prisão"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "medida"
+    }
+   ],
+   "acepcao": "converter-4",
+   "regencia": null
+  },
+  {
+   "id": "J05",
+   "grupo": "juridico",
+   "texto": "O credor executou a dívida perante o juízo competente.",
+   "clave": "ciencia.direito",
+   "verbo": "executar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "credor"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dívida"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "juízo"
+    }
+   ],
+   "acepcao": "executar-3",
+   "regencia": null
+  },
+  {
+   "id": "J06",
+   "grupo": "juridico",
+   "texto": "A sociedade constituiu procurador para o ato.",
+   "clave": "ciencia.direito",
+   "verbo": "constituir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "sociedade"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "procurador"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "ato"
+    }
+   ],
+   "acepcao": "constituir-4",
+   "regencia": null
+  },
+  {
+   "id": "J07",
+   "grupo": "juridico",
+   "texto": "O artigo 18 trata dos direitos do titular.",
+   "clave": "ciencia.direito",
+   "verbo": "tratar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "artigo"
+    },
+    {
+     "caso": "GEN",
+     "nucleo": "direitos"
+    }
+   ],
+   "acepcao": "tratar-5",
+   "regencia": null
+  },
+  {
+   "id": "J08",
+   "grupo": "juridico",
+   "texto": "A hipoteca foi constituída pelo devedor.",
+   "clave": "ciencia.direito",
+   "verbo": "constituir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "devedor"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "hipoteca"
+    }
+   ],
+   "acepcao": "constituir-2",
+   "regencia": null
+  },
+  {
+   "id": "J09",
+   "grupo": "juridico",
+   "texto": "O ministro interpretou a cláusula restritivamente.",
+   "clave": "ciencia.direito",
+   "verbo": "interpretar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "ministro"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "cláusula"
+    }
+   ],
+   "acepcao": "interpretar-3",
+   "regencia": null
+  },
+  {
+   "id": "J10",
+   "grupo": "juridico",
+   "texto": "A lei regula o tratamento de dados pessoais.",
+   "clave": "ciencia.direito",
+   "verbo": "regular",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "lei"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "tratamento"
+    }
+   ],
+   "acepcao": "regular-2",
+   "regencia": null
+  },
+  {
+   "id": "J11",
+   "grupo": "juridico",
+   "texto": "A cessão opera efeitos perante terceiros.",
+   "clave": "ciencia.direito",
+   "verbo": "operar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "cessão"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "efeitos"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "terceiros"
+    }
+   ],
+   "acepcao": "operar-4",
+   "regencia": null
+  },
+  {
+   "id": "J12",
+   "grupo": "juridico",
+   "texto": "O juiz suspendeu o prazo do recurso.",
+   "clave": "ciencia.direito",
+   "verbo": "suspender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "juiz"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "prazo"
+    }
+   ],
+   "acepcao": "suspender-3",
+   "regencia": null
+  },
+  {
+   "id": "J13",
+   "grupo": "juridico",
+   "texto": "A liminar suspendeu os efeitos do decreto.",
+   "clave": "ciencia.direito",
+   "verbo": "suspender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "liminar"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "efeitos"
+    }
+   ],
+   "acepcao": "suspender-4",
+   "regencia": null
+  },
+  {
+   "id": "J14",
+   "grupo": "juridico",
+   "texto": "O advogado representa o cliente na audiência.",
+   "clave": "ciencia.direito",
+   "verbo": "representar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "advogado"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "cliente"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "audiência"
+    }
+   ],
+   "acepcao": "representar-3",
+   "regencia": null
+  },
+  {
+   "id": "J15",
+   "grupo": "juridico",
+   "texto": "As partes compuseram o litígio por acordo.",
+   "clave": "ciencia.direito",
+   "verbo": "compor",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "partes"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "litígio"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "acordo"
+    }
+   ],
+   "acepcao": "compor-3",
+   "regencia": null
+  },
+  {
+   "id": "J16",
+   "grupo": "juridico",
+   "texto": "O Ministério delegou a competência à agência reguladora.",
+   "clave": "ciencia.direito",
+   "verbo": "delegar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "ministério"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "competência"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "agência"
+    }
+   ],
+   "acepcao": "delegar-2",
+   "regencia": null
+  },
+  {
+   "id": "J17",
+   "grupo": "juridico",
+   "texto": "A vítima processou o jornal por danos morais.",
+   "clave": "ciencia.direito",
+   "verbo": "processar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "vítima"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "jornal"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "danos"
+    }
+   ],
+   "acepcao": "processar-2",
+   "regencia": null
+  },
+  {
+   "id": "J18",
+   "grupo": "juridico",
+   "texto": "A secretaria processou o requerimento do autor.",
+   "clave": "ciencia.direito",
+   "verbo": "processar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "secretaria"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "requerimento"
+    }
+   ],
+   "acepcao": "processar-3",
+   "regencia": null
+  },
+  {
+   "id": "J19",
+   "grupo": "juridico",
+   "texto": "O perito liquidou a sentença condenatória.",
+   "clave": "ciencia.direito",
+   "verbo": "liquidar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "perito"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "sentença"
+    }
+   ],
+   "acepcao": "liquidar-4",
+   "regencia": null
+  },
+  {
+   "id": "J20",
+   "grupo": "juridico",
+   "texto": "A decisão do tribunal suspendeu tudo.",
+   "clave": "ciencia.direito",
+   "verbo": "suspender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "decisão"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "tudo"
+    }
+   ],
+   "acepcao": "ambiguo",
+   "regencia": null,
+   "possiveis": [
+    "suspender-3",
+    "suspender-4"
+   ],
+   "nota": "\"Tudo\" não diz se o que cessa é prazo ou efeito."
+  },
+  {
+   "id": "C01",
+   "grupo": "campos",
+   "texto": "O cirurgião operou o joelho do atleta.",
+   "clave": "ciencia.saude",
+   "verbo": "operar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "cirurgião"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "joelho"
+    }
+   ],
+   "acepcao": "operar-2",
+   "regencia": null
+  },
+  {
+   "id": "C02",
+   "grupo": "campos",
+   "texto": "A paciente respondeu bem ao tratamento.",
+   "clave": "ciencia.saude",
+   "verbo": "responder",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "paciente"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "tratamento"
+    }
+   ],
+   "acepcao": "responder-3",
+   "regencia": null
+  },
+  {
+   "id": "C03",
+   "grupo": "campos",
+   "texto": "A insulina regula a glicose.",
+   "clave": "geral",
+   "verbo": "regular",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "insulina"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "glicose"
+    }
+   ],
+   "acepcao": "regular-3",
+   "regencia": null
+  },
+  {
+   "id": "C04",
+   "grupo": "campos",
+   "texto": "O hospital notificou o surto à vigilância sanitária.",
+   "clave": "ciencia.direito",
+   "verbo": "notificar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "hospital"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "surto"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "vigilância"
+    }
+   ],
+   "acepcao": "notificar-3",
+   "regencia": null,
+   "nota": "Clave contrária de propósito: os participantes valem mais."
+  },
+  {
+   "id": "C05",
+   "grupo": "campos",
+   "texto": "O servidor executa o script a cada hora.",
+   "clave": "ciencia.tecnologia",
+   "verbo": "executar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "servidor"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "script"
+    }
+   ],
+   "acepcao": "executar-4",
+   "regencia": null
+  },
+  {
+   "id": "C06",
+   "grupo": "campos",
+   "texto": "O navegador interpreta o código da página.",
+   "clave": "ciencia.tecnologia",
+   "verbo": "interpretar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "navegador"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "código"
+    }
+   ],
+   "acepcao": "interpretar-4",
+   "regencia": null
+  },
+  {
+   "id": "C07",
+   "grupo": "campos",
+   "texto": "O programa converte os arquivos para outro formato.",
+   "clave": "geral",
+   "verbo": "converter",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "programa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "arquivos"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "formato"
+    }
+   ],
+   "acepcao": "converter-2",
+   "regencia": null
+  },
+  {
+   "id": "C08",
+   "grupo": "campos",
+   "texto": "O hospital tratou os registros dos pacientes.",
+   "clave": "geral",
+   "verbo": "tratar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "hospital"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "registros"
+    }
+   ],
+   "acepcao": "ambiguo",
+   "regencia": null,
+   "possiveis": [
+    "tratar-4",
+    "tratar-6"
+   ],
+   "nota": "O objeto é registro, não doente: tratar-3 não cabe. Entre 4 e 6, sem clave, nada decide."
+  },
+  {
+   "id": "C09",
+   "grupo": "campos",
+   "texto": "A empresa liquidou o empréstimo com recursos próprios.",
+   "clave": "ciencia.economia",
+   "verbo": "liquidar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "empresa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "empréstimo"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "recursos"
+    }
+   ],
+   "acepcao": "liquidar-2",
+   "regencia": null
+  },
+  {
+   "id": "C10",
+   "grupo": "campos",
+   "texto": "O investidor liquidou suas ações antes da crise.",
+   "clave": "ciencia.economia",
+   "verbo": "liquidar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "investidor"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "ações"
+    }
+   ],
+   "acepcao": "liquidar-3",
+   "regencia": null,
+   "nota": "\"Antes da crise\" é circunstância de tempo, não participante."
+  },
+  {
+   "id": "C11",
+   "grupo": "campos",
+   "texto": "A corretora opera no mercado de câmbio.",
+   "clave": "geral",
+   "verbo": "operar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "corretora"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "mercado"
+    }
+   ],
+   "acepcao": "operar-3",
+   "regencia": null
+  },
+  {
+   "id": "C12",
+   "grupo": "campos",
+   "texto": "A loja liquidou o estoque de inverno.",
+   "clave": "ciencia.economia",
+   "verbo": "liquidar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "loja"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "estoque"
+    }
+   ],
+   "acepcao": "liquidar-1",
+   "regencia": null,
+   "nota": "Clave contrária de propósito: os participantes valem mais."
+  },
+  {
+   "id": "C13",
+   "grupo": "campos",
+   "texto": "A orquestra executou a sinfonia no teatro municipal.",
+   "clave": "arte",
+   "verbo": "executar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "orquestra"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "sinfonia"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "teatro"
+    }
+   ],
+   "acepcao": "executar-2",
+   "regencia": null
+  },
+  {
+   "id": "C14",
+   "grupo": "campos",
+   "texto": "O fotógrafo revelou o filme no laboratório.",
+   "clave": "geral",
+   "verbo": "revelar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "fotógrafo"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "filme"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "laboratório"
+    }
+   ],
+   "acepcao": "revelar-2",
+   "regencia": null
+  },
+  {
+   "id": "C15",
+   "grupo": "campos",
+   "texto": "A atriz interpretou a personagem com delicadeza.",
+   "clave": "arte",
+   "verbo": "interpretar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "atriz"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "personagem"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "delicadeza"
+    }
+   ],
+   "acepcao": "interpretar-2",
+   "regencia": null
+  },
+  {
+   "id": "S01",
+   "grupo": "sintaxe",
+   "texto": "O relatório foi aprovado pela diretoria.",
+   "clave": "geral",
+   "verbo": "aprovar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "diretoria"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "relatório"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S02",
+   "grupo": "sintaxe",
+   "texto": "As senhas serão armazenadas em cofres digitais.",
+   "clave": "geral",
+   "verbo": "armazenar",
+   "participantes": [
+    {
+     "caso": "ACU",
+     "nucleo": "senhas"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "cofres"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S03",
+   "grupo": "sintaxe",
+   "texto": "Coletam-se dados de localização.",
+   "clave": "geral",
+   "verbo": "coletar",
+   "participantes": [
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S04",
+   "grupo": "sintaxe",
+   "texto": "Precisa-se de técnicos experientes.",
+   "clave": "geral",
+   "verbo": "precisar",
+   "participantes": [
+    {
+     "caso": "GEN",
+     "nucleo": "técnicos"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S05",
+   "grupo": "sintaxe",
+   "texto": "Exige-se o consentimento do titular.",
+   "clave": "geral",
+   "verbo": "exigir",
+   "participantes": [
+    {
+     "caso": "ACU",
+     "nucleo": "consentimento"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S06",
+   "grupo": "sintaxe",
+   "texto": "Enviamos o comprovante ao cliente.",
+   "clave": "geral",
+   "verbo": "enviar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "comprovante"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "cliente"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S07",
+   "grupo": "sintaxe",
+   "texto": "Recebi a notificação ontem.",
+   "clave": "geral",
+   "verbo": "receber",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "eu"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "notificação"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S08",
+   "grupo": "sintaxe",
+   "texto": "Analisou o pedido e negou o acesso.",
+   "clave": "geral",
+   "verbo": "negar",
+   "participantes": [
+    {
+     "caso": "ACU",
+     "nucleo": "acesso"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S09",
+   "grupo": "sintaxe",
+   "texto": "A empresa que coleta os dados responde pelo vazamento.",
+   "clave": "geral",
+   "verbo": "coletar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "empresa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S10",
+   "grupo": "sintaxe",
+   "texto": "O contrato que o cliente assinou prevê multa.",
+   "clave": "geral",
+   "verbo": "assinar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "cliente"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "contrato"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S11",
+   "grupo": "sintaxe",
+   "texto": "O servidor em que guardamos os arquivos fica no Brasil.",
+   "clave": "geral",
+   "verbo": "guardar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "arquivos"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "servidor"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S12",
+   "grupo": "sintaxe",
+   "texto": "O titular cujos dados vazaram pediu indenização.",
+   "clave": "geral",
+   "verbo": "pedir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "titular"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "indenização"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S13",
+   "grupo": "sintaxe",
+   "texto": "O sistema registra o acesso e bloqueia a conta.",
+   "clave": "geral",
+   "verbo": "bloquear",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "sistema"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "conta"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S14",
+   "grupo": "sintaxe",
+   "texto": "A loja vende livros, discos e revistas.",
+   "clave": "geral",
+   "verbo": "vender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "loja"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "livros"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "discos"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "revistas"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S15",
+   "grupo": "sintaxe",
+   "texto": "O controlador e o operador respondem pelo dano.",
+   "clave": "ciencia.direito",
+   "verbo": "responder",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "controlador"
+    },
+    {
+     "caso": "NOM",
+     "nucleo": "operador"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "dano"
+    }
+   ],
+   "acepcao": "responder-2",
+   "regencia": null
+  },
+  {
+   "id": "S16",
+   "grupo": "sintaxe",
+   "texto": "A clínica recebe e arquiva os exames.",
+   "clave": "geral",
+   "verbo": "receber",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "clínica"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "exames"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S17",
+   "grupo": "sintaxe",
+   "texto": "Os documentos enviados pelo cliente foram analisados pela equipe.",
+   "clave": "geral",
+   "verbo": "enviar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "cliente"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "documentos"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S18",
+   "grupo": "sintaxe",
+   "texto": "Os dados foram copiados e apagados pelo técnico.",
+   "clave": "geral",
+   "verbo": "apagar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "técnico"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S19",
+   "grupo": "sintaxe",
+   "texto": "A norma que foi publicada pela agência regula o setor.",
+   "clave": "geral",
+   "verbo": "publicar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "agência"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "norma"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "S20",
+   "grupo": "sintaxe",
+   "texto": "Não se admitem recursos contra a decisão.",
+   "clave": "geral",
+   "verbo": "admitir",
+   "participantes": [
+    {
+     "caso": "ACU",
+     "nucleo": "recursos"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R01",
+   "grupo": "regencia",
+   "texto": "Os funcionários aderiram à greve.",
+   "clave": "geral",
+   "verbo": "aderir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "funcionários"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "greve"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R02",
+   "grupo": "regencia",
+   "texto": "Assistimos ao jogo pela televisão.",
+   "clave": "geral",
+   "verbo": "assistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "jogo"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "televisão"
+    }
+   ],
+   "acepcao": "assistir-1",
+   "regencia": null
+  },
+  {
+   "id": "R03",
+   "grupo": "regencia",
+   "texto": "A comitiva chegou ao aeroporto ontem.",
+   "clave": "geral",
+   "verbo": "chegar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "comitiva"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "aeroporto"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R04",
+   "grupo": "regencia",
+   "texto": "A prova consiste em duas etapas.",
+   "clave": "geral",
+   "verbo": "consistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "prova"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "etapas"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R05",
+   "grupo": "regencia",
+   "texto": "Tudo depende da decisão do tribunal.",
+   "clave": "geral",
+   "verbo": "depender",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "tudo"
+    },
+    {
+     "caso": "GEN",
+     "nucleo": "decisão"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R06",
+   "grupo": "regencia",
+   "texto": "As ordens a que o soldado desobedeceu eram ilegais.",
+   "clave": "geral",
+   "verbo": "desobedecer",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "soldado"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "ordens"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R07",
+   "grupo": "regencia",
+   "texto": "As crianças gostam de histórias.",
+   "clave": "geral",
+   "verbo": "gostar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "crianças"
+    },
+    {
+     "caso": "GEN",
+     "nucleo": "histórias"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R08",
+   "grupo": "regencia",
+   "texto": "A reforma implica gastos elevados.",
+   "clave": "geral",
+   "verbo": "implicar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "reforma"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "gastos"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R09",
+   "grupo": "regencia",
+   "texto": "Prefiro o trem ao ônibus.",
+   "clave": "geral",
+   "verbo": "preferir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "eu"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "trem"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "ônibus"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R10",
+   "grupo": "regencia",
+   "texto": "A comissão procedeu à apuração dos votos.",
+   "clave": "geral",
+   "verbo": "proceder",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "comissão"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "apuração"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null
+  },
+  {
+   "id": "R11",
+   "grupo": "regencia",
+   "texto": "Muitos países aderiram o acordo.",
+   "clave": "geral",
+   "verbo": "aderir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "países"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "acordo"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "adere-se a algo"
+  },
+  {
+   "id": "R12",
+   "grupo": "regencia",
+   "texto": "Ontem assistimos o show da banda.",
+   "clave": "geral",
+   "verbo": "assistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "show"
+    }
+   ],
+   "acepcao": "assistir-1",
+   "regencia": "assistir a, no sentido de ver"
+  },
+  {
+   "id": "R13",
+   "grupo": "regencia",
+   "texto": "Os turistas chegaram no hotel.",
+   "clave": "geral",
+   "verbo": "chegar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "turistas"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "hotel"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "chega-se a um lugar"
+  },
+  {
+   "id": "R14",
+   "grupo": "regencia",
+   "texto": "O curso consiste de dez aulas.",
+   "clave": "geral",
+   "verbo": "consistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "curso"
+    },
+    {
+     "caso": "GEN",
+     "nucleo": "aulas"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "consiste em"
+  },
+  {
+   "id": "R15",
+   "grupo": "regencia",
+   "texto": "O motorista desobedeceu o sinal vermelho.",
+   "clave": "geral",
+   "verbo": "desobedecer",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "motorista"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "sinal"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "desobedece-se a algo"
+  },
+  {
+   "id": "R16",
+   "grupo": "regencia",
+   "texto": "As regras que os jogadores obedecem são antigas.",
+   "clave": "geral",
+   "verbo": "obedecer",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "jogadores"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "regras"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "obedece-se a algo: as regras a que os jogadores obedecem"
+  },
+  {
+   "id": "R17",
+   "grupo": "regencia",
+   "texto": "A decisão implicará em novos custos.",
+   "clave": "geral",
+   "verbo": "implicar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "decisão"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "custos"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "implicar sem preposição"
+  },
+  {
+   "id": "R18",
+   "grupo": "regencia",
+   "texto": "Prefiro café do que chá.",
+   "clave": "geral",
+   "verbo": "preferir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "eu"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "café"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "prefere-se uma coisa a outra"
+  },
+  {
+   "id": "R19",
+   "grupo": "regencia",
+   "texto": "Fomos no cinema ontem.",
+   "clave": "geral",
+   "verbo": "ir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "nós"
+    },
+    {
+     "caso": "LOC",
+     "nucleo": "cinema"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "vai-se a um lugar",
+   "nota": "Fora das regras atuais do dicionário; mede a cobertura."
+  },
+  {
+   "id": "R20",
+   "grupo": "regencia",
+   "texto": "O acordo agradou os investidores.",
+   "clave": "geral",
+   "verbo": "agradar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "acordo"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "investidores"
+    }
+   ],
+   "acepcao": null,
+   "regencia": "agrada-se a alguém, no sentido de satisfazer",
+   "nota": "Fora das regras atuais do dicionário; mede a cobertura."
+  },
+  {
+   "id": "A01",
+   "grupo": "armadilha",
+   "texto": "O estagiário do hospital assistiu ao filme.",
+   "clave": "geral",
+   "verbo": "assistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "estagiário"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "filme"
+    }
+   ],
+   "acepcao": "assistir-1",
+   "regencia": null,
+   "nota": "Isca: hospital."
+  },
+  {
+   "id": "A02",
+   "grupo": "armadilha",
+   "texto": "A filha do juiz julgou a atitude precipitada.",
+   "clave": "geral",
+   "verbo": "julgar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "filha"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "atitude"
+    }
+   ],
+   "acepcao": "julgar-1",
+   "regencia": null,
+   "nota": "Isca: juiz."
+  },
+  {
+   "id": "A03",
+   "grupo": "armadilha",
+   "texto": "O aluno não assiste direito às aulas.",
+   "clave": "ciencia.direito",
+   "verbo": "assistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "aluno"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "aulas"
+    }
+   ],
+   "acepcao": "assistir-1",
+   "regencia": null,
+   "nota": "Isca: direito, aqui advérbio."
+  },
+  {
+   "id": "A04",
+   "grupo": "armadilha",
+   "texto": "O médico saiu, e o gerente tratou o assunto com o fornecedor.",
+   "clave": "geral",
+   "verbo": "tratar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "gerente"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "assunto"
+    },
+    {
+     "caso": "INS",
+     "nucleo": "fornecedor"
+    }
+   ],
+   "acepcao": "tratar-1",
+   "regencia": null,
+   "nota": "Isca: médico, sujeito de outra oração."
+  },
+  {
+   "id": "A05",
+   "grupo": "armadilha",
+   "texto": "O credor, amigo do pianista, executou a dívida.",
+   "clave": "arte",
+   "verbo": "executar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "credor"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dívida"
+    }
+   ],
+   "acepcao": "executar-3",
+   "regencia": null,
+   "nota": "Iscas: pianista e a clave arte."
+  },
+  {
+   "id": "A06",
+   "grupo": "armadilha",
+   "texto": "A consulta ao cadastro revelou dados incorretos.",
+   "clave": "ciencia.tecnologia",
+   "verbo": "revelar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "consulta"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    }
+   ],
+   "acepcao": "revelar-1",
+   "regencia": null,
+   "nota": "Iscas: consulta, que aqui é substantivo, e cadastro."
+  },
+  {
+   "id": "A07",
+   "grupo": "armadilha",
+   "texto": "A multa chegou ao escritório em dezembro.",
+   "clave": "geral",
+   "verbo": "chegar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "multa"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "escritório"
+    }
+   ],
+   "acepcao": null,
+   "regencia": null,
+   "nota": "Iscas: multa, que aqui é substantivo, e \"em dezembro\", que é data e não participante."
+  },
+  {
+   "id": "A08",
+   "grupo": "armadilha",
+   "texto": "O livro sobre o réu citou o exemplo do juiz.",
+   "clave": "ciencia.direito",
+   "verbo": "citar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "livro"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "exemplo"
+    }
+   ],
+   "acepcao": "citar-1",
+   "regencia": null,
+   "nota": "Iscas: réu e juiz."
+  },
+  {
+   "id": "A09",
+   "grupo": "armadilha",
+   "texto": "A sentença do juiz liquidou a esperança da família.",
+   "clave": "geral",
+   "verbo": "liquidar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "sentença"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "esperança"
+    }
+   ],
+   "acepcao": "liquidar-1",
+   "regencia": null,
+   "nota": "Isca: sentença, que aqui é sujeito."
+  },
+  {
+   "id": "A10",
+   "grupo": "armadilha",
+   "texto": "O sócio do corretor operou a máquina.",
+   "clave": "ciencia.economia",
+   "verbo": "operar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "sócio"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "máquina"
+    }
+   ],
+   "acepcao": "operar-1",
+   "regencia": null,
+   "nota": "Iscas: corretor e a clave economia."
+  },
+  {
+   "id": "A11",
+   "grupo": "armadilha",
+   "texto": "Depois do filme, o diretor revelou o segredo aos amigos.",
+   "clave": "geral",
+   "verbo": "revelar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "diretor"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "segredo"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "amigos"
+    }
+   ],
+   "acepcao": "revelar-1",
+   "regencia": null,
+   "nota": "Isca: filme, em circunstância de tempo."
+  },
+  {
+   "id": "A12",
+   "grupo": "armadilha",
+   "texto": "O réu assiste à audiência sem direito a voz.",
+   "clave": "ciencia.direito",
+   "verbo": "assistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "réu"
+    },
+    {
+     "caso": "DAT",
+     "nucleo": "audiência"
+    }
+   ],
+   "acepcao": "assistir-1",
+   "regencia": null,
+   "nota": "Iscas: réu e direito."
+  },
+  {
+   "id": "A13",
+   "grupo": "armadilha",
+   "texto": "O médico assistiu o paciente durante o filme.",
+   "clave": "geral",
+   "verbo": "assistir",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "médico"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "paciente"
+    }
+   ],
+   "acepcao": "assistir-2",
+   "regencia": null,
+   "nota": "Isca: filme, que não é complemento do verbo. Não há aviso de regência."
+  },
+  {
+   "id": "A14",
+   "grupo": "armadilha",
+   "texto": "O juiz leu o processo, e a imprensa julgou o governo.",
+   "clave": "geral",
+   "verbo": "julgar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "imprensa"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "governo"
+    }
+   ],
+   "acepcao": "julgar-1",
+   "regencia": null,
+   "nota": "Iscas: juiz e processo, da outra oração."
+  },
+  {
+   "id": "A15",
+   "grupo": "armadilha",
+   "texto": "O hospital onde o réu trabalha processou os dados do paciente.",
+   "clave": "geral",
+   "verbo": "processar",
+   "participantes": [
+    {
+     "caso": "NOM",
+     "nucleo": "hospital"
+    },
+    {
+     "caso": "ACU",
+     "nucleo": "dados"
+    }
+   ],
+   "acepcao": "processar-4",
+   "regencia": null,
+   "nota": "Iscas: réu e paciente."
+  }
+ ]
+}
