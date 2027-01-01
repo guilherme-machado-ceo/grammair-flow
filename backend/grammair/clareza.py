@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import re
 
-from .verbos import SENTIDOS, preposicao
+from .modelo import caixa_alta
+from .verbos import RELATIVOS, SENTIDOS, preposicao
 
 LIMITE_PALAVRAS = 25
 VOGAIS = "aeiouáéíóúâêôãõàü"
@@ -67,7 +68,24 @@ def _sem_agente(v, doc, frase):
 
 
 def _objetos(token):
-    return [f for f in token.children if f.dep_ in ("obj", "obl") and f.pos_ in ("NOUN", "PROPN")]
+    """Complementos do verbo, cada um com o substantivo a que se refere.
+
+    Em "as regras que os jogadores obedecem", o complemento é o relativo "que", e o
+    substantivo é "regras".
+    """
+    saida = []
+    primeira = token.morph.get("Person") == ["1"] and not any(f.dep_ == "obj" and f.lemma_.lower() not in RELATIVOS
+                                                              for f in token.children)
+    outro_sujeito = any(f.dep_ == "nsubj" and f.lemma_.lower() not in RELATIVOS for f in token.children)
+    relativa = token.dep_.startswith("acl") and token.head.pos_ in ("NOUN", "PROPN")
+    for f in token.children:
+        if f.dep_ in ("obj", "obl") and f.pos_ in ("NOUN", "PROPN"):
+            saida.append((f, f))
+        elif relativa and f.lemma_.lower() in RELATIVOS and f.dep_ in ("obj", "obl", "nsubj"):
+            # Sem outro sujeito, o "que" é o próprio sujeito: "a mulher que gosta de futebol"
+            if preposicao(f) or ((outro_sujeito or primeira) and f.dep_ != "obl"):
+                saida.append((f, token.head))
+    return saida
 
 
 def _comparacao_do_que(token):
@@ -106,22 +124,25 @@ def _regencia(v, doc, frase):
                        "Na norma-padrão, prefere-se uma coisa a outra, sem \"do que\".", frase)
     if not regra:
         return None
-    for o in _objetos(t):
-        if _fora_da_regra(regra, v, t, o):
+    for o, nome in _objetos(t):
+        if _fora_da_regra(regra, v, t, nome):
             continue
-        prep = preposicao(o)
-        falta = regra.get("exige") and o.dep_ == "obj" and prep is None and o.i > t.i
+        prep, relativo = preposicao(o), o.i != nome.i
+        falta = regra.get("exige") and prep is None and (relativo or o.dep_ == "obj" and o.i > t.i)
         if falta or prep in regra.get("evita", []):
-            return _achado("regencia", "Vale conferir a regência", doc[t.i:o.i + 1].text if o.i > t.i else t.text,
+            inicio = min([o.i, t.i] + [f.i for f in o.children if f.dep_ == "case"])
+            trecho = doc[inicio:max(o.i, t.i) + 1].text if o.i > t.i or relativo else t.text
+            return _achado("regencia", "Vale conferir a regência", trecho,
                            f"Se o sentido aqui é \"{regra['acepcao']}\", {regra['nota']}.", frase)
     return None
 
 
-def _siglas(texto):
+def _siglas(texto, fora=()):
+    """Siglas sem explicação. "fora" traz os começos das palavras de trechos em caixa alta."""
     vistas = []
     for m in SIGLA.finditer(texto):
         s = m.group()
-        if s in vistas or ROMANO.match(s):
+        if s in vistas or ROMANO.match(s) or m.start() in fora:
             continue
         vistas.append(s)
         if not re.search(rf"{s}\s*\(|\(\s*{s}\s*\)", texto):
@@ -130,7 +151,7 @@ def _siglas(texto):
 
 def achados(doc, verbos):
     saida = []
-    caixa_alta = doc.text.isupper()
+    tudo_maiusculo = doc.text.isupper()
     for k, s in enumerate(doc.sents):
         n = sum(t.is_alpha for t in s)
         if n > LIMITE_PALAVRAS:
@@ -140,8 +161,9 @@ def achados(doc, verbos):
         for v in verbos:
             if s.start <= v["i"] < s.end:
                 saida += [a for a in (_sem_agente(v, doc, k), _regencia(v, doc, k)) if a]
-    if not caixa_alta:
-        for sigla in _siglas(doc.text):
+    if not tudo_maiusculo:
+        # Em "NÃO SE RESPONSABILIZA", as palavras estão em destaque e não são siglas
+        for sigla in _siglas(doc.text, {doc[i].idx for i in caixa_alta(doc)}):
             saida.append(_achado("sigla", "Sigla sem explicação", sigla,
                                  "Escreva por extenso na primeira vez que ela aparece.", None))
     return saida

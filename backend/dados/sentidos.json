@@ -16,7 +16,7 @@
       {"id": "assistir-1", "clave": "geral", "sentido": "ver, presenciar (a algo)", "sinais": {"ACU": ["aula", "apresentação", "audiência", "espetáculo", "filme", "jogo", "palestra", "partida", "peça", "programa", "reunião", "sessão", "série", "show", "vídeo"], "DAT": ["aula", "apresentação", "audiência", "espetáculo", "filme", "jogo", "palestra", "partida", "peça", "programa", "reunião", "sessão", "série", "show", "vídeo"]}},
       {"id": "assistir-2", "clave": "ciencia.saude", "sentido": "prestar assistência a um paciente", "sinais": {"NOM": ["médico", "médica", "enfermeiro", "hospital", "clínica", "cirurgião", "dentista", "terapeuta"], "ACU": ["paciente", "doente", "doença", "enfermidade", "câncer", "ferida", "sintoma", "infecção"], "DAT": ["paciente", "doente", "doença", "enfermidade", "câncer", "ferida", "sintoma", "infecção"]}},
       {"id": "assistir-3", "clave": "ciencia.direito", "sentido": "prestar assistência jurídica a alguém", "sinais": {"NOM": ["advogado", "defensor", "defensoria"], "ACU": ["réu", "acusado", "parte", "interessado", "executado", "autor"]}},
-      {"id": "assistir-4", "clave": "ciencia.direito", "sentido": "caber a alguém determinado direito", "sinais": {"NOM": ["direito", "razão"], "ACU": ["direito", "razão"]}}
+      {"id": "assistir-4", "clave": "ciencia.direito", "sentido": "caber a alguém determinado direito", "sinais": {"NOM": ["direito", "razão"]}}
     ],
     "citar": [
       {"id": "citar-1", "clave": "geral", "sentido": "mencionar", "sinais": {"ACU": ["autor", "livro", "exemplo", "frase", "trecho", "fonte", "obra"], "NOM": ["autor", "artigo", "texto", "livro"]}},
@@ -103,9 +103,9 @@
       {"id": "representar-4", "clave": "filosofia", "sentido": "tornar presente à consciência", "sinais": {"NOM": ["consciência", "mente"]}}
     ],
     "responder": [
-      {"id": "responder-1", "clave": "geral", "sentido": "dar resposta (a alguém)", "sinais": {"ACU": ["pergunta", "carta", "mensagem"], "DAT": ["pergunta", "carta", "mensagem"]}},
+      {"id": "responder-1", "clave": "geral", "sentido": "dar resposta (a alguém)", "sinais": {"prep": ["a"], "ACU": ["pergunta", "carta", "mensagem"], "DAT": ["pergunta", "carta", "mensagem"]}},
       {"id": "responder-2", "clave": "ciencia.direito", "sentido": "ser responsável (por algo)", "sinais": {"INS": ["dano", "prejuízo", "ato", "dívida", "crime", "obrigação"]}},
-      {"id": "responder-3", "clave": "ciencia.saude", "sentido": "reagir a um tratamento", "sinais": {"DAT": ["tratamento", "medicamento", "terapia", "remédio"]}}
+      {"id": "responder-3", "clave": "ciencia.saude", "sentido": "reagir a um tratamento", "sinais": {"prep": ["a"], "DAT": ["tratamento", "medicamento", "terapia", "remédio"]}}
     ],
     "revelar": [
       {"id": "revelar-1", "clave": "geral", "sentido": "tornar conhecido"},
