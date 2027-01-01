@@ -25,7 +25,7 @@ function rotuloDoSentido({ base, escolhido }: Verbo['sentidos']) {
   const sinais = escolhido?.sinais.join(' e ')
   switch (base) {
     case 'participantes': return `Sentido indicado por ${sinais}`
-    case 'desempate': return `${sinais} permite mais de um sentido; a clave prefere este`
+    case 'desempate': return 'A frase permite mais de um sentido; a clave prefere este'
     case 'clave': return 'Sentido sugerido pela clave'
     case 'geral': return 'Sentido geral'
     default: return 'Mais de um sentido possível'
