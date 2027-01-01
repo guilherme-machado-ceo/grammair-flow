@@ -85,7 +85,9 @@ TERMINACOES = {
     "er": set("o e emos em i eu eram ia iam erá erão eria eriam a am esse essem endo ido ida idos idas".split()),
     "ir": set("o e imos em i iu iram ia iam irá irão iria iriam a am isse issem indo ido ida idos idas".split()),
 }
-CONHECIDOS = set(REGENCIA["verbos"]) | set(SENTIDOS["verbos"]) | set(SENTIDOS["regencia"])
+# Verbos em que o "se" faz parte do verbo: em "queixou-se a vítima", a vítima é quem faz
+PRONOMINAIS = set("abster apoderar arrepender atrever esforçar orgulhar queixar suicidar ufanar".split())
+CONHECIDOS = PRONOMINAIS | set(REGENCIA["verbos"]) | set(SENTIDOS["verbos"]) | set(SENTIDOS["regencia"])
 
 
 def _pela_terminacao(forma):
@@ -213,9 +215,12 @@ def _classificar(filho, verbo):
     if dep == "nsubj:pass":
         return "ACU", None
     if dep == "obl:agent":
-        return "NOM", prep
+        return (None if _circunstancia(filho) else "NOM"), prep  # "entregue pela manhã" diz quando
     if dep == "iobj":
         return "DAT", prep
+    if (dep == "obj" and prep is None and filho.i > verbo.i and filho.pos_ in ("NOUN", "PROPN")
+            and _com_se(verbo) and lema(verbo) in PRONOMINAIS):
+        return "NOM", None  # esses verbos não têm objeto direto além do "se"
     if dep == "obj" and prep is None:
         return (None if _adjetivo_em_ar(filho) else "ACU"), None
     if dep in ("obj", "obl"):
@@ -238,6 +243,8 @@ def _objeto_lido_como_sujeito(verbo):
     filhos = list(verbo.children)
     se = _com_se(verbo)
     if any(f.dep_ in ("xcomp", "ccomp") or (f.dep_ == "obj" and f.text.lower() != "se") for f in filhos):
+        return None
+    if se and lema(verbo) in PRONOMINAIS:
         return None
     sujeitos = [f for f in filhos if f.dep_ == "nsubj"]
     depois = [f for f in sujeitos if f.i > verbo.i and preposicao(f) is None and not _circunstancia(f)]

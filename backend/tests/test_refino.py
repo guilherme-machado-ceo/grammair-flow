@@ -148,6 +148,10 @@ def test_agente_da_passiva_com_artigo():
         ("NOM", "site"), ("ACU", "cookies"), ("LOC", "navegador")}
 
 
+def test_parte_do_dia_na_passiva_nao_e_agente():
+    assert casos("O pacote foi entregue pela manhã.", "entregar") == {("ACU", "pacote")}
+
+
 def test_por_sem_artigo_na_passiva_nao_e_agente():
     v = verbo("O nome foi aprovado por unanimidade.", "aprovar")
     assert {(p["caso"], p["nome"]) for p in v["participantes"]} == {("ACU", "nome"), ("INS", "unanimidade")}
@@ -169,6 +173,15 @@ def test_sujeitos_coordenados_continuam_sujeitos():
 def test_se_com_termo_posposto():
     assert casos("Não se admitem recursos contra a decisão.", "admitir") == {("ACU", "recursos")}
     assert casos("Aqui se vendem casas.", "vender") == {("ACU", "casas")}
+
+
+@pytest.mark.parametrize("texto,lema,quem", [
+    ("Queixou-se a vítima ao delegado.", "queixar", "vítima"),
+    ("Arrependeu-se o réu do crime.", "arrepender", "réu"),
+])
+def test_se_que_faz_parte_do_verbo_mantem_quem_faz(texto, lema, quem):
+    obtido = casos(texto, lema)
+    assert ("NOM", quem) in obtido and ("ACU", quem) not in obtido
 
 
 def test_se_reflexivo_mantem_o_sujeito():
@@ -276,6 +289,12 @@ def test_responder_a_e_dar_resposta(clave):
 def test_responder_por_e_responder_a_tratamento_nao_mudam(texto, clave, acepcao):
     s = verbo(texto, "responder", clave)["sentidos"]
     assert s["escolhido"]["id"] == acepcao and s["base"] == "participantes"
+
+
+@pytest.mark.parametrize("texto", ["O réu responde a processo criminal.", "O servidor responde a inquérito."])
+def test_responder_a_processo_e_ser_responsavel(texto):
+    s = verbo(texto, "responder", "ciencia.direito")["sentidos"]
+    assert s["escolhido"]["id"] == "responder-2"
 
 
 @pytest.mark.parametrize("clave", ["geral", "ciencia.direito"])

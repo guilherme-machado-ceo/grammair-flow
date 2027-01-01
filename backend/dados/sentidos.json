@@ -104,7 +104,7 @@
     ],
     "responder": [
       {"id": "responder-1", "clave": "geral", "sentido": "dar resposta (a alguém)", "sinais": {"prep": ["a"], "ACU": ["pergunta", "carta", "mensagem"], "DAT": ["pergunta", "carta", "mensagem"]}},
-      {"id": "responder-2", "clave": "ciencia.direito", "sentido": "ser responsável (por algo)", "sinais": {"INS": ["dano", "prejuízo", "ato", "dívida", "crime", "obrigação"]}},
+      {"id": "responder-2", "clave": "ciencia.direito", "sentido": "ser responsável (por algo)", "sinais": {"INS": ["dano", "prejuízo", "ato", "dívida", "crime", "obrigação"], "DAT": ["processo", "inquérito", "sindicância"]}},
       {"id": "responder-3", "clave": "ciencia.saude", "sentido": "reagir a um tratamento", "sinais": {"prep": ["a"], "DAT": ["tratamento", "medicamento", "terapia", "remédio"]}}
     ],
     "revelar": [
