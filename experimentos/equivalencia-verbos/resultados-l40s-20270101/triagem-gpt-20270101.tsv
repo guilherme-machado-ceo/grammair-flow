@@ -1,0 +1,461 @@
+id	a	b	decisao	objetos_validos	juridico	motivo
+001	manter	preservar	parcial	a estabilidade; a vida; a base; a imagem; a estrutura	nao	Preservar sugere evitar danos, manter atuação indica continuidade.
+002	limitar	restringir	igual	-	nao	Ambos impõem limites à expansão ou ao exercício.
+003	abraçar	assumir	parcial	a responsabilidade	sim	Abraçar sugere adesão, assumir herança envolve consequências próprias.
+004	apresentar	trazer	parcial	a avaliação; a análise; os resultados	sim	Trazer resultados pode informar, apresentar candidatura formaliza participação.
+005	conceder	conferir	parcial	a liberdade; o prêmio; a prerrogativa; os benefícios	sim	Ambos outorgam direitos ou prêmios. Excluí curiosidades e gravação.
+006	gerar	responder	distinto	-	nao	Gerar suscita perguntas, responder fornece respostas.
+007	prestar	servir	distinto	-	sim	Prestar esclarece, servir alimenta. Excluí canapés, receitas, contribuição, comida, atenção e esclarecimentos.
+008	comandar	liderar	parcial	as entidades; a empresa	nao	Ambos dirigem organizações. Excluí intenções e lista, que indicam posição.
+009	congregar	reunir	parcial	os negócios; as características; as ações; as centenas	nao	Congregação reúne elementos, juntar economias acumula. Excluí punhado.
+010	eliminar	tirar	parcial	a agressividade; as tarifas; o elemento	sim	Eliminar seleção desclassifica, tirar família pode apenas deslocá-la.
+011	apontar	destacar	distinto	-	nao	Apontar identifica, destacar dá relevo.
+012	demonstrar	expressar	parcial	a surpresa; a contrariedade; a preocupação; a posição	nao	Expressar manifesta atitudes, demonstrar capacidade pode exigir prova.
+013	combater	enfrentar	parcial	a ameaça; o fogo; a corrupção	nao	Enfrentar dificuldades não implica combatê-las. Excluí era.
+014	tornar	transformar	distinto	-	nao	Tornar pede predicativo, transformar admite mudança sem complemento adicional.
+015	carregar	trazer	parcial	a experiência; a imagem	nao	Trazer indica direção, carregar bomba indica transporte sem destino definido.
+016	causar	desencadear	parcial	a aversão; as migrações; a comoção; a mudança	nao	Desencadear inicia reação, causar sofrimento não especifica início.
+017	analisar	considerar	parcial	o pedido; a questão	sim	Considerar um pedido admite exame, considerar distância pode apenas ponderá-la.
+018	bloquear	impedir	parcial	a extradição; a renovação; a entrada; a sessão	sim	Bloquear estrada obstrui passagem. Excluí estrada e milhões com impedir.
+019	dar	entregar	distinto	-	sim	Dar pode transferir propriedade, entregar só posse. Excluí início e vontade.
+020	achar	alcançar	distinto	-	nao	Achar localiza, alcançar atinge. Excluí iniciativa, função e avaliação.
+021	estimular	incentivar	igual	-	nao	Ambos promovem ou encorajam as ações e entidades indicadas.
+022	adquirir	comprar	parcial	o frigorífico; o selo; a casa; a invenção	sim	Comprar exige preço, adquirir admite doação. Excluí musculatura e estratégia.
+023	divulgar	mostrar	parcial	a carta; a nota	nao	Mostrar pode ser privado, divulgar pressupõe difusão. Excluí desconforto.
+024	achar	descobrir	parcial	a coisa; o destino	nao	Achar também expressa opinião. Excluí avaliação, iniciativa e função.
+025	levantar	trazer	parcial	as inconsistências; o debate	nao	Ambos introduzem questões, levantar espada indica movimento vertical.
+026	conhecer	saber	parcial	a identidade; os planos; o destino; o fim	nao	Saber indica informação. Excluí exposição e cidade, experiências diretas.
+027	autorizar	conceder	distinto	-	sim	Autorizar permite, conceder outorga. Excluí espanhol por falta de contexto.
+028	chamar	citar	distinto	-	sim	Chamar convoca, citar pode formalizar comunicação processual. Excluí cambada e atenção.
+029	despertar	gerar	parcial	as críticas; a concorrência; a ansiedade	nao	Despertar ativa reações. Excluí renda, que se gera.
+030	mostrar	revelar	parcial	a motivação; o desconforto; a natureza; a estrutura; a relação	nao	Revelar desvenda algo oculto, mostrar trabalho pode apenas exibi-lo.
+031	acompanhar	seguir	parcial	os padrões; o dinheiro; a caravana	nao	Acompanhar observa evolução, seguir cartilha pressupõe adesão. Excluí diversão.
+032	quebrar	romper	parcial	o isolamento; o pacto; a sina	sim	Ambos desfazem vínculos ou padrões. Excluí centro e bico.
+033	mostrar	representar	distinto	-	sim	Mostrar evidencia, representar simboliza ou constitui a ameaça.
+034	arrecadar	obter	parcial	os bilhões; os milhões	sim	Arrecadar reúne valores, obter abrange conquistas. Excluí vitória, classificação e resposta.
+035	derrubar	quebrar	distinto	-	nao	Derrubar remove ou faz cair, quebrar danifica. Excluí bico e conquista.
+036	criar	produzir	parcial	os espaços; as coisas; as chances	nao	Criar cerveja pode formular receita, produzir fabrica lotes.
+037	exibir	expor	parcial	os nomes; a marca; a comida; a fragilidade; os detalhes	sim	Ambos tornam visível, expor fragilidade pode deixar vulnerável.
+038	associar	envolver	distinto	-	sim	Associar estabelece vínculo, envolver inclui ou recobre. Excluí nível.
+039	enxergar	ver	igual	-	nao	Ambos admitem visão física e percepção figurada da ligação.
+040	perceber	reconhecer	parcial	a agressão; a aproximação	sim	Reconhecer pode admitir formalmente, perceber apenas notar.
+041	alegar	citar	distinto	-	sim	Alegar sustenta afirmação, citar menciona. Excluí “os dores”, cambada e nomes.
+042	destacar	exibir	distinto	-	nao	Destacar enfatiza, exibir torna visível sem conferir destaque.
+043	destacar	revelar	distinto	-	nao	Destacar realça informação, revelar torna algo conhecido.
+044	construir	formar	parcial	a imagem; a associação	sim	Formar profissionais capacita, construir máquina fabrica. Excluí quilômetro.
+045	comandar	dominar	parcial	as paradas; a ação; a festa; a agenda	nao	Dominar tecnologia é ter domínio técnico, comandar envolve direção.
+046	conceder	oferecer	distinto	-	sim	Oferecer propõe, conceder efetiva benefício. Excluí ilustração e infinidade.
+047	encontrar	procurar	distinto	-	nao	Procurar descreve tentativa, encontrar implica êxito.
+048	observar	verificar	parcial	a melhora; as tendências; a evolução	sim	Verificar veracidade exige conferência, observar mãe pode ser acompanhamento.
+049	demonstrar	dizer	distinto	-	nao	Demonstrar evidencia, dizer verbaliza. Excluí metade e capacidade.
+050	demonstrar	representar	distinto	-	sim	Demonstrar comprova ou manifesta, representar simboliza. Excluí encarnação e voto.
+051	manter	segurar	parcial	a base; a estabilidade; o resultado	nao	Segurar arma indica preensão, manter pode indicar conservação.
+052	atribuir	conceder	parcial	o prêmio; os benefícios	sim	Atribuir culpa imputa, conceder outorga. Excluí aparição e culpa da troca.
+053	buscar	tentar	parcial	a classificação; a vaga	nao	Tentar vaga admite candidatura. Excluí inspiração e possibilidades.
+054	substituir	trocar	parcial	o carro; as caixinhas; o astro	sim	Trocar passes envolve reciprocidade, substituir implica reposição.
+055	buscar	descobrir	distinto	-	nao	Buscar indica tentativa, descobrir indica resultado. Excluí estabilidade e afirmação.
+056	mudar	trocar	parcial	o esquema; os hábitos; o carro	nao	Trocar pode permutar, mudar admite modificação interna. Excluí humanidade.
+057	exigir	solicitar	distinto	-	sim	Exigir impõe obrigação, solicitar formula pedido.
+058	instalar	pôr	parcial	as placas	nao	Instalar aparelho pressupõe preparação funcional. Excluí ciência e atrações.
+059	encontrar	verificar	parcial	a melhora; a evolução	nao	Encontrar constata mudança, verificar montante pode conferir. Excluí alegria e espaço.
+060	começar	iniciar	igual	-	nao	Ambos marcam o começo das atividades indicadas.
+061	lançar	publicar	parcial	a música; as traduções; a autobiografia	sim	Lançar promove estreia, publicar divulga conteúdo. Excluí marcha.
+062	consultar	visitar	distinto	-	nao	Consultar busca informação, visitar envolve acesso. Excluí programação.
+063	isentar	anistiar	distinto	-	sim	Isenção dispensa tributo, anistia alcança infrações anteriores.
+064	aguardar	aguentar	distinto	-	nao	Aguardar espera, aguentar suporta. Excluí quilômetro e vez.
+065	buscar	procurar	igual	-	nao	Ambos expressam procura intencional, sem garantir êxito.
+066	atender	cumprir	parcial	as regras; a demanda	sim	Cumprir executa obrigações. Excluí público, direitos e promessas sem correspondência direta.
+067	obter	pegar	parcial	a resposta	nao	Pegar indica captura ou embarque. Excluí fogo, ônibus e classificação.
+068	indicar	representar	distinto	-	sim	Indicar aponta indício, representar pode constituir a própria ameaça.
+069	dar	dizer	distinto	-	nao	Dar fornece, dizer comunica. Excluí início, verdade e vontade.
+070	comprovar	demonstrar	parcial	o ganho; a capacidade; o aumento; as afirmações	sim	Comprovar exige prova, demonstrar preocupação pode apenas manifestá-la.
+071	ajudar	favorecer	parcial	a formação; a disseminação; o avanço	nao	Favorecer cliente pode dar vantagem indevida, ajudar presta auxílio.
+072	alterar	substituir	distinto	-	sim	Alterar modifica o existente, substituir põe outro em seu lugar.
+073	estabelecer	montar	parcial	a comissão	sim	Montar organiza recursos, estabelecer institui. Excluí redução, expectativa e obrigatoriedade.
+074	preservar	proteger	parcial	a vida; a imagem; a estrutura	nao	Preservar conserva, proteger pode apenas reduzir riscos.
+075	declarar	dizer	parcial	a verdade	sim	Declarar guerra constitui ato formal. Excluí metade e qualidade.
+076	rever	reverter	distinto	-	sim	Rever reexamina, reverter desfaz efeitos. Excluí família.
+077	usar	utilizar	igual	-	nao	Ambos indicam emprego de um recurso ou expressão.
+078	acelerar	impulsionar	parcial	a revisão; a rentabilização	nao	Impulsionar estimula sem garantir maior velocidade. Excluí relações.
+079	conduzir	impulsionar	distinto	-	nao	Conduzir dirige um processo, impulsionar estimula seu avanço.
+080	descobrir	revelar	distinto	-	sim	Descobrir obtém conhecimento, revelar comunica a terceiros.
+081	eliminar	apagar	igual	-	sim	Ambos removem dados. Eliminação possui definição própria na LGPD.
+082	representar	significar	parcial	a ameaça; a vitalidade; a elevação	sim	Representar pode retratar ou agir por alguém. Excluí louca.
+083	exibir	mostrar	igual	-	sim	Ambos tornam perceptível. Exibir também designa apresentação judicial de documentos.
+084	estudar	investigar	parcial	o elo; o caso	sim	Investigar apura fatos, estudar pode significar aprender uma disciplina.
+085	apresentar	oferecer	parcial	a denúncia	sim	Oferecer denúncia formaliza acusação. Excluí candidatura e igualdade.
+086	liberar	soltar	parcial	o álbum	sim	Liberar pode autorizar, soltar divulga ou dispara. Excluí aborto e consulta.
+087	chamar	dizer	distinto	-	sim	Chamar convoca, dizer enuncia. Excluí vizinha, metade, qualidade, equipe, verdade e atenção.
+088	aumentar	expandir	parcial	a agricultura; a produção; a base	nao	Expandir amplia alcance. Excluí agilidade e animosidade por combinação pouco natural.
+089	cumprir	realizar	parcial	as promessas; o dever	sim	Cumprir satisfaz obrigação. Excluí edição, pesquisa e regras sem troca natural.
+090	apresentar	dar	parcial	os resultados	sim	Dar resultados pode produzir efeitos. Excluí início, candidatura e vontade.
+091	construir	criar	parcial	os espaços; a imagem; as coisas; as chances	nao	Construir máquina pode seguir projeto existente. Excluí quilômetro.
+092	abandonar	deixar	parcial	a seleção; o país; a prova	sim	Deixar pode indicar saída temporária, abandonar sugere desamparo ou desistência.
+093	alterar	transformar	parcial	a composição; a cidade	sim	Transformar sugere mudança mais profunda, alterar admite ajuste pontual.
+094	repassar	transmitir	parcial	as instruções; a ideia; as informações	sim	Repassar valor transfere recursos, transmitir pode informar quantia. Excluí tomada.
+095	encerrar	fechar	parcial	a entrevista; a carreira; as contas	sim	Fechar acordo celebra, encerrar pode extinguir. Excluí espera.
+096	mudar	transformar	parcial	os hábitos; a composição; a cidade; a humanidade	nao	Mudar esquema admite ajuste, transformar sugere reformulação profunda.
+097	completar	cumprir	distinto	-	sim	Completar preenche ou termina, cumprir satisfaz obrigação. Excluí escalação e regras.
+098	criar	desenvolver	parcial	a vacina; a embalagem	nao	Desenvolver aprimora algo existente. Excluí microcefalia, que se desenvolve.
+099	derrubar	romper	distinto	-	sim	Derrubar depõe governo, romper desfaz pacto. Excluí conquista e presidente.
+100	chefiar	conduzir	parcial	a organização; a editora; o governo; a quadrilha	nao	Conduzir investigação admite execução sem chefia. Excluí história.
+101	testar	verificar	parcial	a veracidade	nao	Testar experimenta proposta, verificar pode apenas conferir seu conteúdo.
+102	buscar	obter	distinto	-	nao	Buscar indica esforço, obter confirma conquista.
+103	achar	identificar	parcial	a parte; as formas	nao	Achar localiza, identificar distingue ou nomeia. Excluí iniciativa e avaliação.
+104	comprovar	confirmar	parcial	o ganho; o aumento; as suspeitas; as afirmações	sim	Confirmar pode reiterar sem apresentar prova. Excluí cenário.
+105	conduzir	dirigir	parcial	a editora; a equipe; a investigação	nao	Dirigir teatro pode administrar espaço. Excluí ira e história.
+106	estabelecer	indicar	distinto	-	sim	Estabelecer fixa condições, indicar apenas sinaliza sua existência.
+107	dar	oferecer	distinto	-	sim	Dar efetiva entrega, oferecer disponibiliza. Excluí início, vontade e infinidade.
+108	conseguir	obter	igual	-	nao	Ambos indicam êxito na aquisição ou conquista.
+109	alimentar	nutrir	igual	-	nao	Ambos sustentam pessoas ou sentimentos. Excluí flechadas.
+110	determinar	nomear	distinto	-	sim	Determinar fixa, nomear investe em cargo. Excluí reclusão, característica e rentabilidade.
+111	demonstrar	expor	parcial	a contrariedade; a preocupação; a fragilidade	nao	Expor comunica, demonstrar capacidade evidencia desempenho. Excluí comida e marca.
+112	adotar	assumir	parcial	o tom; o discurso	sim	Adotar estratégia escolhe curso, assumir cargo aceita função. Excluí liderança.
+113	acumular	somar	parcial	os bilhões; a alta; os milhões	nao	Somar totaliza, acumular agrega progressivamente. Excluí presidência e mutação.
+114	procurar	tentar	parcial	a classificação; a vaga	nao	Procurar busca alguém, tentar empreende esforço. Excluí diretor, ajuda e assessoria.
+115	caracterizar	descrever	parcial	as repúblicas; a era; a atuação	sim	Caracterizar destaca traços definidores, descrever conversas pode apenas narrá-las.
+116	impulsionar	provocar	distinto	-	nao	Impulsionar favorece avanço, provocar causa ocorrência. Excluí relações e explosão.
+117	conhecer	encontrar	distinto	-	nao	Conhecer pressupõe familiaridade, encontrar localiza. Excluí montante e identidade.
+118	concentrar	reunir	parcial	as características; as centenas; as ações; os esforços	nao	Concentrar direciona atenção, reunir agrega elementos. Excluí discussão.
+119	descrever	explicar	distinto	-	nao	Descrever relata características, explicar esclarece razões ou mecanismos.
+120	haver	ter	parcial	a expectativa	sim	Ambos admitem existência, ter direito indica titularidade. Excluí meses e anos.
+121	mover	observar	distinto	-	nao	Mover altera posição, observar acompanha sem produzir deslocamento.
+122	exigir	pedir	distinto	-	sim	Pedir admite recusa, exigir invoca obrigação ou impõe condição.
+123	entregar	render	distinto	-	sim	Entregar transfere, render produz retorno. Excluí canções, cadeira e quilos.
+124	afetar	influenciar	parcial	o andamento; a maneira; a disposição; a demanda	nao	Afetar imagem pode prejudicar, influenciar orienta. Excluí milhões sem referente.
+125	declarar	determinar	distinto	-	sim	Declarar reconhece ou proclama, determinar ordena ou fixa. Excluí guerra.
+126	chamar	convidar	parcial	os amigos; os artistas; a vizinha; a equipe	sim	Chamar pode convocar obrigatoriamente, convidar faculta comparecimento. Excluí atenção.
+127	chefiar	dirigir	parcial	a equipe; a quadrilha; a organização; o governo	nao	Dirigir teatro admite direção artística sem chefia. Excluí ira.
+128	conseguir	encontrar	parcial	as coisas; o espaço	nao	Conseguir garante obtenção, encontrar pode só localizar. Excluí independência.
+129	querer	tentar	distinto	-	nao	Querer expressa desejo, tentar requer ação. Excluí demanda e possibilidades.
+130	aumentar	estimular	distinto	-	nao	Aumentar produz crescimento, estimular pode apenas incentivá-lo. Excluí universidades.
+131	determinar	indicar	distinto	-	sim	Determinar fixa ou causa, indicar aponta sem impor resultado.
+132	declarar	estabelecer	distinto	-	sim	Declarar proclama, estabelecer institui ou fixa. Excluí guerra e expectativa.
+133	aproveitar	utilizar	parcial	as conexões; a coleção; a gravação	nao	Aproveitar implica tirar proveito, utilizar apenas empregar.
+134	observar	olhar	parcial	a mãe; a vitrine	sim	Observar igualdade pode significar respeitá-la, olhar dirige atenção visual.
+135	reduzir	restringir	distinto	-	sim	Restringir impõe limites, reduzir diminui efetivamente. Excluí discrepância e vida.
+136	emitir	lançar	distinto	-	sim	Emitir moeda cria unidades, lançar introduz circulação. Excluí autobiografia, música e marcha.
+137	expressar	indicar	parcial	as dificuldades; as limitações; a posição	nao	Indicar pode sugerir indiretamente, expressar manifesta. Excluí emissão.
+138	apontar	indicar	parcial	a fratura; as dificuldades; a emissão; os erros; a capacidade	sim	Indicar decisão pode recomendar, apontar pode identificar decisão existente.
+139	desencadear	gerar	parcial	as críticas; o aumento; as migrações; a mudança	nao	Desencadear inicia processo, gerar também produz recursos. Excluí renda.
+140	olhar	ver	distinto	-	nao	Olhar direciona atenção, ver pressupõe percepção. Excluí poupança.
+141	demonstrar	revelar	parcial	a contrariedade; a capacidade; a preocupação	nao	Revelar desvenda, demonstrar pode comprovar sem novidade.
+142	recolher	recuperar	parcial	os corpos	sim	Recolher dinheiro arrecada, recuperar restitui. Excluí terreno, praça e assinaturas.
+143	comentar	discutir	distinto	-	nao	Comentar emite observação, discutir examina ou debate.
+144	obter	ter	distinto	-	sim	Obter marca aquisição, ter descreve posse ou estado.
+145	investigar	comprovar	distinto	-	sim	Investigar apura, comprovar estabelece o fato mediante prova.
+146	passar	transmitir	parcial	a ideia; as informações	sim	Ambos comunicam conteúdo. Excluí tomada, semana, anos e dia.
+147	segurar	sustentar	parcial	o corpo; a parte	nao	Segurar retém, sustentar suporta peso ou defende versão. Excluí camisa.
+148	comprovar	verificar	parcial	o ganho; o aumento; a melhora; a evolução	sim	Verificar pode apenas conferir afirmações, comprovar exige evidências conclusivas.
+149	apoiar	favorecer	parcial	as candidaturas; o avanço; a desnuclearização	nao	Apoiar manifesta adesão, favorecer pode contribuir involuntariamente.
+150	apresentar	demonstrar	parcial	a contrariedade; a preocupação; a capacidade	sim	Apresentar resultados informa, demonstrar pode fundamentar. Excluí denúncia e candidatura.
+151	tornar	virar	distinto	-	nao	Tornar exige predicação, virar admite transformação direta. Excluí costas.
+152	despertar	estimular	parcial	a precaução; a cautela; o debate	nao	Despertar inicia reação, estimular pode intensificá-la. Excluí esquema e universidades.
+153	devolver	reverter	distinto	-	sim	Devolver restitui ao titular, reverter pode redirecionar valores. Excluí invasão e mutação.
+154	descrever	expressar	parcial	as limitações; a posição	nao	Descrever surpresa relata, expressar manifesta. Excluí atuação e conversas.
+155	desencadear	iniciar	parcial	o aumento; as migrações; a mudança	nao	Desencadear causa início, iniciar pode executar diretamente. Excluí agenda.
+156	estabelecer	pôr	distinto	-	sim	Estabelecer institui, pôr posiciona. Excluí ciência, obrigatoriedade e expectativa sem complemento.
+157	dobrar	estabilizar	distinto	-	nao	Dobrar multiplica por dois, estabilizar mantém o nível.
+158	caracterizar	identificar	distinto	-	sim	Caracterizar descreve atributos, identificar determina identidade ou detecta ocorrência.
+159	apresentar	expor	parcial	a marca; a comida; os resultados; a fragilidade	sim	Apresentar candidatura formaliza, expor apenas divulga ou explica.
+160	dizer	indicar	distinto	-	nao	Dizer verbaliza, indicar sinaliza. Excluí emissão, metade e verdade.
+161	afirmar	declarar	igual	-	sim	Ambos asseveram existência, embora declarar também admita ato judicial formal.
+162	atrair	chamar	parcial	a atenção; os clientes	sim	Atrair desperta interesse, chamar pode convocar. Excluí filas.
+163	criar	abrir	igual	-	sim	Ambos iniciam cadastro de conta. Abrir também possui uso contratual bancário.
+164	tentar	testar	parcial	as formações; as possibilidades	nao	Tentar visa conseguir, testar avalia funcionamento. Excluí vaga e classificação.
+165	aceitar	adotar	distinto	-	sim	Aceitar admite ou consente, adotar incorpora à prática. Excluí possibilidade.
+166	divulgar	exibir	parcial	os nomes; a carta; os detalhes; a nota	nao	Exibir pode restringir audiência, divulgar difunde. Excluí ciência e profundidade.
+167	oferecer	propor	parcial	a alteração	sim	Propor sugere medida, oferecer disponibiliza bens. Excluí biografia, igualdade e infinidade.
+168	alcançar	atingir	parcial	a posição; a dimensão; a cifra; a meta; a costa	nao	Atingir pessoas pode feri-las, alcançar pode apenas estabelecer contato.
+169	entender	perceber	parcial	a mudança; a atitude	nao	Perceber detecta movimento, entender pressupõe compreensão do significado.
+170	estabelecer	formar	parcial	a associação; o governo	sim	Estabelecer institui, formar também capacita. Excluí redução, obrigatoriedade e profissionais.
+171	anunciar	apresentar	parcial	os resultados	sim	Anunciar antecipa notícia, apresentar denúncia pode formalizar ato.
+172	definir	determinar	parcial	a rentabilidade; a classificação; o destino	sim	Determinar pode ordenar reclusão, definir pode só especificar seu conceito.
+173	expressar	revelar	parcial	a surpresa; a posição; as limitações	nao	Expressar manifesta, revelar descobre aspecto oculto. Excluí estrutura.
+174	recusar	rejeitar	parcial	os medicamentos; a chancela; a troca	sim	Rejeitar admite incompatibilidade orgânica, recusar pressupõe escolha. Excluí corrida e artes.
+175	ceder	conceder	parcial	o espaço	sim	Ceder transfere disponibilidade, conceder outorga. Excluí talento e prêmio.
+176	provar	demonstrar	parcial	a prática	sim	Demonstrar pode comprovar prática ou ensinar sua execução, provar exige evidência.
+177	apresentar	pôr	distinto	-	sim	Apresentar formaliza ou exibe, pôr posiciona. Excluí denúncia e candidatura.
+178	juntar	somar	parcial	os bilhões; os milhões	nao	Juntar reúne fisicamente, somar contabiliza. Excluí hóquei e cadáveres.
+179	concluir	encerrar	parcial	a entrevista; a carreira	sim	Concluir pressupõe completude, encerrar admite interrupção. Excluí espera e faculdade.
+180	conduzir	trazer	distinto	-	nao	Conduzir dirige investigação, trazer apresenta informação. Excluí editora e delação.
+181	conter	guardar	distinto	-	nao	Conter limita ou inclui, guardar conserva ou vigia. Excluí mega-sena.
+182	desencadear	provocar	igual	-	nao	Ambos causam os eventos descritos, com ênfase variável no início.
+183	aguardar	esperar	igual	-	nao	Ambos indicam espera pelos eventos, sem exigir expectativa favorável.
+184	buscar	encontrar	distinto	-	nao	Buscar procura, encontrar concretiza a busca.
+185	defender	proteger	parcial	os direitos; as casas; a população; a casa	sim	Defender continuidade expressa posição, proteger resguarda. Excluí manutenção e continuidade.
+186	concluir	finalizar	igual	-	nao	Ambos indicam término do tratamento, sem afirmar cura.
+187	recuperar	resgatar	parcial	as canções; o dinheiro; os corpos	sim	Resgatar pessoas indica salvamento, recuperar admite outros processos. Excluí praça.
+188	divulgar	revelar	parcial	a nota; a carta	nao	Divulgar difunde, revelar pode informar reservadamente. Excluí ciência.
+189	garantir	manter	parcial	a estabilidade; a paz	sim	Garantir assegura inclusive conquista futura, manter pressupõe situação existente.
+190	apresentar	dizer	parcial	os resultados	sim	Apresentar denúncia formaliza, dizer verbaliza. Excluí candidatura e metade.
+191	estimular	impulsionar	parcial	o esquema; as relações; a judicialização; o debate	nao	Impulsionar sugere avanço, estimular universidades pode apenas encorajá-las.
+192	encerrar	terminar	igual	-	nao	Ambos marcam o fim das atividades ou da espera.
+193	anotar	registrar	parcial	a evolução; a entrega; os gols	sim	Registrar pode oficializar, anotar apenas documenta. Excluí único sem referente.
+194	administrar	conduzir	parcial	a cidade; a editora	sim	Administrar gere recursos, conduzir dirige processos. Excluí história e êxodo.
+195	aumentar	impulsionar	distinto	-	nao	Aumentar implica crescimento, impulsionar favorece avanço. Excluí relações e plebiscito.
+196	passar	percorrer	parcial	o circuito; o caminho	nao	Percorrer cobre trajeto, passar pode só atravessar. Excluí dia, semana e anos.
+197	reunir	somar	parcial	os milhões; os bilhões	nao	Reunir agrega, somar totaliza quantidades ou ocorrências.
+198	indicar	mostrar	parcial	o desconforto; as dificuldades; a capacidade; a relação	nao	Indicar trabalho pode recomendar, mostrar trabalho exibe.
+199	favorecer	promover	parcial	o avanço; a disseminação; a reforma	nao	Favorecer facilita, promover pode organizar ou elevar alguém. Excluí limpa.
+200	montar	reunir	distinto	-	nao	Montar constitui equipe, reunir pode convocar integrantes existentes. Excluí características e centenas.
+201	dizer	significar	distinto	-	nao	Dizer enuncia, significar denota. Excluí louca, metade e verdade sem contexto.
+202	considerar	olhar	parcial	a indústria; a história	nao	Considerar distância pondera, olhar vitrine dirige visão. Excluí era.
+203	cortar	reduzir	parcial	as verbas; as emissões; a dívida	nao	Cortar pode suprimir integralmente. Excluí bilhão, discrepância e cabelo.
+204	explorar	investigar	parcial	a área; o esquema; o elo; o caso	sim	Explorar marca pode gerar receita, investigar apura circunstâncias.
+205	favorecer	incentivar	parcial	o avanço; a participação; a exportação; a disseminação	nao	Favorecer pode ser involuntário, incentivar guerra sugere estímulo deliberado.
+206	observar	ver	parcial	as tendências	sim	Ver admite percepção casual, observar envolve atenção ou cumprimento de norma.
+207	caracterizar	classificar	distinto	-	sim	Caracterizar aponta traços, classificar enquadra em categoria.
+208	alterar	rever	distinto	-	sim	Rever pode manter texto legal intacto, alterar exige mudança. Excluí família.
+209	favorecer	preferir	parcial	o lado	nao	Preferir escolhe, favorecer beneficia. Excluí bundas e vaga.
+210	demonstrar	descrever	distinto	-	nao	Demonstrar manifesta ou comprova, descrever relata. Excluí conversas.
+211	incluir	juntar	parcial	os cadáveres; as pessoas	nao	Incluir incorpora em conjunto, juntar aproxima. Excluí assistência e cidade.
+212	examinar	tratar	distinto	-	nao	Examinar avalia condições, tratar intervém no quadro clínico.
+213	prestar	trazer	parcial	a contribuição; os esclarecimentos	sim	Prestar pode cumprir dever formal. Excluí avaliação, análise, delação e atenção.
+214	anotar	apontar	parcial	os gols	nao	Anotar registra, apontar identifica sem escrever. Excluí único sem referente.
+215	incluir	trazer	parcial	a avaliação; a análise; a delação	nao	Trazer conteúdo equivale a incluir, trazer assistência pode significar prestar auxílio.
+216	aguentar	manter	distinto	-	nao	Aguentar suporta, manter conserva. Excluí estabilidade, atuação e quilômetro.
+217	colocar	instalar	parcial	a mina; as placas	nao	Colocar aparelho posiciona, instalar prepara funcionamento. Excluí mão e nome.
+218	limitar	reduzir	distinto	-	sim	Limitar fixa teto, reduzir exige queda. Excluí discrepância.
+219	exibir	revelar	parcial	a profundidade; os detalhes	nao	Exibir apresenta, revelar pode desvendar informação antes desconhecida.
+220	abater	cortar	parcial	o bilhão	sim	Abater deduz ou mata, cortar secciona. Excluí cabelo e cabeças.
+221	impulsionar	promover	parcial	as relações; a reforma; a judicialização	nao	Promover plebiscito pode organizá-lo, impulsionar apenas estimula. Excluí limpa e irmã.
+222	adquirir	assumir	distinto	-	sim	Adquirir incorpora bens, assumir aceita funções. Excluí selo, invenção e musculatura.
+223	gerar	produzir	parcial	as críticas; a concorrência; a renda	nao	Produzir fabrica bens, gerar indica consequência. Excluí cerveja, bomba e comédia.
+224	identificar	indicar	parcial	as dificuldades; as formas	sim	Identificar determina identidade, indicar pode apenas sinalizar suspeita.
+225	administrar	comandar	parcial	a cidade; a empresa	nao	Administrar gere recursos, comandar dirige ação. Excluí finanças e êxodo.
+226	juntar	unir	parcial	os nomes; as pessoas; os corações	nao	Juntar aproxima fisicamente, unir partido implica coesão. Excluí hóquei.
+227	incentivar	promover	parcial	a participação; a exportação; a reforma	nao	Promover irmã pode elevar cargo, incentivar encoraja. Excluí limpa.
+228	determinar	identificar	parcial	a característica; as formas	sim	Determinar rentabilidade pode causá-la, identificar apenas constata. Excluí reclusão.
+229	integrar	juntar	parcial	as camadas	nao	Integrar quadrilha significa pertencer, juntar reúne membros. Excluí hóquei e cadáveres.
+230	ultrapassar	contar	distinto	-	nao	Ultrapassar excede duração, contar mede ou enumera horas.
+231	comandar	controlar	parcial	a ação; a empresa	sim	Comandar dá ordens, controlar pode conter. Excluí incêndio e fogo.
+232	recuperar	retomar	parcial	a liderança; o terreno	sim	Retomar planos reinicia execução, recuperar pode só localizar. Excluí praça.
+233	mudar	virar	distinto	-	nao	Mudar altera, virar indica inversão ou transformação com outra construção. Excluí costas.
+234	apresentar	expressar	parcial	a posição; as limitações	sim	Apresentar formaliza candidatura, expressar manifesta posição. Excluí denúncia e candidatura da troca.
+235	indicar	nomear	distinto	-	sim	Indicar propõe pessoa, nomear investe formalmente. Excluí emissão e capacidade.
+236	considerar	encarar	parcial	o papel; as experiências; a hora	nao	Encarar pode enfrentar diretamente, considerar apenas pondera. Excluí distância.
+237	ligar	unir	parcial	os nomes; os corações; as ruas	nao	Ligar estabelece conexão, unir partido consolida coesão. Excluí faróis.
+238	conseguir	ganhar	parcial	a aprovação; a independência; o destaque	nao	Ganhar dinheiro sugere rendimento, conseguir admite empréstimo. Excluí disputa.
+239	aguentar	sustentar	parcial	o corpo; a parte	nao	Aguentar suporta pressão, sustentar versão defende relato. Excluí quilômetro e gritaria.
+240	obter	receber	parcial	a alta; a resposta	sim	Obter envolve consecução, receber pode ser passivo. Excluí gente e ligação.
+241	atrair	trazer	parcial	os clientes	nao	Atrair desperta interesse, trazer pode transportar. Excluí avaliação, filas, análise e delação.
+242	alterar	mudar	parcial	a lei; a concentração; os hábitos; a relação	sim	Mudar esquema pode substituí-lo, alterar admite ajuste. Excluí humanidade da equivalência.
+243	mover	mudar	distinto	-	sim	Mover ação ajuíza, mudar ação modifica. Excluí esquema e hábitos.
+244	alcançar	conseguir	parcial	a aprovação; a posição; a independência; a meta	nao	Conseguir coisas indica obtenção, alcançar pode indicar acesso físico. Excluí dimensão.
+245	expulsar	tirar	parcial	as forças; os aliados	sim	Expulsar implica imposição, tirar admite remoção voluntária. Excluí agressividade e potência.
+246	estimular	promover	parcial	a reforma; o debate	nao	Promover irmã pode elevar cargo, estimular encoraja. Excluí limpa.
+247	achar	obter	parcial	a resposta	nao	Achar localiza, obter conquista. Excluí vitória, iniciativa e classificação.
+248	manter	sustentar	parcial	a versão; a estabilidade; a base	nao	Sustentar corpo fornece apoio, manter pode conservar condição.
+249	achar	encontrar	igual	-	nao	Ambos indicam localização ou descoberta, inclusive figurada, dos objetos listados.
+250	estimular	favorecer	parcial	o avanço; a disseminação; o esquema; o debate	nao	Favorecer universidades pode conceder vantagens, estimular incentiva atividade.
+251	descrever	indicar	distinto	-	nao	Descrever detalha, indicar apenas aponta ou sugere.
+252	registrar	comunicar	distinto	-	sim	Registrar documenta internamente, comunicar informa destinatário.
+253	conceder	dar	parcial	o prêmio; os benefícios; a liberdade	sim	Conceder formaliza outorga, dar admite entrega material. Excluí início, vontade e conta.
+254	determinar	estabelecer	parcial	a redução; a reclusão; a obrigatoriedade	sim	Determinar rentabilidade pode causá-la, estabelecer pode fixá-la previamente.
+255	expor	revelar	parcial	a estrutura; a motivação; a fragilidade; a natureza	nao	Expor marca dá visibilidade, revelar pressupõe descoberta. Excluí comida.
+256	assumir	pegar	parcial	a liderança; a responsabilidade; o cargo	sim	Pegar sugere obtenção informal, assumir implica compromisso. Excluí fogo, ônibus e bola.
+257	adquirir	obter	parcial	a invenção; o selo	sim	Adquirir pode transferir titularidade. Excluí classificação, vitória e resposta.
+258	resgatar	retomar	parcial	as canções; os planos	nao	Resgatar recupera algo perdido, retomar reinicia. Excluí centro-americanos e corpos.
+259	associar	ligar	parcial	o pão; a direita; o nível; a história	sim	Ligar ruas conecta fisicamente, associar vincula conceitualmente. Excluí faróis.
+260	aceitar	receber	distinto	-	sim	Receber não implica consentimento, aceitar manifesta anuência. Excluí possibilidade.
+261	percorrer	seguir	parcial	o circuito; o caminho	nao	Seguir padrões implica conformidade, percorrer cobre extensão. Excluí dinheiro, padrões e cartilha.
+262	administrar	dirigir	parcial	a equipe; a cidade	nao	Dirigir teatro pode coordenar arte, administrar gere recursos. Excluí ira.
+263	apontar	mostrar	parcial	os erros; a fratura; o desconforto; a relação	nao	Apontar trabalho indica referência, mostrar pode exibir conteúdo.
+264	definir	estabelecer	parcial	a redução; a obrigatoriedade	sim	Definir classificação pode decidir resultado, estabelecer pode criar sistema classificatório.
+265	penhorar	arrestar	distinto	-	sim	Penhora vincula bem à execução, arresto assegura futura constrição.
+266	abandonar	rejeitar	distinto	-	sim	Abandonar pressupõe vínculo anterior, rejeitar pode recusar desde início.
+267	abordar	apresentar	distinto	-	sim	Abordar discute tema, apresentar denúncia pode iniciar ato processual.
+268	assumir	tomar	parcial	a liderança; a responsabilidade	sim	Tomar decisão escolhe, assumir decisão aceita responsabilidade. Excluí cargo sem posse.
+269	protestar	resgatar	distinto	-	sim	Protestar documenta inadimplemento, resgatar liquida ou recupera título.
+270	relatar	revelar	distinto	-	nao	Relatar narra fatos, revelar torna conhecida informação antes oculta.
+271	colocar	estabelecer	distinto	-	sim	Colocar posiciona, estabelecer institui. Excluí redução, nome, obrigatoriedade, médico, expectativa e mão.
+272	gravar	registrar	parcial	a euforia; a evolução; a entrega	sim	Gravar especifica suporte audiovisual, registrar admite relato escrito.
+273	adquirir	conquistar	parcial	o selo	nao	Conquistar pessoas obtém adesão. Excluí invenção, eleitor, plateia e gente.
+274	entender	enxergar	parcial	a mudança; a ligação	nao	Entender compreende, enxergar detecta visualmente. Excluí catedral sem contexto.
+275	impulsionar	motivar	parcial	a abertura; a judicialização	nao	Motivar pode originar tentativa, impulsionar acelera processo. Excluí relações.
+276	ceder	entregar	distinto	-	sim	Ceder pode transferir direitos, entregar pode apenas transferir posse. Excluí talento.
+277	monitorar	verificar	distinto	-	nao	Monitorar acompanha continuamente, verificar confere pontualmente. Excluí veracidade.
+278	alcançar	encontrar	parcial	a alegria	nao	Alcançar atinge patamar, encontrar localiza. Excluí meta e dimensão.
+279	administrar	controlar	parcial	as finanças	sim	Controlar restringe ou domina, administrar gere. Excluí incêndio e fogo.
+280	lembrar	recordar	igual	-	nao	Ambos evocam pessoas, eventos, histórias ou números na memória.
+281	enxergar	olhar	distinto	-	nao	Olhar dirige atenção, enxergar implica percepção visual ou compreensão.
+282	confundir	misturar	parcial	as respostas	nao	Confundir induz erro, misturar combina elementos. Excluí gozo.
+283	dividir	separar	parcial	as áreas; os perfis	sim	Dividir mesa pode significar compartilhar, separar pode reservar ou afastar.
+284	conquistar	obter	parcial	a vitória; a classificação	nao	Conquistar plateia ganha adesão. Excluí plateia, eleitor e gente com obter.
+285	obter	trazer	distinto	-	nao	Obter recebe ou conquista, trazer conduz resultado a outro destinatário.
+286	pedir	solicitar	parcial	a ajuda; a perícia; a inserção; as entregas; a intervenção	sim	Pedir desculpas expressa arrependimento, solicitar desculpas pode cobrá-las de outra pessoa.
+287	enxergar	observar	parcial	as tendências; a ligação	sim	Observar exige atenção ou cumprimento, enxergar indica percepção possível.
+288	impulsionar	lançar	distinto	-	nao	Lançar introduz ou estreia, impulsionar favorece avanço. Excluí relações e judicialização.
+289	demonstrar	mostrar	parcial	o desconforto; a contrariedade; a preocupação; a capacidade; a relação	nao	Mostrar trabalho pode apenas exibi-lo, demonstrar pode explicar execução.
+290	ver	visitar	parcial	a mulher	nao	Visitar requer deslocamento ou acesso, ver admite distância. Excluí coisa e rosto.
+291	alcançar	conquistar	parcial	a posição; a meta	nao	Alcançar eleitor estabelece contato, conquistar obtém adesão. Excluí dimensão.
+292	indiciar	denunciar	distinto	-	sim	Indiciar atribui autoria na investigação, denunciar formula acusação penal.
+293	estabelecer	tornar	distinto	-	sim	Estabelecer institui diretamente, tornar requer predicativo. Excluí colheita, escola e obra.
+294	propor	sugerir	parcial	o nome; a mudança; as ações; a alteração	sim	Propor pode formalizar iniciativa, sugerir biografia pode apenas recomendar leitura.
+295	associar	unir	parcial	os nomes	sim	Associar cria vínculo, unir pode fundir entidades. Excluí nível e pão.
+296	alcançar	obter	parcial	a vitória; a posição; a classificação; a meta	nao	Alcançar dimensão indica escala, obter resposta indica recebimento.
+297	atacar	combater	parcial	a ameaça; a corrupção; o fogo	nao	Atacar delegacias agride instalações, combater enfrenta ameaça. Excluí delegacias e unidade.
+298	indicar	sugerir	parcial	a produção; a mudança; o nome	sim	Sugerir capacidade admite inferência fraca, indicar pode apontar evidência concreta.
+299	apresentar	mostrar	parcial	o trabalho; o desconforto; os resultados; a relação	sim	Apresentar candidatura formaliza, mostrar apenas exibe seu conteúdo.
+300	desencadear	impulsionar	distinto	-	nao	Desencadear inicia processo, impulsionar pode acelerar processo existente. Excluí relações.
+301	contemplar	enxergar	distinto	-	sim	Contemplar pode incluir benefício ou admirar, enxergar indica percepção.
+302	atualizar	revisar	distinto	-	sim	Revisar examina termos, atualizar modifica conteúdo conforme condições atuais.
+303	descrever	relatar	parcial	as dificuldades; a atuação; as conversas	nao	Descrever caracteriza amizade, relatar narra acontecimentos ou comunica suspeita.
+304	descumprir	violar	igual	-	sim	Ambos indicam infração da lei, inclusive por omissão.
+305	haver	possuir	distinto	-	sim	Haver indica existência, possuir atribui titularidade. Excluí anos e meses.
+306	oferecer	prestar	distinto	-	sim	Oferecer disponibiliza, prestar efetiva serviço. Excluí ilustração, igualdade e infinidade.
+307	negar	rejeitar	parcial	as acusações; o pedido	sim	Negar atuação contesta ocorrência, rejeitar expressa desaprovação. Excluí corrida e artes.
+308	incentivar	motivar	parcial	a tentativa; a exportação; a participação	nao	Motivar pode causar eventos, incentivar apenas estimula sua ocorrência.
+309	arrecadar	recolher	parcial	as assinaturas; os milhões; a propina; os bilhões	sim	Recolher também pode significar pagar tributo. Excluí crianças e corpos.
+310	compartilhar	vender	distinto	-	sim	Venda envolve contraprestação, compartilhamento pode ocorrer gratuitamente.
+311	buscar	querer	distinto	-	nao	Buscar pressupõe esforço, querer expressa desejo. Excluí corrida e demanda.
+312	chamar	nomear	distinto	-	sim	Chamar convoca, nomear designa para cargo. Excluí atenção.
+313	construir	estabelecer	parcial	a imagem	nao	Construir desenvolve gradualmente, estabelecer consolida. Excluí redução, obrigatoriedade, máquina e quilômetro.
+314	mobilizar	mover	parcial	os amigos; os cozinheiros	sim	Mobilizar organiza participação, mover ação inicia processo. Excluí ação da troca.
+315	fechar	terminar	parcial	as carreiras; a rodada; a campanha	sim	Fechar acordo celebra pacto, terminar acordo pode extingui-lo.
+316	anunciar	dizer	distinto	-	nao	Anunciar comunica novidade publicamente, dizer admite relato privado. Excluí metade e qualidade.
+317	conceder	permitir	parcial	a entrada	sim	Conceder outorga benefício, permitir autoriza conduta. Excluí prêmio e aproximação.
+318	associar	juntar	parcial	as pessoas	nao	Associar cria vínculo, juntar aproxima fisicamente. Excluí nível, hóquei e cadáveres.
+319	atravessar	ultrapassar	parcial	a fronteira	nao	Atravessar percorre extensão, ultrapassar excede limite. Excluí cena e milhões.
+320	exibir	expressar	parcial	a surpresa; as limitações	nao	Exibir apresenta visualmente, expressar traduz posição. Excluí nomes e detalhes.
+321	exibir	representar	distinto	-	sim	Exibir mostra diretamente, representar pode simbolizar ou constituir. Excluí encarnação.
+322	revisar	anular	distinto	-	sim	Revisão pode confirmar decisão, anulação retira sua validade.
+323	integrar	unir	parcial	as camadas	nao	Integrar partido significa pertencer, unir pressupõe coesão. Excluí corações.
+324	encontrar	obter	parcial	a resposta; o espaço	nao	Encontrar montante localiza, obter implica aquisição. Excluí vitória e classificação.
+325	eliminar	expulsar	distinto	-	sim	Eliminar pode destruir, expulsar impõe saída. Excluí tarifas.
+326	atender	servir	parcial	o público	nao	Servir oferece alimentos, atender satisfaz demanda. Excluí receitas, canapés, direitos e comida.
+327	anunciar	revelar	parcial	os representantes; a criação; a demissão	nao	Revelar expõe informação desconhecida, anunciar pode reiterar informação pública.
+328	anunciar	divulgar	parcial	os representantes; a demissão; a criação; a nota	nao	Anunciar carta pode antecipar publicação, divulgar disponibiliza conteúdo. Excluí ciência.
+329	expressar	falar	parcial	a posição	nao	Falar verbaliza, expressar admite gestos. Excluí série e limitações.
+330	adotar	tomar	parcial	a decisão	sim	Adotar incorpora orientação, tomar iniciativa começa ação. Excluí tom, discurso e conta.
+331	fazer	realizar	parcial	a edição; a operação; a pesquisa	nao	Realizar executa atividade. Excluí questão, diferença e parte, construções idiomáticas.
+332	rever	verificar	distinto	-	sim	Rever reexamina, verificar apura ou confirma. Excluí família.
+333	decidir	determinar	parcial	a reclusão; o destino	sim	Determinar pode ordenar, decidir partidas define vencedor. Excluí rentabilidade e característica.
+334	monitorar	observar	parcial	as tendências; o furacão	nao	Monitorar implica acompanhamento sistemático, observar admite percepção pontual.
+335	dizer	relatar	parcial	as dificuldades; a verdade	nao	Relatar detalha acontecimentos, dizer pode apenas enunciar. Excluí qualidade e metade.
+336	envolver	incluir	parcial	a administração; a assistência; a cidade	sim	Envolver dupla pode implicá-la em ilícito, incluir apenas agrega. Excluí carne.
+337	indicar	revelar	distinto	-	nao	Indicar sugere indícios, revelar dá conhecimento mais conclusivo.
+338	criar	formar	parcial	os espaços; a associação; o governo	sim	Formar profissionais capacita. Excluí profissionais e chances sem construção comum.
+339	conquistar	ganhar	parcial	o destaque; o eleitor; a disputa; a plateia; a gente	nao	Ganhar dinheiro admite recebimento sem esforço, conquistar sugere mérito.
+340	divulgar	expor	parcial	a marca; a carta; a nota	nao	Expor fragilidade pode vulnerabilizar, divulgar difunde informação. Excluí comida.
+341	oferecer	servir	distinto	-	nao	Oferecer permite escolha, servir efetiva apresentação. Excluí ilustração, igualdade e infinidade.
+342	juntar	reunir	igual	-	nao	Ambos agrupam ou agregam elementos. Excluí hóquei sem complemento.
+343	destacar	mostrar	distinto	-	nao	Destacar dá relevo, mostrar apresenta sem garantir ênfase.
+344	reunir	unir	parcial	as características; os nomes; as ações	nao	Reunir partido pode convocar membros, unir cria coesão. Excluí centenas.
+345	cobrar	exigir	parcial	a iniciativa; as mudanças; a comprovação; a parte	sim	Cobrar propina pode pedir pagamento, exigir implica imposição.
+346	encontrar	identificar	parcial	as formas; a epidemia	sim	Encontrar parte localiza, identificar determina identidade. Excluí alegria.
+347	congregar	unir	parcial	o partido; os corações	nao	Unir negócios pode fundir empresas, congregar reúne. Excluí punhado e economias.
+348	alterar	trocar	distinto	-	sim	Alterar lei modifica conteúdo, trocar substitui diploma. Excluí concentração e passes.
+349	apontar	citar	parcial	os erros; os nomes	sim	Citar decisão invoca precedente, apontar pode identificar falha. Excluí cambada.
+350	diminuir	reduzir	igual	-	nao	Ambos indicam queda de quantidade, duração ou diferença.
+351	apoiar	sustentar	parcial	a versão; o corpo; a desnuclearização	sim	Sustentar versão pode defendê-la formalmente, apoiar pode apenas endossar. Excluí consulta.
+352	expor	mostrar	parcial	a comida; a marca; o trabalho; o desconforto; a relação	nao	Expor fragilidade pode criar vulnerabilidade, mostrar apenas evidencia.
+353	dirigir	liderar	parcial	a equipe; as entidades	nao	Liderar indica posição, dirigir implica gestão. Excluí ira, intenções e lista.
+354	enviar	transmitir	parcial	a notificação; as mensagens; as informações; a mensagem	sim	Enviar ideia pode remeter documento, transmitir pode explicar conceito. Excluí tomada.
+355	estimular	motivar	parcial	a tentativa; as universidades; o debate	nao	Motivar eventos pode explicar sua causa, estimular incentiva desenvolvimento.
+356	considerar	observar	distinto	-	sim	Considerar pondera, observar pode respeitar igualdade ou acompanhar tendências.
+357	guardar	manter	parcial	a relação	sim	Guardar placa armazena, manter pode conservar instalada. Excluí atuação e mega-sena.
+358	adotar	utilizar	parcial	o tom; a estratégia; o discurso	nao	Adotar implica escolha inicial, utilizar descreve emprego. Excluí conexões e gravação.
+359	investigar	verificar	parcial	a veracidade; o elo	sim	Investigar aprofunda apuração, verificar pode conferir pontualmente. Excluí esquema da equivalência.
+360	comprometer	envolver	distinto	-	sim	Comprometer prejudica ou implica, envolver inclui. Excluí carne, entrada e ilegalidade.
+361	descobrir	encontrar	parcial	o monte; o espaço; a coisa	nao	Descobrir destino toma conhecimento, encontrar pode localizar lugar já conhecido.
+362	demonstrar	destacar	distinto	-	nao	Demonstrar evidencia, destacar enfatiza. Excluí acusações como objeto de demonstrar.
+363	dar	prestar	parcial	a contribuição; os esclarecimentos	sim	Dar atenção admite cuidado, prestar indica concentração. Excluí início, vontade e conta.
+364	arrecadar	reunir	parcial	os bilhões; os milhões	sim	Arrecadar obtém recursos, reunir pode agregar valores existentes. Excluí características e centenas.
+365	achar	buscar	distinto	-	nao	Achar indica encontro, buscar tentativa sem garantia. Excluí iniciativa e afirmação.
+366	citar	dizer	parcial	os nomes	sim	Citar pode convocar judicialmente, dizer verbaliza. Excluí cambada, qualidade e metade.
+367	criar	gerar	parcial	a concorrência; os espaços; as chances; a renda	nao	Gerar críticas indica consequência, criar pode envolver autoria deliberada.
+368	alcançar	pegar	distinto	-	nao	Alcançar ônibus não implica embarcar, pegar sim. Excluí dimensão, fogo e meta.
+369	apresentar	representar	parcial	a ameaça	sim	Apresentar denúncia formaliza ato, representar pode simbolizar. Excluí candidatura e voto.
+370	aceitar	reconhecer	parcial	a possibilidade	sim	Reconhecer independência pode ter efeito diplomático, aceitar condições manifesta consentimento.
+371	dizer	falar	parcial	as coisas; as palavras; a metade; a verdade	nao	Falar palavras enfatiza pronúncia, dizer comunica conteúdo. Excluí série e qualidade.
+372	adquirir	alcançar	parcial	a dimensão	sim	Adquirir selo obtém titularidade, alcançar indica patamar. Excluí invenção, musculatura e meta.
+373	abraçar	aceitar	parcial	a mudança	sim	Abraçar sugere adesão ativa, aceitar herança tem efeito sucessório. Excluí censura.
+374	ampliar	expandir	igual	-	nao	Ambos indicam aumento de extensão, alcance ou abrangência.
+375	conduzir	mover	distinto	-	sim	Mover ação ajuíza, conduzir acompanha andamento. Excluí editora e mundo.
+376	concluir	terminar	parcial	a faculdade; o ensino; a campanha; a rodada; o inquérito	sim	Concluir exige completude, terminar carreira pode indicar interrupção antecipada.
+377	consultar	questionar	distinto	-	sim	Consultar busca informação, questionar pode contestar validade. Excluí ausência.
+378	ganhar	obter	parcial	a classificação; a vitória; o destaque	nao	Ganhar dinheiro indica rendimento, obter admite empréstimo. Excluí disputa.
+379	atribuir	dar	parcial	a culpa; a parte	sim	Atribuir pode imputar responsabilidade, dar pode entregar. Excluí início, aparição e vontade.
+380	prender	segurar	parcial	a respiração	sim	Prender pessoas pode privar liberdade, segurar contém fisicamente. Excluí resultado.
+381	apresentar	exibir	parcial	os resultados; os nomes; os detalhes; a profundidade	sim	Apresentar denúncia formaliza acusação, exibir apenas mostra documento.
+382	descobrir	identificar	parcial	as formas; a epidemia; o destino	nao	Descobrir pode localizar, identificar reconhece natureza ou identidade.
+383	descrever	representar	distinto	-	sim	Descrever narra atributos, representar pode encenar ou simbolizar. Excluí encarnação.
+384	coletar	eliminar	distinto	-	sim	Coleta incorpora dados, eliminação remove registros.
+385	emprestar	entregar	distinto	-	sim	Empréstimo pressupõe restituição, entrega apenas transfere a posse imediata.
+386	investigar	procurar	distinto	-	sim	Investigar diretor apura conduta, procurar tenta localizá-lo. Excluí ajuda e assessoria.
+387	anunciar	indicar	distinto	-	sim	Anunciar comunica decisão, indicar representantes pode propor designação. Excluí capacidade.
+388	encarar	enfrentar	parcial	as dificuldades; os problemas	nao	Encarar admite atitude interpretativa, enfrentar pressupõe confronto. Excluí era e hora.
+389	chefiar	liderar	parcial	a quadrilha; a organização; o governo; as entidades	nao	Chefiar pressupõe autoridade, liderar admite influência informal. Excluí intenções e lista.
+390	encarar	enxergar	parcial	as experiências; o papel	nao	Encarar pode fixar olhar, enxergar percebe ou compreende. Excluí hora.
+391	chefiar	comandar	igual	-	nao	Ambos indicam exercício de direção ou autoridade. Excluí festa com chefiar.
+392	comandar	conduzir	parcial	a editora; a empresa	nao	Comandar investigação implica autoridade, conduzir pode executar. Excluí história.
+393	conhecer	descobrir	distinto	-	nao	Conhecer indica familiaridade, descobrir marca acesso inicial à informação.
+394	abordar	enfrentar	distinto	-	nao	Abordar discute tema, enfrentar lida diretamente com problema. Excluí era.
+395	pegar	tomar	parcial	o ônibus; a bola	nao	Tomar decisão delibera. Excluí iniciativa, fogo, decisão e conta sem equivalência natural.
+396	desejar	querer	parcial	a paz; a radicalização; a transformação	nao	Desejar sorte pode ser saudação, querer sorte expressa aspiração. Excluí demanda.
+397	afastar	separar	distinto	-	sim	Afastar senador pode suspender funções, separar apenas isola ou distingue.
+398	descobrir	procurar	distinto	-	nao	Descobrir implica êxito, procurar indica busca. Excluí ajuda e assessoria.
+399	colocar	incluir	parcial	o nome; o médico; a cidade	nao	Colocar pode posicionar, incluir incorpora em conjunto. Excluí mão.
+400	estabelecer	instalar	distinto	-	nao	Estabelecer fixa condições, instalar monta equipamentos. Excluí redução, expectativa e obrigatoriedade.
+401	começar	inaugurar	parcial	a coluna; a campanha	nao	Inaugurar hotel abre ao público, começar pode iniciar construção. Excluí troca.
+402	controlar	dominar	parcial	o incêndio; o fogo; a área; a agenda	nao	Dominar tecnologia indica proficiência, controlar pode restringir acesso. Excluí paradas.
+403	demonstrar	exibir	parcial	a contrariedade; a capacidade; a preocupação; a profundidade	nao	Demonstrar pode fundamentar, exibir apenas mostra. Excluí nomes e detalhes.
+404	consultar	verificar	parcial	a programação	nao	Consultar busca informação, verificar comprova. Excluí melhora, veracidade e evolução.
+405	marcar	registrar	parcial	os gols	sim	Marcar entrega agenda, registrar documenta. Excluí euforia e carreira.
+406	negar	recusar	parcial	a chancela; o pedido	sim	Negar medicamentos impede fornecimento, recusar pode rejeitar recebimento. Excluí atuação.
+407	apresentar	revelar	parcial	a motivação; a estrutura; a natureza; os resultados	sim	Apresentar candidatura formaliza, revelar divulga algo desconhecido.
+408	afastar	tirar	parcial	as autoridades; o senador; o deputado	sim	Afastar pode suspender temporariamente, tirar pode remover definitivamente. Excluí potência.
+409	indicar	significar	parcial	a vitalidade	nao	Indicar sugere, significar pode implicar consequência necessária. Excluí louca.
+410	expressar	representar	parcial	a posição; as limitações	sim	Representar ameaça significa constituí-la, expressar pode verbalizá-la. Excluí encarnação.
+411	fazer	adiar	distinto	-	nao	Fazer executa investimentos, adiar transfere execução para depois.
+412	abandonar	dispensar	distinto	-	sim	Abandonar rompe vínculo, dispensar libera ou considera desnecessário. Excluí faixa.
+413	somar	unir	parcial	os milhões; os bilhões	nao	Somar totaliza, unir conecta sem cálculo. Excluí partido e corações.
+414	dizer	revelar	parcial	a motivação; a verdade	nao	Revelar pressupõe informação desconhecida, dizer pode repetir. Excluí estrutura e natureza.
+415	promover	propor	distinto	-	sim	Promover executa ou estimula, propor submete ideia. Excluí limpa e irmã.
+416	achar	considerar	parcial	a iniciativa; a avaliação	nao	Achar e considerar avaliam com predicativo, considerar distância pode apenas ponderá-la.
+417	expressar	significar	parcial	a surpresa; a vitalidade	nao	Expressar manifesta, significar denota ou implica. Excluí louca e elevação.
+418	dizer	expressar	parcial	a posição	nao	Expressar admite manifestações não verbais, dizer verbaliza. Excluí surpresa e metade.
+419	acessar	alcançar	distinto	-	sim	Acessar celular envolve uso, alcançar pode indicar proximidade. Excluí dimensão e meta.
+420	estabelecer	nomear	distinto	-	sim	Estabelecer local fixa destino, nomear atribui nome. Excluí obrigatoriedade, redução e expectativa.
+421	aceitar	assumir	parcial	a responsabilidade	sim	Aceitar cargo precede exercício, assumir marca início. Excluí censura.
+422	citar	relatar	distinto	-	sim	Citar menciona, relatar desenvolve narrativa. Excluí cambada e nomes com relatar.
+423	colocar	pôr	igual	-	nao	Ambos indicam colocação física ou figurada, com os mesmos complementos.
+424	guardar	preservar	parcial	a vida; a estrutura	sim	Guardar imagem pode arquivar, preservar protege integridade. Excluí mega-sena.
+425	aumentar	promover	distinto	-	nao	Aumentar efetiva crescimento, promover fomenta. Excluí limpa, irmã e reforma.
+426	acompanhar	monitorar	parcial	o furacão; o encontro; a divulgação	nao	Acompanhar caravana pode significar viajar junto. Excluí diversão.
+427	identificar	reconhecer	parcial	a parte; a epidemia; as formas	sim	Reconhecer independência pode formalizar aceitação, identificar apenas distingue ou detecta.
+428	incluir	integrar	parcial	as camadas; a assistência	sim	Integrar quadrilha significa pertencer, incluir quadrilha pressupõe conjunto externo.
+429	integrar	reunir	parcial	as características	sim	Integrar força-tarefa indica participação, reunir convoca integrantes. Excluí centenas.
+430	citar	indicar	parcial	as dificuldades; a necessidade	sim	Citar nomes menciona, indicar nomes pode recomendar candidatos. Excluí cambada.
+431	adquirir	conseguir	parcial	as coisas; o selo; a independência	sim	Adquirir invenção pode envolver titularidade, conseguir pode obter acesso. Excluí aprovação.
+432	apontar	demonstrar	distinto	-	nao	Apontar sinaliza, demonstrar apresenta evidências mais fortes. Excluí decisão.
+433	conduzir	liderar	parcial	a editora; as entidades	nao	Liderar implica comando, conduzir admite execução. Excluí intenções, história e lista.
+434	impulsionar	mobilizar	distinto	-	nao	Mobilizar reúne recursos, impulsionar estimula avanço. Excluí plebiscito, relações e judicialização.
+435	comer	consumir	parcial	o sushi; o arroz; o churrasco; os bois	nao	Comer indica ingestão, consumir abrange gasto. Excluí gás e investimentos.
+436	comandar	dirigir	parcial	a equipe; a empresa; a ação	nao	Dirigir teatro admite direção artística, comandar pressupõe autoridade. Excluí ira.
+437	reunir	trazer	parcial	as características	nao	Reunir agrega, trazer pode transportar ou apresentar. Excluí delação.
+438	administrar	chefiar	parcial	o governo; a organização	nao	Administrar gere recursos, chefiar exerce autoridade. Excluí êxodo e finanças.
+439	anunciar	declarar	distinto	-	sim	Declarar guerra formaliza ato, anunciar pode apenas comunicar decisão anterior.
+440	possuir	ter	igual	-	sim	Ambos expressam titularidade ou disponibilidade. Possuir também designa posse jurídica.
+441	entregar	repassar	parcial	a parte; o valor	sim	Repassar pressupõe circulação anterior, entregar admite primeira transferência. Excluí cadeira.
+442	desencadear	despertar	parcial	a ansiedade	nao	Despertar suscita reação, desencadear inicia processo. Excluí aumento, migrações e mudança.
+443	impulsionar	mover	distinto	-	sim	Mover ação ajuíza, impulsionar promove andamento. Excluí relações e senhor.
+444	mandar	transmitir	parcial	as informações; as mensagens; o abraço	sim	Transmitir ideia pode explicar, mandar pode enviar documento. Excluí dinheiro e tomada.
+445	aprender	estudar	distinto	-	nao	Estudar descreve esforço, aprender implica aquisição de conhecimento.
+446	impulsionar	incentivar	parcial	a participação; a exportação; a judicialização	nao	Incentivar guerra encoraja, impulsionar pode intensificar conflito existente. Excluí relações.
+447	apontar	exibir	distinto	-	nao	Apontar indica ou identifica, exibir apresenta diretamente ao observador.
+448	apontar	identificar	parcial	os erros; a fratura	sim	Identificar parte estabelece identidade, apontar pode apenas indicar sua localização.
+449	impor	pôr	distinto	-	sim	Impor sanções exerce autoridade, pôr posiciona. Excluí atrações, aparato e ciência.
+450	suspender	interromper	distinto	-	sim	Suspensão preserva tempo transcorrido, interrupção reinicia contagem do prazo.
+451	dar	pôr	distinto	-	sim	Dar ciência comunica formalmente, pôr requer outra construção. Excluí início e vontade.
+452	pedir	querer	distinto	-	nao	Pedir exterioriza solicitação, querer expressa desejo. Excluí corrida e demanda.
+453	expressar	mostrar	parcial	a surpresa; o desconforto; as limitações; a posição	nao	Mostrar trabalho exibe produto, expressar comunica conteúdo. Excluí trabalho.
+454	considerar	consultar	distinto	-	nao	Considerar pondera, consultar busca informação diretamente. Excluí era e distância.
+455	dirigir	orientar	parcial	a ação; o exercício	nao	Dirigir equipe implica comando, orientar pode apenas aconselhar. Excluí ira e teatro.
+456	exibir	oferecer	distinto	-	nao	Exibir mostra, oferecer disponibiliza sem necessariamente mostrar. Excluí igualdade e infinidade.
+457	desafiar	questionar	parcial	a proibição; a metodologia	sim	Desafiar atletas propõe disputa, questionar interroga. Excluí ausência.
+458	assumir	ocupar	distinto	-	sim	Assumir marca ingresso, ocupar descreve exercício continuado. Excluí responsabilidade.
+459	congregar	juntar	parcial	os negócios; as pessoas	nao	Congregação pressupõe agregação coletiva. Excluí cadáveres, economias, hóquei e punhado.
+460	enxergar	perceber	parcial	a agressão; a ligação; a movimentação; a aproximação	nao	Enxergar catedral exige visão, perceber admite outras pistas sensoriais.
