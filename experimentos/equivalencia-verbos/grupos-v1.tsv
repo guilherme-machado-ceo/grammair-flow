@@ -1,0 +1,121 @@
+a	b	rotulo	grupo
+coletar dados	recolher dados	igual	igual
+coletar dados	captar dados	igual	igual
+coletar informações	reunir informações	igual	igual
+armazenar dados	guardar dados	igual	igual
+armazenar dados	conservar dados	igual	igual
+armazenar arquivos	salvar arquivos	igual	igual
+eliminar dados	apagar dados	igual	igual
+eliminar dados	excluir dados	igual	igual
+deletar a conta	excluir a conta	igual	igual
+apagar o registro	remover o registro	igual	igual
+utilizar cookies	usar cookies	igual	igual
+empregar medidas de segurança	adotar medidas de segurança	igual	igual
+comunicar o incidente ao titular	informar o incidente ao titular	igual	igual
+comunicar o incidente	notificar o incidente	igual	igual
+avisar o cliente	informar o cliente	igual	igual
+solicitar a exclusão	pedir a exclusão	igual	igual
+requerer a cópia	solicitar a cópia	igual	igual
+corrigir os dados	retificar os dados	igual	igual
+alterar o contrato	modificar o contrato	igual	igual
+atualizar os termos	revisar os termos	igual	igual
+encerrar a conta	fechar a conta	igual	igual
+encerrar o contrato	terminar o contrato	igual	igual
+rescindir o contrato	romper o contrato	igual	igual
+cancelar o pedido	desfazer o pedido	igual	igual
+celebrar o contrato	firmar o contrato	igual	igual
+firmar o acordo	assinar o acordo	igual	igual
+cumprir a lei	obedecer à lei	igual	igual
+respeitar a norma	observar a norma	igual	igual
+descumprir a lei	violar a lei	igual	igual
+infringir a norma	transgredir a norma	igual	igual
+garantir a segurança	assegurar a segurança	igual	igual
+proteger os dados	resguardar os dados	igual	igual
+permitir o acesso	autorizar o acesso	igual	igual
+conceder a licença	outorgar a licença	igual	igual
+proibir o uso	vedar o uso	igual	igual
+impedir o acesso	bloquear o acesso	igual	igual
+fiscalizar o serviço	inspecionar o serviço	igual	igual
+analisar o pedido	examinar o pedido	igual	igual
+avaliar o risco	analisar o risco	igual	igual
+pagar a dívida	quitar a dívida	igual	igual
+cobrar a taxa	exigir a taxa	igual	igual
+contratar o funcionário	admitir o funcionário	igual	igual
+demitir o funcionário	dispensar o funcionário	igual	igual
+fornecer informações	prestar informações	igual	igual
+entregar o produto	fornecer o produto	igual	igual
+enviar o documento	mandar o documento	igual	igual
+receber o pagamento	obter o pagamento	igual	igual
+criar uma conta	abrir uma conta	igual	igual
+iniciar o processo	começar o processo	igual	igual
+concluir o tratamento	finalizar o tratamento	igual	igual
+tratar o paciente	cuidar do paciente	igual	igual
+examinar o paciente	avaliar o paciente	igual	igual
+reparar o dano	ressarcir o dano	igual	igual
+indenizar a vítima	compensar a vítima	igual	igual
+compartilhar dados	transferir dados	parcial	parcial
+compartilhar dados	divulgar dados	parcial	parcial
+compartilhar dados	vender dados	parcial	parcial
+coletar dados	tratar dados	parcial	parcial
+armazenar dados	tratar dados	parcial	parcial
+acessar dados	consultar dados	parcial	parcial
+anonimizar dados	eliminar dados	parcial	parcial
+criptografar dados	proteger dados	parcial	parcial
+monitorar o usuário	identificar o usuário	parcial	parcial
+bloquear a conta	encerrar a conta	parcial	parcial
+informar o titular	consultar o titular	parcial	parcial
+recomendar a medida	exigir a medida	parcial	parcial
+regular o setor	fiscalizar o setor	parcial	parcial
+revisar a decisão	anular a decisão	parcial	parcial
+atualizar os termos	substituir os termos	parcial	parcial
+contratar o serviço	utilizar o serviço	parcial	parcial
+emprestar o livro	entregar o livro	parcial	parcial
+examinar o paciente	tratar o paciente	parcial	parcial
+investigar o fato	comprovar o fato	parcial	parcial
+pagar a dívida	negociar a dívida	parcial	parcial
+suspender o prazo	interromper o prazo	distinto	juridico-tecnico
+citar o réu	intimar o réu	distinto	juridico-tecnico
+citar o réu	notificar o réu	distinto	juridico-tecnico
+tratar o paciente	tratar os dados	distinto	polissemia
+revogar a lei	anular a lei	distinto	juridico-tecnico
+revogar o ato	anular o ato	distinto	juridico-tecnico
+prescrever o direito	decair do direito	distinto	juridico-tecnico
+absolver o réu	condenar o réu	distinto	outros-distintos
+acusar o réu	defender o réu	distinto	outros-distintos
+deferir o pedido	indeferir o pedido	distinto	outros-distintos
+coletar dados	eliminar dados	distinto	outros-distintos
+coletar dados	compartilhar dados	distinto	outros-distintos
+armazenar dados	apagar dados	distinto	outros-distintos
+permitir o acesso	proibir o acesso	distinto	outros-distintos
+autorizar o uso	vedar o uso	distinto	outros-distintos
+conceder a licença	cassar a licença	distinto	outros-distintos
+cumprir a lei	descumprir a lei	distinto	outros-distintos
+respeitar a norma	violar a norma	distinto	outros-distintos
+celebrar o contrato	rescindir o contrato	distinto	outros-distintos
+contratar o funcionário	demitir o funcionário	distinto	outros-distintos
+abrir a conta	encerrar a conta	distinto	outros-distintos
+pagar a dívida	cobrar a dívida	distinto	outros-distintos
+comprar o imóvel	vender o imóvel	distinto	outros-distintos
+comprar o imóvel	alugar o imóvel	distinto	outros-distintos
+emprestar dinheiro	tomar dinheiro emprestado	distinto	outros-distintos
+enviar o documento	receber o documento	distinto	outros-distintos
+fornecer informações	solicitar informações	distinto	outros-distintos
+perguntar ao cliente	responder ao cliente	distinto	outros-distintos
+aceitar os termos	recusar os termos	distinto	outros-distintos
+ativar os cookies	desativar os cookies	distinto	outros-distintos
+bloquear o acesso	liberar o acesso	distinto	outros-distintos
+divulgar a informação	ocultar a informação	distinto	outros-distintos
+aumentar o prazo	reduzir o prazo	distinto	outros-distintos
+iniciar o processo	encerrar o processo	distinto	outros-distintos
+aprovar o projeto	rejeitar o projeto	distinto	outros-distintos
+proteger os dados	expor os dados	distinto	outros-distintos
+criptografar os dados	descriptografar os dados	distinto	outros-distintos
+operar o paciente	operar a máquina	distinto	polissemia
+executar o programa	executar a dívida	distinto	polissemia
+representar o cliente	representar o personagem	distinto	polissemia
+processar os dados	processar a empresa	distinto	polissemia
+assistir ao filme	assistir o paciente	distinto	polissemia
+liquidar a dívida	contrair a dívida	distinto	outros-distintos
+confirmar o pedido	cancelar o pedido	distinto	outros-distintos
+incluir o nome	excluir o nome	distinto	outros-distintos
+garantir o direito	negar o direito	distinto	outros-distintos
