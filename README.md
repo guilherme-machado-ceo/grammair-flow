@@ -47,6 +47,12 @@ cd frontend && npm test
 
 Os testes de estatística exigem R com `jsonlite`, `quanteda` e `quanteda.textstats`. A variável `RSCRIPT` indica outro executável do R, se preciso.
 
+Prova cega: `backend/tests/prova_cega.json` traz 120 frases com a resposta esperada, escritas antes de o motor ser executado. O gabarito não muda para combinar com o motor; o que estiver errado nele vai para relatório.
+
+```
+cd backend && python scripts/prova_cega.py --erros
+```
+
 ## Publicação
 
 Cada merge na `main` testa, constrói a imagem e atualiza a função no AWS Lambda, pelo workflow `deploy-aws.yml`.
@@ -54,6 +60,11 @@ Cada merge na `main` testa, constrói a imagem e atualiza a função no AWS Lamb
 ## Limites conhecidos
 
 - **Sentido do verbo.** O método é heurístico: reconhece participantes por listas de lemas, sem compreensão semântica plena.
+- **Complemento ligado ao nome vizinho.** Em "o controlador fornece os dados ao operador", o analisador sintático prende "ao operador" ao substantivo anterior, e não ao verbo, e o participante se perde. No corpus Porttinari, essa ligação ao nome está certa na maioria dos casos, e por isso não há regra geral que a desfaça sem piorar outras frases.
+- **Pronomes presos ao verbo.** Em "exige-se", o "se" é reconhecido. Em "enviá-lo" e "disse-lhe", o pronome ainda não entra como participante.
+- **Regência.** Só há aviso para os verbos que têm regra em `sentidos.json`. "Fomos no cinema" e "agradou o cliente" passam sem aviso.
+- **Caixa alta.** Um trecho com três ou mais palavras seguidas em maiúsculas é lido em minúsculas, e os nomes próprios dele perdem a marca de nome próprio.
+- **Outro idioma.** Texto em outra língua é aceito e analisado como se fosse português, sem aviso.
 - **Publicação.** O workflow testa uma imagem e reconstrói outra ao publicar. A evolução prevista é promover a mesma imagem, identificada por *digest*, a impressão digital do arquivo.
 - **Licença do PANVIEIRA.** O texto copiado será atualizado quando o repositório de origem harmonizar as cláusulas de uso comercial.
 
