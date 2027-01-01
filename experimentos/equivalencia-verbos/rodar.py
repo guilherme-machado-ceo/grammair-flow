@@ -79,7 +79,66 @@ def denso(nome):
     return (va * vb).sum(1), {"milhoes_param": round(n / 1e6, 1), "ms_por_frase": round((t1 + t2) / (2 * len(PARES)) * 1000, 3), "rev": rev}
 
 
+def _tokenizador_compativel(pasta):
+    """O runtime no commit fixado só aceita o normalizador NFC simples. Se o modelo trouxer
+    uma sequência equivalente, grava a forma simples; se trouxer outra coisa, para."""
+    f = pasta / "tokenizer.json"; d = json.loads(f.read_text(encoding="utf-8")); n = d.get("normalizer") or {}
+    print("NORMALIZADOR", json.dumps(n)[:400], flush=True)
+    if n.get("type") == "Sequence":
+        tipos = [x["type"] for x in n["normalizers"]]
+        extra = [t for t in tipos if t not in ("NFC", "Lowercase")]
+        if extra or "NFC" not in tipos:
+            raise ValueError(f"normalizador não suportado: {tipos}")
+        d["normalizer"] = {"type": "NFC"}; f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    # os pares já estão em minúsculas; Lowercase não muda nada neles
+
+
+def nli():
+    """Implicação nos dois sentidos, menos contradição."""
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    hf = "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"; dev = "cuda" if torch.cuda.is_available() else "cpu"
+    tk = AutoTokenizer.from_pretrained(hf); m = AutoModelForSequenceClassification.from_pretrained(hf).to(dev).eval()
+    r = {v.lower(): k for k, v in m.config.id2label.items()}
+    def f(x): return f"A ação é {x}."
+    def p(a, b):
+        with torch.no_grad():
+            return m(**tk(f(a), f(b), return_tensors="pt").to(dev)).logits.softmax(-1)[0].cpu().numpy()
+    s = []
+    for q in PARES:
+        u, v = p(q["a"], q["b"]), p(q["b"], q["a"])
+        s.append(min(u[r["entailment"]], v[r["entailment"]]) - max(u[r["contradiction"]], v[r["contradiction"]]))
+    return np.array(s), {"milhoes_param": round(sum(x.numel() for x in m.parameters()) / 1e6, 1)}
+
+
+PERGUNTA = ("Responda se as duas expressões descrevem a mesma ação em português, de modo que uma possa substituir "
+            "a outra em um contrato. Ações opostas, apenas relacionadas ou com efeito jurídico diferente não contam.")
+
+
+def reranker(t):
+    """Qwen3-Reranker: probabilidade de "yes" para o par, média das duas ordens."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    hf = f"Qwen/Qwen3-Reranker-{t}"; gpu = torch.cuda.is_available(); dev = "cuda" if gpu else "cpu"
+    tk = AutoTokenizer.from_pretrained(hf, padding_side="left")
+    m = AutoModelForCausalLM.from_pretrained(hf, torch_dtype=torch.float16 if gpu else torch.float32).to(dev).eval()
+    sim, nao = tk.convert_tokens_to_ids("yes"), tk.convert_tokens_to_ids("no")
+    ini = ('<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct '
+           'provided. Note that the answer can only be "yes" or "no".<|im_end|>\n<|im_start|>user\n')
+    fim = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    def p(a, b):
+        x = f"{ini}<Instruct>: {PERGUNTA}\n<Query>: {a}\n<Document>: {b}{fim}"
+        with torch.no_grad():
+            l = m(**tk(x, return_tensors="pt", add_special_tokens=False).to(dev)).logits[0, -1]
+        return float((l[sim] - l[nao]).float())
+    t0 = time.time(); s = np.array([(p(q["a"], q["b"]) + p(q["b"], q["a"])) / 2 for q in PARES])
+    x = {"milhoes_param": round(sum(v.numel() for v in m.parameters()) / 1e6, 1), "ms_por_par": round((time.time() - t0) / len(PARES) * 1000, 1)}
+    del m; gc.collect(); torch.cuda.empty_cache() if gpu else None
+    return s, x
+
+
 def ambore():
+    _tokenizador_compativel(pathlib.Path.home() / "ambore-1")
     sys.path.insert(0, str(pathlib.Path.home() / "atlantico/python"))
     from atlantico import AtlanticoModel
     with AtlanticoModel(str(pathlib.Path.home() / "ambore-1")) as m:
@@ -94,14 +153,15 @@ def ambore():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("modelos", nargs="*"); ap.add_argument("--saida", default="resultados.json")
-    a = ap.parse_args(); alvo = a.modelos or ["igualdade-do-verbo", "ambore-1", *MODELOS]
+    a = ap.parse_args(); alvo = a.modelos or ["igualdade-do-verbo", "ambore-1", *MODELOS, "nli-mdeberta", "qwen3-rerank-0.6B", "qwen3-rerank-4B", "qwen3-rerank-8B"]
     res = json.load(open(a.saida)) if pathlib.Path(a.saida).exists() else {}
     for nome in alvo:
         try:
             if nome == "igualdade-do-verbo":
                 s, x = np.array([float(p["a"].split()[0] == p["b"].split()[0]) for p in PARES]), {}
             else:
-                s, x = ambore() if nome == "ambore-1" else denso(nome)
+                s, x = (ambore() if nome == "ambore-1" else nli() if nome == "nli-mdeberta"
+                        else reranker(nome.rsplit("-", 1)[1]) if nome.startswith("qwen3-rerank") else denso(nome))
             res[nome] = {**medir(np.asarray(s, float)), **x, "escores": [round(float(v), 4) for v in s]}
             print("OK", nome, json.dumps({k: v for k, v in res[nome].items() if k != "escores"}), flush=True)
         except Exception as e:
