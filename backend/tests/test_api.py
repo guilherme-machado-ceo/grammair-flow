@@ -61,18 +61,81 @@ def test_objeto_partilhado_e_sujeito_oculto():
     assert casos(verbo(analisar("Usamos cookies."), "usar")) == {("NOM", "nós"), ("ACU", "cookies")}
 
 
-def test_clave_escolhe_o_sentido():
-    frase = "O médico trata o paciente."
-    saude = verbo(analisar(frase, "ciencia.saude"), "tratar")["sentidos"]
-    direito = verbo(analisar(frase, "ciencia.direito"), "tratar")["sentidos"]
-    assert saude["escolhido"] != direito["escolhido"]
-    assert verbo(analisar(frase, "arte"), "tratar")["sentidos"]["clave"] == "geral"
+def sentido(texto, lema, clave="geral"):
+    return verbo(analisar(texto, clave), lema)["sentidos"]
+
+
+@pytest.mark.parametrize("clave", ["geral", "arte", "ciencia.saude", "ciencia.direito"])
+def test_participantes_valem_mais_que_a_clave(clave):
+    s = sentido("O médico trata o paciente.", "tratar", clave)
+    assert s["base"] == "participantes" and s["escolhido"]["id"] == "tratar-3"
+    assert s["sinais"] == ["O médico", "o paciente"]
+
+
+def test_clave_sugere_quando_a_frase_nao_decide():
+    direito = sentido("Ela representa Ana.", "representar", "ciencia.direito")
+    arte = sentido("Ela representa Ana.", "representar", "arte")
+    assert direito["base"] == arte["base"] == "clave"
+    assert direito["escolhido"]["clave"] == "ciencia.direito" and arte["escolhido"]["clave"] == "arte"
+
+
+def test_clave_desempata_acepcoes_compativeis():
+    frase = "A empresa trata os dados."
+    juridico = sentido(frase, "tratar", "ciencia.direito")
+    assert juridico["base"] == "clave" and juridico["escolhido"]["clave"] == "ciencia.direito"
+    assert sentido(frase, "tratar", "ciencia.tecnologia")["escolhido"]["clave"] == "ciencia.tecnologia"
+    sem_campo = sentido(frase, "tratar", "arte")
+    assert sem_campo["base"] == "ambiguo" and len(sem_campo["possiveis"]) == 2
+
+
+def test_duas_acepcoes_na_mesma_clave():
+    amparo = sentido("O advogado assiste o réu.", "assistir", "ciencia.direito")
+    cabimento = sentido("Assiste ao réu o direito de defesa.", "assistir", "ciencia.direito")
+    assert amparo["escolhido"]["id"] == "assistir-3"
+    assert cabimento["escolhido"]["id"] == "assistir-4"
+    invertida = sentido("Ao réu assiste o direito de defesa.", "assistir", "ciencia.direito")
+    assert invertida["escolhido"]["id"] == "assistir-4"
+
+
+def test_ambiguidade_declarada():
+    s = sentido("Ela constituiu aquilo.", "constituir", "ciencia.direito")
+    assert s["base"] == "ambiguo" and s["escolhido"] is None and len(s["possiveis"]) == 3
 
 
 def test_dicionario_de_sentidos_consistente():
-    for lista in verbos.SENTIDOS["verbos"].values():
-        campos = [c for c, _ in lista]
-        assert campos[0] == "geral" and len(set(campos)) == len(campos) and set(campos) <= set(verbos.CLAVES)
+    ids = [a["id"] for lista in verbos.SENTIDOS["verbos"].values() for a in lista]
+    assert len(set(ids)) == len(ids)
+    for v, lista in verbos.SENTIDOS["verbos"].items():
+        assert lista[0]["clave"] == "geral"
+        for a in lista:
+            assert a["id"].startswith(f"{v}-") and a["clave"] in verbos.CLAVES and a["sentido"]
+            assert set(a.get("sinais", {})) <= {"NOM", "ACU", "DAT", "GEN", "INS", "LOC", "ABL", "prep"}
+
+
+REGENCIA_A_CONFERIR = [
+    "O cliente aderiu o contrato.", "O plano consiste de três fases.", "O filho desobedeceu o pai.",
+    "O motorista obedece o regulamento.", "O tutor assistiu o filme.", "A mudança implica em custos.",
+    "O juiz procedeu o julgamento.", "A empresa chegou na cidade.",
+]
+REGENCIA_CORRETA = [
+    "O cliente aderiu ao contrato.", "O plano consiste em três fases.", "O resultado depende do juiz.",
+    "O aluno gosta de música.", "O motorista obedece ao regulamento.", "O tutor assistiu ao filme.",
+    "O médico assiste o paciente.", "A mudança implica custos.", "O professor implica com o aluno.",
+    "O depoimento implicou o deputado em fraude.", "O juiz procedeu à análise.",
+    "O documento procede de Brasília.", "A empresa chegou em dezembro.", "A empresa chegou em 2026.",
+    "A empresa chegou à cidade.",
+]
+
+
+@pytest.mark.parametrize("texto", REGENCIA_A_CONFERIR)
+def test_regencia_a_conferir(texto):
+    achados = [a for a in analisar(texto)["achados"] if a["tipo"] == "regencia"]
+    assert len(achados) == 1 and "sentido aqui" in achados[0]["explicacao"]
+
+
+@pytest.mark.parametrize("texto", REGENCIA_CORRETA)
+def test_regencia_correta(texto):
+    assert not [a for a in analisar(texto)["achados"] if a["tipo"] == "regencia"]
 
 
 @pytest.mark.parametrize("texto,tipo", [

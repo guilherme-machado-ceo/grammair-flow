@@ -1,21 +1,154 @@
-MIT License
+LICENÇA GRAMMAIR FLOW 1.0
 
-Copyright (c) 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech
+Copyright (c) 2025-2027 Guilherme Gonçalves Machado (Hubstry Deep Tech).
+Todos os direitos reservados, exceto os concedidos abaixo.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Este texto em português é o que vale.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. TITULAR E OBJETO
+
+O GrammAIr Flow pertence a Guilherme Gonçalves Machado ("titular") e é
+protegido pelas Leis 9.609/1998 e 9.610/1998. "GrammAIr Flow" é o conteúdo
+autoral do repositório grammair-flow a partir da versão 2.0.0: código,
+dicionário de sentidos, regras de regência, documentação e interface. Esta
+licença não transfere propriedade.
+
+As partes listadas em NOTICE.md ficam fora desta licença e seguem os termos ali
+indicados. Isso inclui GuruDev, PANVIEIRA, HexaSign, os dados derivados do
+corpus Porttinari e as marcas.
+
+2. USO PERMITIDO SEM CUSTO
+
+É permitido usar, copiar e modificar o GrammAIr Flow para fim não comercial:
+estudo, ensino, pesquisa acadêmica e projeto pessoal sem finalidade comercial.
+
+Esta permissão vale em todo o mundo e durante todo o prazo legal de proteção do
+GrammAIr Flow, enquanto estes termos forem cumpridos. Ela não é exclusiva.
+Ressalvam-se o prazo específico de avaliação empresarial e as hipóteses de
+término previstas nesta licença.
+
+Empresa privada pode avaliar o GrammAIr Flow por até 60 dias corridos, em
+ambiente de teste, sem uso em produção e sem atender clientes. A avaliação
+depende de confirmação escrita do titular, que pode ser dada por e-mail, em
+resposta a pedido que identifique a pessoa jurídica e o seu representante. O
+prazo começa na data dessa confirmação.
+
+A avaliação é concedida uma única vez por pessoa jurídica, salvo autorização
+expressa e escrita do titular, e não se renova automaticamente. Encerrado o
+prazo, o uso empresarial deve cessar, salvo contratação ou nova autorização
+escrita.
+
+3. USO COMERCIAL
+
+O uso comercial depende de contrato escrito com o titular. É comercial, entre
+outros:
+
+a) o uso interno por empresa em produção ou em sua atividade, mesmo sem
+   cobrança;
+b) a integração em produto ou serviço comercial;
+c) a oferta como serviço, inclusive pela internet;
+d) a venda, o aluguel, o licenciamento e a redistribuição comercial.
+
+4. PODER PÚBLICO
+
+O uso por órgão ou entidade pública depende de contrato escrito com o titular.
+Ensino e pesquisa acadêmica em instituição pública seguem a cláusula 2.
+
+5. CONCORRÊNCIA
+
+Sem contrato escrito, é proibido oferecer a terceiros ferramenta ou serviço de
+análise de textos que incorpore ou derive de código, do dicionário de sentidos
+ou das regras de regência do GrammAIr Flow e sirva de substituto para ele.
+
+Não são concorrência proibida: o estudo, a crítica, a comparação, a publicação
+acadêmica e a criação independente, sem uso de conteúdo do GrammAIr Flow.
+
+6. DISTRIBUIÇÃO E MODIFICAÇÕES
+
+É permitido distribuir cópias e versões modificadas, sem fim comercial, desde
+que acompanhem:
+
+a) esta licença, integral e sem alteração;
+b) os avisos de autoria e de direitos;
+c) a indicação clara do que foi modificado e por quem.
+
+Quem recebe a cópia recebe os direitos desta licença, e não outros.
+
+Os direitos sobre uma modificação pertencem a quem a fez, ressalvada a
+titularidade que decorra da lei ou de contrato, como a do empregador ou do
+contratante. Eles não dão direitos sobre o código original. Quem distribui a
+versão modificada licencia a modificação nestes mesmos termos e deve ter
+poderes para isso. Como contém código do GrammAIr Flow, a versão modificada só
+pode ser usada e distribuída conforme esta licença, e o seu uso comercial
+depende de contrato escrito com o titular.
+
+A incorporação de contribuição de terceiros ao repositório oficial depende de
+autorização escrita de quem detenha os respectivos direitos patrimoniais, ou de
+representante com poderes suficientes. A autorização deve permitir ao titular
+do GrammAIr Flow utilizar, reproduzir, modificar, distribuir, sublicenciar e
+relicenciar a contribuição, inclusive comercialmente, em todo o mundo e durante
+todo o prazo legal de proteção, observados os direitos de que a lei não permite
+dispor.
+
+7. TEXTOS E RESULTADOS
+
+O titular do GrammAIr Flow não adquire direitos sobre os textos analisados nem
+sobre os resultados obtidos pelo usuário. Abrir no navegador o site mantido
+pelo titular não é uso do código para os fins desta licença. O titular pode
+definir termos próprios para o site.
+
+8. RESERVA DE DIREITOS
+
+Ficam reservados todos os direitos não concedidos expressamente, inclusive
+sobre código, documentação, nome, marcas e identidade visual. Esta licença não
+concede direito de patente nem autoriza o uso de nome ou marca, salvo para
+identificar a origem do GrammAIr Flow. Ela não reivindica exclusividade sobre
+ideias, conceitos matemáticos ou métodos em si.
+
+9. GARANTIA, SUPORTE E RESPONSABILIDADE
+
+No uso sem custo, o GrammAIr Flow é entregue como está, sem garantia e sem
+suporte, e o titular não responde por danos decorrentes do uso. Esta cláusula
+vale no limite permitido pela lei.
+
+No uso comercial, o contrato define o prazo de validade técnica da versão, os
+serviços técnicos e as responsabilidades, conforme os artigos 7º e 8º da Lei
+9.609/1998.
+
+10. DESCUMPRIMENTO
+
+Quem descumprir esta licença tem 30 dias, contados do aviso escrito, para
+corrigir. Sem correção, a licença termina.
+
+A licença termina com o aviso, sem prazo de correção, em caso de: oferta ou
+venda do GrammAIr Flow sem contrato; remoção intencional de avisos de autoria;
+ou repetição de descumprimento já avisado.
+
+O término não afasta os direitos do titular por fatos anteriores.
+
+11. VERSÕES E LICENÇAS ANTERIORES
+
+Esta licença vale para a versão 2.0.0 e para as seguintes, quando o titular as
+disponibilizar sob seus termos. Não prevê conversão automática para outra
+licença.
+
+O material publicado antes no repositório sob a licença MIT continua sob ela, e
+os direitos já concedidos permanecem. O texto está em LICENSE-MIT. Isso inclui
+o material de desenvolvimento da versão 2.0.0 publicado antes da entrada desta
+licença. Esta licença não revoga nem reduz esses direitos.
+
+O material publicado pela primeira vez sob esta licença não é oferecido sob a
+licença anterior.
+
+Componentes de terceiros seguem as próprias licenças.
+
+12. LEI E FORO
+
+Aplica-se a lei brasileira. As questões sobre esta licença são resolvidas no
+foro da Comarca do Rio de Janeiro, domicílio do titular, ressalvadas as
+competências que a lei não permite afastar, como a do consumidor.
+
+Se uma cláusula for inválida, as demais continuam valendo.
+
+Contato para contrato comercial: guilhermemachado.ceo@hubstry.dev

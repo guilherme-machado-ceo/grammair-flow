@@ -2,7 +2,7 @@
 
 Cada verbo do texto vira uma relação com participantes marcados pelos casos da
 GuruDev (NOM, ACU, DAT, GEN, INS, LOC, ABL). O dicionário é geral. A clave, isto
-é, o campo do saber escolhido, seleciona o sentido.
+é, o campo do saber escolhido, ordena os sentidos que os participantes permitem.
 """
 from __future__ import annotations
 
@@ -195,23 +195,57 @@ def _sujeito_oculto(verbo):
     m = verbo.morph
     if m.get("Person") == ["1"] and "Fin" in m.get("VerbForm"):
         pronome = "nós" if m.get("Number") == ["Plur"] else "eu"
-        return [{"caso": "NOM", "prep": None, "texto": pronome, "nome": pronome, "chave": pronome,
+        return [{"caso": "NOM", "prep": None, "texto": pronome, "nome": pronome, "chave": pronome, "lema": pronome,
                  "ini": verbo.i, "fim": verbo.i, "nucleo": None, "pronome": True}]
     return []
 
 
-def sentidos(lema, clave):
-    """Sentidos do verbo na clave: do campo mais específico ao geral."""
-    lista = SENTIDOS["verbos"].get(lema)
-    if not lista:
-        return {"escolhido": None, "clave": None, "outros": []}
-    por_clave = dict(lista)
-    campo = clave
-    while campo not in por_clave and "." in campo:
-        campo = campo.rsplit(".", 1)[0]
-    campo = campo if campo in por_clave else "geral"
-    return {"escolhido": por_clave[campo], "clave": campo,
-            "outros": [{"clave": c, "sentido": s} for c, s in lista if c != campo]}
+def _sinais(acepcao, participantes, preposicoes):
+    """Participantes e preposições da frase que apontam para esta acepção."""
+    sinais = acepcao.get("sinais", {})
+    achados = [p["texto"] for p in participantes if p["lema"] in sinais.get(p["caso"], ())]
+    return achados + [f'"{p}"' for p in sorted(preposicoes) if p in sinais.get("prep", ())]
+
+
+def _linhagem(clave):
+    """Da subdivisão ao geral: ciencia.direito, ciencia, geral."""
+    partes = clave.split(".")
+    linha = [".".join(partes[:n]) for n in range(len(partes), 0, -1)]
+    return linha if clave == "geral" else linha + ["geral"]
+
+
+def sentidos(verbo, clave, participantes=(), preposicoes=()):
+    """Acepção do verbo: primeiro o que a frase mostra, depois o que a clave sugere.
+
+    base: "participantes" (a frase aponta a acepção), "clave" (só o campo escolhido a
+    sugere), "geral" (nem a frase nem a clave) ou "ambiguo" (mais de uma cabe).
+    """
+    lista = SENTIDOS["verbos"].get(verbo, [])
+    linha = _linhagem(clave)
+    sinais = {a["id"]: _sinais(a, participantes, preposicoes) for a in lista}
+    mais = max((len(s) for s in sinais.values()), default=0)
+    if mais:
+        base, cabem = "participantes", [a for a in lista if len(sinais[a["id"]]) == mais]
+    else:
+        base, cabem = "clave", lista
+    campo = next((c for c in linha if any(a["clave"] == c for a in cabem)), None)
+    if campo is not None:
+        desempate = mais and len(cabem) > 1
+        cabem = [a for a in cabem if a["clave"] == campo]
+        if desempate:
+            base = "clave"  # a frase permite mais de uma; quem decide é a clave
+        if campo == "geral" and not mais:
+            base = "geral"
+    escolhida = cabem[0] if len(cabem) == 1 else None
+    if escolhida is None:
+        base = "ambiguo" if lista else None
+
+    def publica(a):
+        return {"id": a["id"], "clave": a["clave"], "sentido": a["sentido"]}
+    return {"base": base, "escolhido": publica(escolhida) if escolhida else None,
+            "sinais": sinais[escolhida["id"]] if escolhida else [],
+            "possiveis": [publica(a) for a in cabem] if lista and not escolhida else [],
+            "outros": [publica(a) for a in lista if a not in cabem]}
 
 
 def uso_observado(lema):
@@ -232,6 +266,10 @@ def coordenada(clave, voz_passiva):
     area = canonico("j", clave.split(".")[0])
     categoria = canonico("i", "paixao" if voz_passiva else "acao")
     return {"categoria": categoria, "campo": area, "posicao": Coordenada(i=categoria, j=area).texto()}
+
+
+def _preposicoes(verbo):
+    return {preposicao(f) for f in verbo.children if f.dep_ in ("obj", "obl", "iobj")} - {None}
 
 
 def notacao(lema, participantes):
@@ -259,7 +297,7 @@ def analisar_verbos(doc, clave="geral"):
                 continue
             vistos.add((caso, p.i))
             ini, fim = sintagma(p)
-            partes.append({"caso": caso, "prep": prep, "texto": doc[ini:fim].text, "nome": nome(p), "chave": chave(p),
+            partes.append({"caso": caso, "prep": prep, "texto": doc[ini:fim].text, "nome": nome(p), "chave": chave(p), "lema": lema(p),
                            "ini": ini, "fim": fim, "nucleo": p.i, "pronome": p.pos_ == "PRON"})
         if not any(p["caso"] == "NOM" for p in partes):
             partes = _sujeito_oculto(t) + partes
@@ -268,7 +306,7 @@ def analisar_verbos(doc, clave="geral"):
         saida.append({"i": t.i, "forma": t.text, "lema": verbo, "passiva": passiva(t),
                       "modal": modal.lemma_.lower() if modal is not None else None,
                       "modal_i": modal.i if modal is not None else None,
-                      "participantes": partes, "sentidos": sentidos(verbo, clave),
+                      "participantes": partes, "sentidos": sentidos(verbo, clave, partes, _preposicoes(t)),
                       "uso": uso_observado(verbo), "gurumatrix": coordenada(clave, passiva(t)),
                       "notacao": notacao(verbo, partes)})
     return saida

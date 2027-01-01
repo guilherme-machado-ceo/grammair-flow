@@ -7,7 +7,7 @@ No ar: https://grammair-flow.hubstry.dev
 ## O que faz
 
 - **Verbos e casos.** Cada verbo vira uma relação, com participantes marcados pelos casos da GuruDev, linguagem de programação em português da Hubstry. Exemplo: `comunicar(NOM: controlador, ACU: incidente, DAT: titular);`.
-- **Clave.** O campo do saber escolhido afunila o sentido do verbo, do geral ao particular. O dicionário é um só.
+- **Sentido do verbo.** Os participantes da frase indicam o sentido. Quando não bastam, a clave, isto é, o campo do saber, sugere um, do geral ao particular. Se mais de um couber, a ambiguidade é declarada.
 - **Clareza.** Aponta voz passiva sem responsável, regência a conferir, frases longas e siglas sem explicação. Calcula o índice Flesch na adaptação ao português (Martins e colaboradores, 1996).
 - **Paralelismo.** O algoritmo PANVIEIRA separa o que se repete do que varia em frases seguidas.
 - **Comparação.** O HexaSign, motor de analogias da Hubstry, encontra quem exerce o mesmo papel em dois textos.
@@ -28,7 +28,7 @@ frontend/src/           interface (React)
 frontend/src/hexasign/  cópia do motor do HexaSign
 ```
 
-Para acrescentar um verbo ou um sentido, edite `backend/dados/sentidos.json`. Nenhum código muda.
+Para acrescentar um verbo ou um sentido, edite `backend/dados/sentidos.json`. Nenhum código muda. Cada acepção tem identificador, clave, descrição e, se houver, `sinais`: os participantes, pelo lema, que apontam para ela.
 
 ## Rodar
 
@@ -53,6 +53,8 @@ Cada merge na `main` testa, constrói a imagem e atualiza a função no AWS Lamb
 
 ## Licença
 
-O código próprio está sob a licença MIT. Algumas partes têm termos próprios, listados em [NOTICE.md](NOTICE.md).
+A partir da versão 2.0.0, vale a [Licença GrammAIr Flow 1.0](LICENSE). O código é público. Estudo, ensino, pesquisa acadêmica e projeto pessoal sem fim comercial são livres. O uso comercial depende de contrato: guilhermemachado.ceo@hubstry.dev.
+
+O material publicado antes dessa licença segue sob a [MIT](LICENSE-MIT). Algumas partes têm termos próprios, listados em [NOTICE.md](NOTICE.md).
 
 Guilherme Gonçalves Machado, Hubstry Deep Tech.

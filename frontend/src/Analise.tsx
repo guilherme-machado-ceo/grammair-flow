@@ -21,14 +21,29 @@ const ABERTURA: Bloco[] = [
   { tipo: null, caso: null, verbo: null, verbos: [], texto: '.' },
 ]
 
+const BASES = {
+  participantes: 'Sentido indicado por', clave: 'Sentido sugerido pela clave', geral: 'Sentido geral',
+  ambiguo: 'Mais de um sentido possível',
+}
+
+function Sentido({ v, claves }: { v: Verbo; claves: Record<string, string> }) {
+  const s = v.sentidos
+  if (!s.base) return null
+  return (
+    <div>
+      <p className="nota"><b>{BASES[s.base]}{s.base === 'participantes' ? ` ${s.sinais.join(' e ')}` : ''}</b></p>
+      {s.escolhido && <p>{claves[s.escolhido.clave]}: {s.escolhido.sentido}.</p>}
+      {s.possiveis.length > 0 && <ul>{s.possiveis.map(a => <li key={a.id}>{claves[a.clave]}: {a.sentido}</li>)}</ul>}
+    </div>
+  )
+}
+
 function FichaVerbo({ v, claves }: { v: Verbo; claves: Record<string, string> }) {
   const u = v.uso
   return (
     <article className="ficha" aria-live="polite">
       <h3>{v.modal ? `${v.modal} ${v.lema}` : v.lema}</h3>
-      {v.sentidos.escolhido && (
-        <p><b>{claves[v.sentidos.clave!]}:</b> {v.sentidos.escolhido}.</p>
-      )}
+      <Sentido v={v} claves={claves} />
       {v.participantes.length > 0
         ? <dl className="papeis">{v.participantes.map((p, k) => (
             <div key={k} className={p.caso}><dt>{CASOS[p.caso]}</dt><dd>{p.texto}</dd></div>))}</dl>
@@ -40,8 +55,8 @@ function FichaVerbo({ v, claves }: { v: Verbo; claves: Record<string, string> })
           {u.preposicoes.length > 0 && <>; com {u.preposicoes.map(p => `"${p.prep}"`).join(', ')}</>}.</p>
       )}
       {v.sentidos.outros.length > 0 && (
-        <details><summary>Sentidos em outros campos</summary>
-          <ul>{v.sentidos.outros.map(s => <li key={s.clave}><b>{claves[s.clave]}:</b> {s.sentido}</li>)}</ul>
+        <details><summary>Outros sentidos</summary>
+          <ul>{v.sentidos.outros.map(s => <li key={s.id}><b>{claves[s.clave]}:</b> {s.sentido}</li>)}</ul>
         </details>
       )}
     </article>
@@ -142,7 +157,7 @@ export function Analise() {
             </label>
             <button className="principal" disabled={ocupado || !texto.trim()}>{ocupado ? 'Analisando…' : 'Analisar texto'}</button>
           </div>
-          <p className="nota">A clave escolhe o sentido do verbo: "tratar" um dado não é "tratar" um paciente. O texto não é guardado.</p>
+          <p className="nota">O sentido do verbo vem primeiro de quem participa da frase. A clave ordena os sentidos que cabem. O texto não é guardado.</p>
           {erro && <p className="erro" role="alert">{erro}</p>}
         </form>
       </section>

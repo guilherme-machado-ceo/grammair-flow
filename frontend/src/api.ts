@@ -6,11 +6,15 @@ export const CASOS: Record<Caso, string> = {
   INS: 'com quê, por qual meio', LOC: 'onde, em quê', ABL: 'de onde',
 }
 
+export interface Acepcao { id: string; clave: string; sentido: string }
 export interface Participante { caso: Caso; prep: string | null; texto: string }
 export interface Verbo {
   i: number; forma: string; lema: string; passiva: boolean; modal: string | null; notacao: string
   participantes: Participante[]
-  sentidos: { escolhido: string | null; clave: string | null; outros: { clave: string; sentido: string }[] }
+  sentidos: {
+    base: 'participantes' | 'clave' | 'geral' | 'ambiguo' | null; escolhido: Acepcao | null
+    sinais: string[]; possiveis: Acepcao[]; outros: Acepcao[]
+  }
   gurumatrix: { categoria: 'acao' | 'paixao'; campo: string | null; posicao: string }
   uso: { n: number; objeto: number; preposicoes: { prep: string; n: number }[] } | null
 }

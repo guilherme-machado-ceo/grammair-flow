@@ -12,38 +12,136 @@
     "tradicao_espiritual": "Tradição espiritual"
   },
   "verbos": {
-    "assistir": [["geral", "ver, presenciar (a algo)"], ["ciencia.saude", "prestar assistência a um paciente"], ["ciencia.direito", "acompanhar e amparar alguém em ato ou processo; caber um direito a alguém"]],
-    "citar": [["geral", "mencionar"], ["ciencia.direito", "chamar o réu ou o interessado ao processo"]],
-    "compor": [["geral", "formar um todo com partes"], ["arte", "criar uma obra"], ["ciencia.direito", "encerrar um conflito por acordo"]],
-    "constituir": [["geral", "formar, ser parte de"], ["ciencia.direito", "criar direito, empresa ou representante por ato formal"]],
-    "conservar": [["geral", "manter em bom estado"], ["ciencia.tecnologia", "manter dados guardados"], ["ciencia.direito", "guardar documento ou dado pelo prazo legal"]],
-    "converter": [["geral", "transformar"], ["ciencia.tecnologia", "mudar o formato de um dado"], ["tradicao_espiritual", "levar a uma fé"], ["ciencia.direito", "transformar uma medida ou obrigação em outra"]],
-    "delegar": [["geral", "confiar uma tarefa a alguém"], ["ciencia.direito", "transferir o exercício de uma competência"], ["ciencia.tecnologia", "passar uma operação a outro componente ou agente"]],
-    "executar": [["geral", "realizar"], ["arte", "interpretar uma peça"], ["ciencia.direito", "cobrar em juízo uma obrigação"], ["ciencia.tecnologia", "rodar um programa"]],
-    "interpretar": [["geral", "atribuir sentido"], ["arte", "representar um papel ou executar uma peça"], ["ciencia.direito", "fixar o alcance de uma norma"], ["ciencia.tecnologia", "ler e executar código instrução a instrução"]],
-    "julgar": [["geral", "formar opinião"], ["ciencia.direito", "decidir um processo"], ["filosofia", "ligar um conceito a outro em uma proposição"]],
-    "liquidar": [["geral", "acabar com"], ["ciencia.economia", "pagar uma obrigação; vender um ativo"], ["ciencia.direito", "apurar o valor de uma condenação"]],
-    "notificar": [["geral", "avisar"], ["ciencia.direito", "dar ciência formal de um ato"], ["ciencia.saude", "comunicar um caso à vigilância"], ["ciencia.tecnologia", "enviar um aviso automático"]],
-    "operar": [["geral", "fazer funcionar"], ["ciencia.saude", "fazer cirurgia"], ["ciencia.economia", "negociar ativos"], ["ciencia.direito", "tratar dados em nome do controlador"]],
-    "processar": [["geral", "submeter a um processo"], ["ciencia.direito", "mover ação contra alguém"], ["ciencia.tecnologia", "transformar dados por computador"]],
-    "regular": [["geral", "ajustar"], ["ciencia.direito", "estabelecer normas para uma atividade"], ["ciencia.saude", "manter uma função do corpo em equilíbrio"]],
-    "representar": [["geral", "ser imagem ou símbolo de"], ["arte", "interpretar um papel"], ["ciencia.direito", "agir em nome de alguém, com poderes para isso"], ["filosofia", "tornar presente à consciência"]],
-    "responder": [["geral", "dar resposta (a alguém)"], ["ciencia.direito", "ser responsável (por algo)"], ["ciencia.saude", "reagir a um tratamento"]],
-    "revelar": [["geral", "tornar conhecido"], ["arte", "tornar visível a imagem de um filme fotográfico"], ["tradicao_espiritual", "manifestar uma verdade divina"]],
-    "suspender": [["geral", "pendurar; interromper"], ["ciencia.direito", "interromper temporariamente efeito, prazo ou contrato"]],
-    "tratar": [["geral", "lidar com; falar de"], ["ciencia.saude", "cuidar de paciente ou doença"], ["ciencia.direito", "realizar operação com dado pessoal; dispor sobre um tema"], ["ciencia.tecnologia", "preparar e transformar dados"]],
-    "validar": [["geral", "confirmar"], ["ciencia.direito", "tornar juridicamente eficaz"], ["ciencia.tecnologia", "conferir se um dado segue a regra"]]
+    "assistir": [
+      {"id": "assistir-1", "clave": "geral", "sentido": "ver, presenciar (a algo)", "sinais": {"ACU": ["aula", "apresentação", "audiência", "espetáculo", "filme", "jogo", "palestra", "partida", "peça", "programa", "reunião", "sessão", "série", "show", "vídeo"], "DAT": ["aula", "apresentação", "audiência", "espetáculo", "filme", "jogo", "palestra", "partida", "peça", "programa", "reunião", "sessão", "série", "show", "vídeo"]}},
+      {"id": "assistir-2", "clave": "ciencia.saude", "sentido": "prestar assistência a um paciente", "sinais": {"NOM": ["médico", "médica", "enfermeiro", "hospital", "clínica", "cirurgião", "dentista", "terapeuta"], "ACU": ["paciente", "doente", "doença", "enfermidade", "câncer", "ferida", "sintoma", "infecção"], "DAT": ["paciente", "doente", "doença", "enfermidade", "câncer", "ferida", "sintoma", "infecção"]}},
+      {"id": "assistir-3", "clave": "ciencia.direito", "sentido": "prestar assistência jurídica a alguém", "sinais": {"NOM": ["advogado", "defensor", "defensoria"], "ACU": ["réu", "acusado", "parte", "interessado", "executado", "autor"]}},
+      {"id": "assistir-4", "clave": "ciencia.direito", "sentido": "caber a alguém determinado direito", "sinais": {"NOM": ["direito", "razão"], "ACU": ["direito", "razão"]}}
+    ],
+    "citar": [
+      {"id": "citar-1", "clave": "geral", "sentido": "mencionar", "sinais": {"ACU": ["autor", "livro", "exemplo", "frase", "trecho", "fonte", "obra"], "NOM": ["autor", "artigo", "texto", "livro"]}},
+      {"id": "citar-2", "clave": "ciencia.direito", "sentido": "convocar réu, executado ou interessado para integrar a relação processual", "sinais": {"NOM": ["juiz", "tribunal", "turma", "corte", "desembargador", "ministro", "oficial"], "ACU": ["réu", "executado", "interessado"]}}
+    ],
+    "compor": [
+      {"id": "compor-1", "clave": "geral", "sentido": "formar um todo com partes"},
+      {"id": "compor-2", "clave": "arte", "sentido": "criar uma obra", "sinais": {"NOM": ["compositor", "músico", "poeta"], "ACU": ["sonata", "peça", "sinfonia", "música", "canção", "personagem", "papel", "poema"]}},
+      {"id": "compor-3", "clave": "ciencia.direito", "sentido": "encerrar um conflito por acordo", "sinais": {"ACU": ["litígio", "conflito", "lide"]}}
+    ],
+    "constituir": [
+      {"id": "constituir-1", "clave": "geral", "sentido": "formar, ser parte de"},
+      {"id": "constituir-2", "clave": "ciencia.direito", "sentido": "criar uma situação jurídica", "sinais": {"ACU": ["crédito", "direito", "obrigação", "garantia", "hipoteca", "servidão"]}},
+      {"id": "constituir-3", "clave": "ciencia.direito", "sentido": "estabelecer uma entidade", "sinais": {"ACU": ["empresa", "sociedade", "associação", "fundação"]}},
+      {"id": "constituir-4", "clave": "ciencia.direito", "sentido": "nomear representante", "sinais": {"ACU": ["advogado", "procurador", "representante", "mandatário"]}}
+    ],
+    "conservar": [
+      {"id": "conservar-1", "clave": "geral", "sentido": "manter em bom estado"},
+      {"id": "conservar-2", "clave": "ciencia.tecnologia", "sentido": "manter dados guardados"},
+      {"id": "conservar-3", "clave": "ciencia.direito", "sentido": "guardar documento ou dado pelo prazo legal"}
+    ],
+    "converter": [
+      {"id": "converter-1", "clave": "geral", "sentido": "transformar"},
+      {"id": "converter-2", "clave": "ciencia.tecnologia", "sentido": "mudar o formato de um dado", "sinais": {"ACU": ["dado", "informação", "registro", "cadastro", "arquivo"]}},
+      {"id": "converter-3", "clave": "tradicao_espiritual", "sentido": "levar a uma fé", "sinais": {"NOM": ["missionário", "pregador", "pastor", "padre"], "ACU": ["fiel", "pagão", "pecador", "alma"]}},
+      {"id": "converter-4", "clave": "ciencia.direito", "sentido": "transformar uma medida ou obrigação em outra", "sinais": {"NOM": ["juiz", "tribunal", "turma", "corte", "desembargador", "ministro"], "ACU": ["pena", "prisão", "obrigação", "multa", "medida"]}}
+    ],
+    "delegar": [
+      {"id": "delegar-1", "clave": "geral", "sentido": "confiar uma tarefa a alguém", "sinais": {"ACU": ["tarefa"]}},
+      {"id": "delegar-2", "clave": "ciencia.direito", "sentido": "transferir o exercício de uma competência", "sinais": {"ACU": ["competência", "atribuição", "poder"]}},
+      {"id": "delegar-3", "clave": "ciencia.tecnologia", "sentido": "passar uma operação a outro componente ou agente", "sinais": {"DAT": ["componente", "processo", "serviço"]}}
+    ],
+    "executar": [
+      {"id": "executar-1", "clave": "geral", "sentido": "realizar", "sinais": {"ACU": ["tarefa", "plano", "trabalho", "serviço"]}},
+      {"id": "executar-2", "clave": "arte", "sentido": "interpretar uma peça", "sinais": {"NOM": ["ator", "atriz", "pianista", "músico", "orquestra", "banda", "cantor", "cantora"], "ACU": ["sonata", "peça", "sinfonia", "música", "canção", "personagem", "papel"]}},
+      {"id": "executar-3", "clave": "ciencia.direito", "sentido": "promover a satisfação de uma obrigação fundada em título executivo", "sinais": {"NOM": ["credor", "exequente"], "ACU": ["dívida", "título", "devedor", "sentença"]}},
+      {"id": "executar-4", "clave": "ciencia.tecnologia", "sentido": "rodar um programa", "sinais": {"NOM": ["programa", "código", "software", "script", "consulta", "sistema", "computador", "servidor", "aplicativo", "algoritmo"], "ACU": ["programa", "código", "software", "script", "consulta", "sistema", "computador", "servidor", "aplicativo", "algoritmo"]}}
+    ],
+    "interpretar": [
+      {"id": "interpretar-1", "clave": "geral", "sentido": "atribuir sentido"},
+      {"id": "interpretar-2", "clave": "arte", "sentido": "representar um papel ou executar uma peça", "sinais": {"NOM": ["ator", "atriz", "pianista", "músico", "orquestra", "banda", "cantor", "cantora"], "ACU": ["sonata", "peça", "sinfonia", "música", "canção", "personagem", "papel"]}},
+      {"id": "interpretar-3", "clave": "ciencia.direito", "sentido": "fixar o alcance de uma norma", "sinais": {"NOM": ["juiz", "tribunal", "turma", "corte", "desembargador", "ministro"], "ACU": ["lei", "artigo", "norma", "decreto", "portaria", "resolução", "regulamento", "projeto", "cláusula", "contrato"]}},
+      {"id": "interpretar-4", "clave": "ciencia.tecnologia", "sentido": "ler e executar código instrução a instrução", "sinais": {"ACU": ["código", "script"]}}
+    ],
+    "julgar": [
+      {"id": "julgar-1", "clave": "geral", "sentido": "formar opinião"},
+      {"id": "julgar-2", "clave": "ciencia.direito", "sentido": "decidir um processo", "sinais": {"NOM": ["juiz", "tribunal", "turma", "corte", "desembargador", "ministro"], "ACU": ["processo", "recurso", "ação", "causa", "réu", "apelação"]}},
+      {"id": "julgar-3", "clave": "filosofia", "sentido": "ligar um conceito a outro em uma proposição"}
+    ],
+    "liquidar": [
+      {"id": "liquidar-1", "clave": "geral", "sentido": "acabar com", "sinais": {"ACU": ["estoque", "inimigo"]}},
+      {"id": "liquidar-2", "clave": "ciencia.economia", "sentido": "pagar uma obrigação", "sinais": {"ACU": ["dívida", "empréstimo", "fatura", "débito"]}},
+      {"id": "liquidar-3", "clave": "ciencia.economia", "sentido": "vender um ativo", "sinais": {"ACU": ["ativo", "ação", "posição", "investimento"]}},
+      {"id": "liquidar-4", "clave": "ciencia.direito", "sentido": "apurar o valor de uma condenação", "sinais": {"ACU": ["sentença", "condenação"]}}
+    ],
+    "notificar": [
+      {"id": "notificar-1", "clave": "geral", "sentido": "avisar"},
+      {"id": "notificar-2", "clave": "ciencia.direito", "sentido": "dar ciência formal de um ato", "sinais": {"ACU": ["devedor", "infrator", "autuado"]}},
+      {"id": "notificar-3", "clave": "ciencia.saude", "sentido": "comunicar um caso à vigilância", "sinais": {"NOM": ["médico", "médica", "enfermeiro", "hospital", "clínica", "cirurgião", "dentista", "terapeuta"], "ACU": ["caso", "surto", "doença"]}},
+      {"id": "notificar-4", "clave": "ciencia.tecnologia", "sentido": "enviar um aviso automático", "sinais": {"NOM": ["programa", "código", "software", "script", "consulta", "sistema", "computador", "servidor", "aplicativo", "algoritmo"]}}
+    ],
+    "operar": [
+      {"id": "operar-1", "clave": "geral", "sentido": "fazer funcionar", "sinais": {"ACU": ["máquina", "equipamento", "sistema", "guindaste"]}},
+      {"id": "operar-2", "clave": "ciencia.saude", "sentido": "fazer cirurgia", "sinais": {"NOM": ["médico", "médica", "enfermeiro", "hospital", "clínica", "cirurgião", "dentista", "terapeuta"], "ACU": ["paciente", "doente", "doença", "enfermidade", "câncer", "ferida", "sintoma", "infecção", "joelho", "coração"]}},
+      {"id": "operar-3", "clave": "ciencia.economia", "sentido": "negociar ativos", "sinais": {"NOM": ["corretor", "investidor", "corretora"], "LOC": ["bolsa", "mercado"]}},
+      {"id": "operar-4", "clave": "ciencia.direito", "sentido": "produzir efeitos jurídicos", "sinais": {"NOM": ["lei", "artigo", "norma", "decreto", "portaria", "resolução", "regulamento", "projeto", "cláusula", "cessão", "transferência", "prescrição", "decadência"], "ACU": ["efeito"]}},
+      {"id": "operar-5", "clave": "ciencia.direito", "sentido": "realizar determinada operação"}
+    ],
+    "processar": [
+      {"id": "processar-1", "clave": "geral", "sentido": "submeter a um processo", "sinais": {"ACU": ["alimento", "matéria", "leite"]}},
+      {"id": "processar-2", "clave": "ciencia.direito", "sentido": "promover ação judicial contra alguém", "sinais": {"NOM": ["vítima", "consumidor"], "ACU": ["empresa", "réu", "vizinho", "pessoa", "jornal", "estado", "município", "banco"]}},
+      {"id": "processar-3", "clave": "ciencia.direito", "sentido": "dar andamento a procedimento", "sinais": {"ACU": ["recurso", "pedido", "requerimento", "ação"]}},
+      {"id": "processar-4", "clave": "ciencia.tecnologia", "sentido": "transformar dados por computador", "sinais": {"NOM": ["programa", "código", "software", "script", "consulta", "sistema", "computador", "servidor", "aplicativo", "algoritmo"], "ACU": ["dado", "informação", "registro", "cadastro", "arquivo"]}}
+    ],
+    "regular": [
+      {"id": "regular-1", "clave": "geral", "sentido": "ajustar", "sinais": {"ACU": ["motor", "relógio", "volume", "temperatura", "altura", "freio"]}},
+      {"id": "regular-2", "clave": "ciencia.direito", "sentido": "estabelecer normas para uma atividade", "sinais": {"NOM": ["lei", "artigo", "norma", "decreto", "portaria", "resolução", "regulamento", "projeto", "cláusula"], "ACU": ["uso", "atividade", "setor", "mercado", "profissão", "tratamento"]}},
+      {"id": "regular-3", "clave": "ciencia.saude", "sentido": "manter uma função do corpo em equilíbrio", "sinais": {"NOM": ["hormônio", "insulina", "rim"], "ACU": ["glicose", "pressão", "sono", "metabolismo"]}}
+    ],
+    "representar": [
+      {"id": "representar-1", "clave": "geral", "sentido": "ser imagem ou símbolo de", "sinais": {"NOM": ["figura", "mapa", "símbolo", "gráfico", "pomba"]}},
+      {"id": "representar-2", "clave": "arte", "sentido": "interpretar um papel", "sinais": {"NOM": ["ator", "atriz", "pianista", "músico", "orquestra", "banda", "cantor", "cantora"], "ACU": ["papel", "personagem"]}},
+      {"id": "representar-3", "clave": "ciencia.direito", "sentido": "agir em nome de alguém, com poderes para isso", "sinais": {"NOM": ["advogado", "procurador", "mandatário", "curador", "tutor"], "ACU": ["cliente", "réu", "sociedade", "incapaz"]}},
+      {"id": "representar-4", "clave": "filosofia", "sentido": "tornar presente à consciência", "sinais": {"NOM": ["consciência", "mente"]}}
+    ],
+    "responder": [
+      {"id": "responder-1", "clave": "geral", "sentido": "dar resposta (a alguém)", "sinais": {"ACU": ["pergunta", "carta", "mensagem"], "DAT": ["pergunta", "carta", "mensagem"]}},
+      {"id": "responder-2", "clave": "ciencia.direito", "sentido": "ser responsável (por algo)", "sinais": {"INS": ["dano", "prejuízo", "ato", "dívida", "crime", "obrigação"]}},
+      {"id": "responder-3", "clave": "ciencia.saude", "sentido": "reagir a um tratamento", "sinais": {"DAT": ["tratamento", "medicamento", "terapia", "remédio"]}}
+    ],
+    "revelar": [
+      {"id": "revelar-1", "clave": "geral", "sentido": "tornar conhecido"},
+      {"id": "revelar-2", "clave": "arte", "sentido": "tornar visível a imagem de um filme fotográfico", "sinais": {"NOM": ["fotógrafo"], "ACU": ["filme", "foto", "negativo"]}},
+      {"id": "revelar-3", "clave": "tradicao_espiritual", "sentido": "manifestar uma verdade divina", "sinais": {"NOM": ["deus"]}}
+    ],
+    "suspender": [
+      {"id": "suspender-1", "clave": "geral", "sentido": "pendurar", "sinais": {"ACU": ["quadro", "lustre", "carga"]}},
+      {"id": "suspender-2", "clave": "geral", "sentido": "parar por um tempo", "sinais": {"ACU": ["obra", "aula", "jogo", "serviço"]}},
+      {"id": "suspender-3", "clave": "ciencia.direito", "sentido": "fazer cessar temporariamente o curso de prazo", "sinais": {"ACU": ["prazo", "prescrição"]}},
+      {"id": "suspender-4", "clave": "ciencia.direito", "sentido": "fazer cessar temporariamente a produção de efeitos jurídicos", "sinais": {"ACU": ["efeito", "contrato", "liminar", "lei", "decisão", "eficácia"]}}
+    ],
+    "tratar": [
+      {"id": "tratar-1", "clave": "geral", "sentido": "lidar com alguém ou algo", "sinais": {"prep": ["com"]}},
+      {"id": "tratar-2", "clave": "geral", "sentido": "falar de um tema", "sinais": {"prep": ["sobre"], "NOM": ["livro", "texto", "filme", "capítulo"], "GEN": ["tema", "assunto", "questão"]}},
+      {"id": "tratar-3", "clave": "ciencia.saude", "sentido": "cuidar de paciente ou doença", "sinais": {"NOM": ["médico", "médica", "enfermeiro", "hospital", "clínica", "cirurgião", "dentista", "terapeuta"], "ACU": ["paciente", "doente", "doença", "enfermidade", "câncer", "ferida", "sintoma", "infecção"], "GEN": ["paciente", "doente", "doença", "enfermidade", "câncer", "ferida", "sintoma", "infecção"]}},
+      {"id": "tratar-4", "clave": "ciencia.direito", "sentido": "realizar operação com dado pessoal", "sinais": {"NOM": ["controlador", "operador"], "ACU": ["dado", "informação", "registro", "cadastro", "arquivo"]}},
+      {"id": "tratar-5", "clave": "ciencia.direito", "sentido": "dispor sobre um tema", "sinais": {"NOM": ["lei", "artigo", "norma", "decreto", "portaria", "resolução", "regulamento", "projeto", "cláusula"]}},
+      {"id": "tratar-6", "clave": "ciencia.tecnologia", "sentido": "preparar e transformar dados", "sinais": {"NOM": ["programa", "código", "software", "script", "consulta", "sistema", "computador", "servidor", "aplicativo", "algoritmo"], "ACU": ["dado", "informação", "registro", "cadastro", "arquivo"]}}
+    ],
+    "validar": [
+      {"id": "validar-1", "clave": "geral", "sentido": "confirmar"},
+      {"id": "validar-2", "clave": "ciencia.direito", "sentido": "reconhecer ou conferir validade jurídica a um ato", "sinais": {"ACU": ["ato", "negócio", "testamento", "contrato", "assinatura"]}},
+      {"id": "validar-3", "clave": "ciencia.tecnologia", "sentido": "conferir se um dado segue a regra", "sinais": {"NOM": ["programa", "código", "software", "script", "consulta", "sistema", "computador", "servidor", "aplicativo", "algoritmo"], "ACU": ["dado", "informação", "registro", "cadastro", "arquivo", "campo", "formulário"]}}
+    ]
   },
   "regencia": {
-    "aderir": {"exige": "a", "nota": "\"aderir\" pede a preposição \"a\""},
-    "consistir": {"exige": "em", "evita": ["de"], "nota": "\"consistir\" pede a preposição \"em\""},
-    "depender": {"exige": "de", "nota": "\"depender\" pede a preposição \"de\""},
-    "desobedecer": {"exige": "a", "nota": "na norma-padrão, desobedece-se a alguém ou a algo"},
-    "gostar": {"exige": "de", "nota": "\"gostar\" pede a preposição \"de\""},
-    "implicar": {"evita": ["em"], "nota": "no sentido de acarretar, a norma-padrão usa \"implicar\" sem preposição"},
-    "obedecer": {"exige": "a", "nota": "na norma-padrão, obedece-se a alguém ou a algo"},
-    "proceder": {"exige": "a", "nota": "no sentido de realizar, procede-se a algo"},
-    "chegar": {"evita": ["em"], "nota": "na norma-padrão, chega-se a um lugar"},
-    "assistir": {"exige": "a", "so_com": ["aula", "apresentação", "audiência", "espetáculo", "filme", "jogo", "palestra", "partida", "peça", "programa", "reunião", "sessão", "série", "show", "vídeo"], "nota": "no sentido de ver, a norma-padrão usa \"assistir a\""}
+    "aderir": {"exige": "a", "acepcao": "juntar-se, concordar", "nota": "adere-se a algo"},
+    "assistir": {"exige": "a", "so_com": ["aula", "apresentação", "audiência", "espetáculo", "filme", "jogo", "palestra", "partida", "peça", "programa", "reunião", "sessão", "série", "show", "vídeo"], "acepcao": "ver, presenciar", "nota": "a norma-padrão usa \"assistir a\""},
+    "chegar": {"evita": ["em"], "so_com": ["aeroporto", "bairro", "cidade", "destino", "escola", "escritório", "estação", "hospital", "hotel", "país", "praia", "rodoviária", "trabalho", "casa"], "nome_proprio": true, "acepcao": "alcançar um lugar", "nota": "na norma-padrão, chega-se a um lugar"},
+    "consistir": {"exige": "em", "evita": ["de"], "acepcao": "ser formado por, resumir-se a", "nota": "algo consiste em outra coisa"},
+    "depender": {"exige": "de", "acepcao": "estar sujeito a", "nota": "depende-se de algo"},
+    "desobedecer": {"exige": "a", "acepcao": "não cumprir", "nota": "na norma-padrão, desobedece-se a alguém ou a algo"},
+    "gostar": {"exige": "de", "acepcao": "ter gosto por", "nota": "gosta-se de algo"},
+    "implicar": {"evita": ["em"], "sem_objeto": true, "acepcao": "acarretar", "nota": "a norma-padrão usa \"implicar\" sem preposição"},
+    "obedecer": {"exige": "a", "acepcao": "cumprir, seguir", "nota": "na norma-padrão, obedece-se a alguém ou a algo"},
+    "proceder": {"exige": "a", "com_sujeito": true, "acepcao": "realizar, dar andamento", "nota": "procede-se a algo"}
   }
 }

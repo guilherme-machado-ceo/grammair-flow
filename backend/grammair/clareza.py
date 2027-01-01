@@ -75,21 +75,32 @@ def _comparacao_do_que(token):
                for a in token.subtree)
 
 
+def _fora_da_regra(regra, v, t, o):
+    """A regra vale para uma acepção. Aqui saem os complementos de outras acepções."""
+    if regra.get("so_com") and o.lemma_.lower() not in regra["so_com"]:
+        if not (regra.get("nome_proprio") and o.pos_ == "PROPN"):
+            return True
+    casos = {p["caso"] for p in v["participantes"]}
+    if regra.get("com_sujeito") and "NOM" not in casos:
+        return True
+    return bool(regra.get("sem_objeto")) and ("ACU" in casos or v["passiva"])
+
+
 def _regencia(v, doc, frase):
     t, regra = doc[v["i"]], SENTIDOS["regencia"].get(v["lema"])
     if v["lema"] == "preferir" and _comparacao_do_que(t):
-        return _achado("regencia", "Confira a regência", f"{t.text} … do que",
+        return _achado("regencia", "Vale conferir a regência", f"{t.text} … do que",
                        "Na norma-padrão, prefere-se uma coisa a outra, sem \"do que\".", frase)
     if not regra:
         return None
     for o in _objetos(t):
-        prep = preposicao(o)
-        if regra.get("so_com") and o.lemma_.lower() not in regra["so_com"]:
+        if _fora_da_regra(regra, v, t, o):
             continue
+        prep = preposicao(o)
         falta = regra.get("exige") and o.dep_ == "obj" and prep is None and o.i > t.i
         if falta or prep in regra.get("evita", []):
-            return _achado("regencia", "Confira a regência", doc[t.i:o.i + 1].text if o.i > t.i else t.text,
-                           regra["nota"][0].upper() + regra["nota"][1:] + ".", frase)
+            return _achado("regencia", "Vale conferir a regência", doc[t.i:o.i + 1].text if o.i > t.i else t.text,
+                           f"Se o sentido aqui é \"{regra['acepcao']}\", {regra['nota']}.", frase)
     return None
 
 
