@@ -25,6 +25,13 @@ CASO_DA_PREPOSICAO = {"a": "DAT", "para": "DAT", "de": "GEN", "com": "INS", "por
                       "sob": "LOC", "desde": "ABL", "perante": "LOC"}
 CIRCUNSTANCIA = {"ano", "mês", "dia", "semana", "hora", "minuto", "século", "época", "período", "momento",
          "prazo", "vez", "fim", "caso"}
+# Meses, dias da semana e partes do dia dizem quando, não quem participa
+TEMPO = set("janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro "
+            "segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado domingo "
+            "manhã tarde noite madrugada".split())
+CLITICOS = {"se", "me", "te", "lhe", "lhes", "nos", "vos", "o", "a", "os", "as", "lo", "la", "los", "las",
+            "no", "na"}
+NOMINAIS = {"nsubj", "nsubj:pass", "obj", "iobj", "obl", "obl:agent", "nmod"}
 RELATIVOS = {"que", "qual", "quem", "onde", "cujo"}
 FORA_DO_SINTAGMA = {"acl", "acl:relcl", "advcl", "conj", "parataxis", "appos", "punct", "cc", "ccomp",
                     "xcomp", "csubj", "nsubj", "obj", "obl", "cop", "mark"}
@@ -88,17 +95,70 @@ def _pela_terminacao(forma):
     return achados.pop() if len(achados) == 1 else None
 
 
+PRESENTE = set("o a as am amos ais".split())
+DE_POR = re.compile(r"(.*)p(us|ôs|use\w*|unh\w+|onh\w+|õe\w*|ost[oa]s?)")
+DE_EAR = re.compile(r"(.+)ei(o|a|as|am|e|es|em)")
+
+
+def _pela_alternancia(forma):
+    """Infinitivo conhecido de forma com alternância previsível no radical, se houver um só.
+
+    "Bloqueia" é de "bloquear"; "prefiro", de "preferir"; "durmo", de "dormir"; e
+    "compuseram", de "compor", como toda a família de "pôr".
+    """
+    achados = set()
+    ear = DE_EAR.fullmatch(forma)
+    if ear:
+        achados |= {ear.group(1) + "ear", ear.group(1) + "iar"}
+    por = DE_POR.fullmatch(forma)
+    if por:
+        achados.add(por.group(1) + "por")
+    for k in range(2, len(forma)):
+        if forma[k:] in PRESENTE:
+            vogal = max(forma.rfind("i", 0, k), forma.rfind("u", 0, k))
+            if vogal > 0:
+                aberta = "e" if forma[vogal] == "i" else "o"
+                achados.add(forma[:vogal] + aberta + forma[vogal + 1:k] + "ir")
+    achados &= CONHECIDOS
+    return achados.pop() if len(achados) == 1 else None
+
+
+RESTAURA = {"á": "ar", "ê": "er", "i": "ir", "ô": "or"}
+PARTICIPIO_EM_AR = re.compile(r"(.{2,})ad[oa]s?")
+
+
+def _sem_clitico(forma):
+    """Separa o pronome preso por hífen: "exige-se", "tratá-lo". O modelo lê os dois como um token."""
+    base, _, resto = forma.partition("-")
+    if not resto or not base or any(p not in CLITICOS for p in resto.split("-")):
+        return forma, None
+    if resto[0] == "l" and base[-1] in RESTAURA:
+        base = base[:-1] + RESTAURA[base[-1]]  # "tratá-lo" é "tratar" mais "o"
+    return base, resto
+
+
 def lema(token):
-    """Lema em minúsculas. Corrige infinitivos que o modelo inventa ("assister", "excluír")."""
+    """Lema em minúsculas. Corrige o que o modelo inventa: "assister", "compuser", "exiger se"."""
     l = token.lemma_.lower()
     if token.pos_ != "VERB" or l in CONHECIDOS:
         return l
-    regular = _pela_terminacao(token.text.lower())
-    if regular:
-        return regular
+    forma, clitico = _sem_clitico(token.text.lower())
+    if clitico:
+        l = forma if forma in CONHECIDOS else l.split()[0].partition("-")[0]
+        if l in CONHECIDOS:
+            return l
+    achado = _pela_terminacao(forma) or _pela_alternancia(forma)
+    if achado:
+        return achado
     for fim, infinitivo in (("amos", "ar"), ("emos", "er"), ("imos", "ir"), ("ír", "ir")):
         if l.endswith(fim):
             return l[:-len(fim)] + infinitivo
+    if "Part" in token.morph.get("VerbForm") and ("Pass" in token.morph.get("Voice")
+                                                   or any(f.dep_.startswith("aux") for f in token.children)):
+        # Particípio com auxiliar que o modelo deixou sem lema: "foram copiados" é de "copiar"
+        regular = PARTICIPIO_EM_AR.fullmatch(l)
+        if regular:
+            return regular.group(1) + "ar"
     return l
 
 
@@ -109,8 +169,31 @@ def _resolver(token, verbo):
     return token
 
 
+def _circunstancia(token):
+    return (token.lemma_.lower() in CIRCUNSTANCIA or token.pos_ == "NUM"
+            or token.text.lower() in TEMPO or token.lemma_.lower() in TEMPO)
+
+
+def _comparacao(token):
+    """"Do que" compara: em "prefiro café do que chá", o "de" não introduz complemento."""
+    return any(f.dep_ == "case" and any(n.dep_ == "fixed" and n.text.lower() == "que" for n in f.children)
+               for f in token.children)
+
+
+def _agente(filho, prep, verbo):
+    """Agente da passiva que o modelo deixou como complemento comum.
+
+    "Os cookies são armazenados pelo nosso site": na passiva, "pelo" mais substantivo,
+    depois do verbo, é quem age. "Por unanimidade" e "por traição", sem artigo, não são.
+    """
+    if prep != "por" or filho.i < verbo.i or filho.pos_ not in ("NOUN", "PROPN") or not passiva(verbo):
+        return False
+    com_artigo = any(f.dep_ == "case" and f.text.lower() in ("pelo", "pela", "pelos", "pelas") for f in filho.children)
+    return com_artigo and not any(f.dep_ == "obl:agent" for f in verbo.children)
+
+
 def _caso_obliquo(token, prep, verbo):
-    if token.lemma_.lower() in CIRCUNSTANCIA or token.pos_ == "NUM":
+    if _circunstancia(token) or _comparacao(token):
         return None
     if prep == "de" and lema(verbo) in ORIGEM:
         return "ABL"
@@ -119,9 +202,13 @@ def _caso_obliquo(token, prep, verbo):
 
 def _classificar(filho, verbo):
     dep, prep = filho.dep_, preposicao(filho)
+    if (filho.pos_ in ("VERB", "AUX") and "Fin" in filho.morph.get("VerbForm")
+            and not any(f.dep_ == "det" for f in filho.children)):
+        return None, None  # verbo conjugado não é participante; com artigo, é nome mal lido ("a era")
     if dep == "nsubj":
-        # "Usamos cookies": a terminação indica "nós", logo o substantivo é o objeto
-        primeira = verbo.morph.get("Person") == ["1"] and filho.pos_ == "NOUN" and filho.i > verbo.i
+        # "Usamos cookies" e "o filme que vi": a terminação indica "nós" ou "eu", logo o outro termo é o objeto
+        relativo = filho.lemma_.lower() in RELATIVOS and not any(f.dep_ == "obj" for f in verbo.children)
+        primeira = verbo.morph.get("Person") == ["1"] and (filho.pos_ == "NOUN" and filho.i > verbo.i or relativo)
         return ("ACU" if primeira else "NOM"), None
     if dep == "nsubj:pass":
         return "ACU", None
@@ -130,10 +217,48 @@ def _classificar(filho, verbo):
     if dep == "iobj":
         return "DAT", prep
     if dep == "obj" and prep is None:
-        return "ACU", None
+        return (None if _adjetivo_em_ar(filho) else "ACU"), None
     if dep in ("obj", "obl"):
-        return _caso_obliquo(filho, prep, verbo), prep
+        caso = _caso_obliquo(filho, prep, verbo)
+        return ("NOM" if caso and dep == "obl" and _agente(filho, prep, verbo) else caso), prep
     return None, None
+
+
+def _com_se(verbo):
+    return verbo.text.lower().endswith("-se") or any(f.text.lower() == "se" and f.pos_ == "PRON" for f in verbo.children)
+
+
+def _objeto_lido_como_sujeito(verbo):
+    """Sujeito posposto que, pela sintaxe, é o objeto. Devolve o token, ou None.
+
+    Um verbo não tem dois sujeitos: em "o diretor revelou o segredo", lido com dois, o
+    segundo é o objeto. Com "se" e sem sujeito antes, "não se admitem recursos", o termo
+    posposto também recebe a ação.
+    """
+    filhos = list(verbo.children)
+    se = _com_se(verbo)
+    if any(f.dep_ in ("xcomp", "ccomp") or (f.dep_ == "obj" and f.text.lower() != "se") for f in filhos):
+        return None
+    sujeitos = [f for f in filhos if f.dep_ == "nsubj"]
+    depois = [f for f in sujeitos if f.i > verbo.i and preposicao(f) is None and not _circunstancia(f)]
+    antes = [f for f in sujeitos if f.i < verbo.i]
+    if not depois or se == bool(antes):
+        return None
+    if antes and any(t.is_punct for t in verbo.doc[antes[-1].i:depois[0].i]):
+        return None  # "o paulistano, diz o Datafolha, está descontente"
+    return depois[0]
+
+
+def _adjetivo_em_ar(token):
+    """"Medida cautelar", "setor suplementar": adjetivo que o modelo lê como infinitivo."""
+    return (token.pos_ == "VERB" and token.morph.get("VerbForm") == ["Inf"] and token.text.lower().endswith("ar")
+            and token.is_alpha and token.i > 0 and token.nbor(-1).pos_ in ("NOUN", "PROPN")
+            and not list(token.children) and lema(token) not in CONHECIDOS)
+
+
+def _nome(token):
+    """Forma verbal com artigo, em função de nome: "o encarregado responde", "uma só ameaça"."""
+    return token.dep_ in NOMINAIS and any(f.dep_ == "det" for f in token.children)
 
 
 def _modal(verbo):
@@ -160,9 +285,9 @@ def _coordenados(token):
 
 
 def _participantes(verbo):
-    achados = []
+    achados, objeto = [], _objeto_lido_como_sujeito(verbo)
     for f in verbo.children:
-        caso, prep = _classificar(f, verbo)
+        caso, prep = ("ACU", None) if f == objeto else _classificar(f, verbo)
         if caso:
             for t in _coordenados(_resolver(f, verbo)):
                 achados.append((caso, prep, t))
@@ -174,20 +299,31 @@ def _participantes(verbo):
 
 
 def passiva(verbo):
-    return (any(f.dep_ in ("aux:pass", "nsubj:pass") for f in verbo.children)
-            or (verbo.dep_ == "acl" and "Part" in verbo.morph.get("VerbForm")))
+    participio = "Part" in verbo.morph.get("VerbForm")
+    if any(f.dep_ in ("aux:pass", "nsubj:pass") for f in verbo.children) or (verbo.dep_ == "acl" and participio):
+        return True
+    # "Foram copiados e apagados": o segundo particípio divide o auxiliar com o primeiro
+    return (participio and verbo.dep_ == "conj" and verbo.head.pos_ == "VERB" and verbo.head.i < verbo.i
+            and not any(f.dep_ in ("aux", "cop", "nsubj") for f in verbo.children) and passiva(verbo.head))
 
 
 def _herdar_sujeito(verbo, por_token):
-    """"A empresa coleta e armazena": o sujeito do primeiro vale para o segundo."""
+    """"A empresa coleta e armazena": o sujeito do primeiro vale para o segundo.
+
+    O que se divide é o sujeito da oração, e não o agente. Em "o relatório foi escrito
+    pela equipe e agradou o cliente", quem agradou foi o relatório. Em "a empresa coletou
+    os dados e foi multada", a multada é a empresa.
+    """
+    alvo = "ACU" if passiva(verbo) else "NOM"
     atual = verbo
     while atual.dep_ in ("xcomp", "conj") and atual.head is not atual:
         atual = atual.head
+        sujeito = "ACU" if passiva(atual) else "NOM"
         for caso, prep, t in por_token.get(atual.i) or _participantes(atual):
-            if caso == "NOM":
+            if caso == sujeito and prep is None and atual.pos_ == "VERB":
+                return [(alvo, None, t)]
+            if caso == "NOM" and prep is None:
                 return [(caso, prep, t)]
-            if caso == "ACU" and passiva(atual) and passiva(verbo):
-                return [("ACU", None, t)]
             if caso == "ACU" and passiva(verbo) and atual.pos_ != "VERB":
                 return [("ACU", None, t)]
         if atual.pos_ not in ("VERB", "AUX"):
@@ -302,14 +438,16 @@ def notacao(lema, participantes):
 
 
 def analisar_verbos(doc, clave="geral"):
-    tokens = [t for t in doc if t.pos_ == "VERB" and not _e_modal(t) and t.lemma_.isalpha()]
+    tokens = [t for t in doc if t.pos_ == "VERB" and not _e_modal(t) and lema(t).isalpha()
+              and not _nome(t) and not _adjetivo_em_ar(t)]
     brutos = {t.i: _participantes(t) for t in tokens}
     saida = []
     for t in tokens:
         achados = list(brutos[t.i])
         casos = {c for c, _, _ in achados}
         alvo = "ACU" if passiva(t) else "NOM"
-        if alvo not in casos:
+        # Em "não se admitem recursos", ninguém é nomeado: não há sujeito a herdar
+        if alvo not in casos and _objeto_lido_como_sujeito(t) is None:
             achados += [a for a in _herdar_sujeito(t, brutos) if a[0] == alvo]
         if "ACU" not in casos and not passiva(t):
             achados += _herdar_objeto(t, brutos)
