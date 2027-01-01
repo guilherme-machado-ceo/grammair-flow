@@ -1,0 +1,79 @@
+# Proposta de controle externo (C6). Só vira workflow na branch exp/verbos-l40s-ci do
+# gurudev-core-staging, onde está a chave do Brev, se o autor autorizar.
+name: Verbos equivalentes na L40S
+on:
+  push:
+    branches: [exp/verbos-l40s-ci]
+concurrency: {group: verbos-l40s, cancel-in-progress: false}
+permissions: {contents: read}
+jobs:
+  gpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150            # 2h30: limite operacional do parecer
+    env:
+      BREV_API_KEY: ${{ secrets.BREV_API_KEY }}
+      INSTANCE: verbos-l40s-${{ github.run_id }}-${{ github.run_attempt }}
+      SHA: __SHA__
+      TIPO: __TIPO__                # preenchido depois de conferir o preço
+    steps:
+      - name: Instalar a CLI do Brev
+        run: |
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/brevdev/brev-cli/main/bin/install-latest.sh)"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Autenticar e registrar os preços
+        run: |
+          brev login --api-key "$BREV_API_KEY"
+          brev refresh
+          brev ls
+          brev search --gpu-name L40S
+      - name: Criar uma única L40S
+        timeout-minutes: 20
+        run: |
+          date +%s > inicio
+          brev create "$INSTANCE" --type "$TIPO" --timeout 900
+          brev refresh
+      - name: Rodar
+        timeout-minutes: 115
+        run: |
+          for i in $(seq 1 10); do brev exec "$INSTANCE" "echo ssh-ok" && break; sleep 30; brev refresh || true; done
+          brev exec "$INSTANCE" "sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv git"
+          brev exec "$INSTANCE" "git clone -q https://github.com/guilherme-machado-ceo/grammair-flow ~/gf && git -C ~/gf checkout -q $SHA && git -C ~/gf rev-parse HEAD"
+          brev exec "$INSTANCE" "setsid nohup bash -c 'bash ~/gf/experimentos/equivalencia-verbos/executar-gpu.sh; echo \$? > ~/fim.txt' > ~/execucao.log 2>&1 < /dev/null &"
+          until brev exec "$INSTANCE" "test -f ~/fim.txt" 2>/dev/null; do
+            sleep 60
+            brev exec "$INSTANCE" "tail -n 2 ~/execucao.log" || true
+          done
+          brev exec "$INSTANCE" "cat ~/fim.txt" | grep -qE '^0$'
+      - name: Buscar os resultados, mesmo parciais
+        if: always()
+        timeout-minutes: 5
+        run: |
+          brev exec "$INSTANCE" "test -f ~/resultados-verbos.tar.gz || tar czf ~/resultados-verbos.tar.gz -C ~ resultados-verbos" || true
+          brev copy "$INSTANCE:~/resultados-verbos.tar.gz" . || true
+          brev copy "$INSTANCE:~/execucao.log" . || true
+      - name: Apagar a instância, sempre
+        if: always()
+        timeout-minutes: 5
+        run: |
+          for i in 1 2 3; do
+            brev delete "$INSTANCE" || true
+            sleep 20
+            brev refresh || true
+            brev ls | tee ls.txt
+            grep "$INSTANCE" ls.txt | grep -qv DELETING || { echo APAGADA; break; }
+          done
+          [ -f inicio ] && echo "MINUTOS $(( ($(date +%s) - $(cat inicio)) / 60 ))"
+          ! grep "$INSTANCE" ls.txt | grep -qv DELETING
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-verbos
+          path: |
+            resultados-verbos.tar.gz
+            execucao.log
+          retention-days: 90
+      - name: Resultados no registro
+        if: always()
+        run: |
+          tail -n 60 execucao.log || true
+          [ -f resultados-verbos.tar.gz ] && { echo "===TAR==="; base64 -w 200 resultados-verbos.tar.gz; echo "===FIM==="; }
