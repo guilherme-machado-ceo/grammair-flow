@@ -79,13 +79,16 @@ function FichaVerbo({ v, claves }: { v: Verbo; claves: Record<string, string> })
 }
 
 function Ritmo({ e }: { e: Estatistica }) {
-  const serie = e.frases.serie.slice(0, 80), topo = Math.max(30, ...serie)
+  const todas = e.frases.serie, serie = todas.slice(0, 80), topo = Math.max(30, ...serie)
+  const longas = serie.filter(n => n > 25).length
   return (
     <figure className="ritmo">
       <div className="barras" role="img" aria-label={`Palavras por frase, de ${e.frases.minimo} a ${e.frases.maximo}`}>
         {serie.map((n, k) => <span key={k} className={n > 25 ? 'longa' : ''} style={{ height: `${n / topo * 100}%` }} title={`Frase ${k + 1}: ${n} palavras`} />)}
       </div>
-      <figcaption>Cada barra é uma frase; a altura é o número de palavras. Mediana de {numero(e.frases.mediana)}. Em laranja, as que passam de 25.</figcaption>
+      <figcaption>Cada barra é uma frase; a altura é o número de palavras. Mediana de {numero(e.frases.mediana)}.{' '}
+        {longas === 0 ? 'Nenhuma frase passa de 25 palavras.' : longas === 1 ? 'Em laranja, a única que passa de 25 palavras.' : `Em laranja, as ${longas} que passam de 25 palavras.`}
+        {todas.length > serie.length && ` O gráfico mostra as ${serie.length} primeiras das ${todas.length} frases.`}</figcaption>
     </figure>
   )
 }
@@ -95,14 +98,16 @@ function PainelR({ e, erro }: { e: Estatistica | null; erro: string }) {
     <section className="bloco">
       <h2>Estatística do texto, em R</h2>
       {erro && <p className="erro" role="alert">{erro}</p>}
-      {!e && !erro && <p className="espera">O R está calculando…</p>}
+      {!e && !erro && <p className="espera" role="status">O R está calculando…</p>}
       {e && (
         <div className="duas">
           <Ritmo e={e} />
           <div>
             <h3>Palavras que mais pesam</h3>
-            <ol className="freq">{e.frequentes.slice(0, 8).map(f => (
-              <li key={f.termo}><span>{f.termo}</span><i style={{ width: `${f.n / e.frequentes[0].n * 100}%` }} /><b>{f.n}</b></li>))}</ol>
+            {e.frequentes.length > 0
+              ? <ol className="freq">{e.frequentes.slice(0, 8).map(f => (
+                  <li key={f.termo}><span>{f.termo}</span><i style={{ width: `${f.n / e.frequentes[0].n * 100}%` }} /><b>{f.n}</b></li>))}</ol>
+              : <p>O texto não tem substantivos, verbos ou adjetivos para contar.</p>}
             {e.colocacoes.length > 0 && <p><b>Andam juntas:</b> {e.colocacoes.map(c => `${c.par} (${c.n})`).join(', ')}.</p>}
             <p><b>Variedade de vocabulário:</b> {numero((e.riqueza.MATTR ?? e.riqueza.TTR) * 100, 0)}% de palavras diferentes
               {e.riqueza.MATTR ? ` a cada ${e.janela} palavras, em média` : ''}.</p>
@@ -125,19 +130,21 @@ export function Analise() {
   const [ocupado, setOcupado] = useState(false)
   const [ativo, setAtivo] = useState<number | null>(null)
   const pedido = useRef(0)
-  const saida = useRef<HTMLDivElement>(null)
+  const saida = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => { lerBase().then(setBase).catch(() => undefined) }, [])
+  // Quando o resultado chega, o foco vai para o título dele: quem usa teclado ou leitor de tela continua dali
+  useEffect(() => { if (r) { saida.current?.focus({ preventScroll: true }); saida.current?.scrollIntoView({ block: 'start' }) } }, [r])
   const claves = base?.claves ?? { geral: 'Geral', 'ciencia.direito': 'Ciência: direito', tradicao_espiritual: 'Tradição espiritual' }
 
   async function enviar() {
+    if (ocupado) return
     const meu = ++pedido.current
     setOcupado(true); setErro(''); setErroR(''); setR(null); setEst(null); setAtivo(null)
     try {
       const a = await analisar(texto, clave)
       if (meu !== pedido.current) return
       setR(a); setAtivo(a.verbos.length ? 0 : null)
-      requestAnimationFrame(() => saida.current?.scrollIntoView({ block: 'start' }))
       estatistica(texto).then(e => { if (meu === pedido.current) setEst(e) })
         .catch(e => { if (meu === pedido.current) setErroR(mensagem(e)) })
     } catch (e) {
@@ -170,7 +177,7 @@ export function Analise() {
                 {Object.entries(claves).map(([k, n]) => <option key={k} value={k}>{n}</option>)}
               </select>
             </label>
-            <button className="principal" disabled={ocupado || !texto.trim()}>{ocupado ? 'Analisando…' : 'Analisar texto'}</button>
+            <button className="principal" disabled={!texto.trim()} aria-disabled={ocupado}>{ocupado ? 'Analisando…' : 'Analisar texto'}</button>
           </div>
           <p className="nota">O sentido do verbo vem primeiro de quem participa da frase. A clave ordena os sentidos que cabem. O texto não é guardado.</p>
           {erro && <p className="erro" role="alert">{erro}</p>}
@@ -178,9 +185,9 @@ export function Analise() {
       </section>
 
       {r && (
-        <div ref={saida} className="w resultado">
+        <div className="w resultado">
           <section className="bloco">
-            <h2>O texto pelos verbos</h2>
+            <h2 ref={saida} tabIndex={-1}>O texto pelos verbos</h2>
             <p>Toque em um verbo para ver quem participa dele.</p>
             <ul className="legenda">{(Object.keys(CASOS) as Caso[]).filter(c => usados.includes(c)).map(c => <li key={c} className={c}><b>{c}</b> {CASOS[c]}</li>)}</ul>
             <div className="leitor">

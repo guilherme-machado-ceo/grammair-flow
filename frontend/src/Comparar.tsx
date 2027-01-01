@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { compararRelacoes, type Analogia } from './analogia'
 import { CASOS, comparar, mensagem, numero, type Caso, type Comparacao, type Peso } from './api'
 
@@ -19,8 +19,11 @@ export function Comparar() {
   const [c, setC] = useState<Comparacao | null>(null)
   const [an, setAn] = useState<Analogia | null>(null)
   const [erro, setErro] = useState(''), [ocupado, setOcupado] = useState(false)
+  const saida = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { if (c) { saida.current?.focus({ preventScroll: true }); saida.current?.scrollIntoView({ block: 'start' }) } }, [c])
 
   async function enviar() {
+    if (ocupado) return
     setOcupado(true); setErro(''); setC(null); setAn(null)
     try {
       const r = await comparar(a, b)
@@ -37,13 +40,13 @@ export function Comparar() {
           <label>Primeiro texto<textarea rows={8} maxLength={20000} value={a} onChange={e => setA(e.target.value)} /></label>
           <label>Segundo texto<textarea rows={8} maxLength={20000} value={b} onChange={e => setB(e.target.value)} /></label>
         </div>
-        <button className="principal" disabled={ocupado || !a.trim() || !b.trim()}>{ocupado ? 'Comparando…' : 'Comparar textos'}</button>
+        <button className="principal" disabled={!a.trim() || !b.trim()} aria-disabled={ocupado}>{ocupado ? 'Comparando…' : 'Comparar textos'}</button>
         {erro && <p className="erro" role="alert">{erro}</p>}
       </form>
       {c && an && (
         <div className="resultado" aria-live="polite">
           <section className="bloco">
-            <h2>Quem corresponde a quem</h2>
+            <h2 ref={saida} tabIndex={-1}>Quem corresponde a quem</h2>
             {an.pares.length ? <>
               <ul className="pares">{an.pares.map(p => (
                 <li key={p.a}><b>{p.a}</b><span className="elo">corresponde a</span><b>{p.b}</b>

@@ -41,9 +41,11 @@ export interface Base { claves: Record<string, string>; verbos: number; ocorrenc
 
 async function ler<T>(r: Response): Promise<T> {
   if (r.ok) return r.json() as Promise<T>
-  if (r.status === 422) throw new Error('O texto precisa ter palavras e no máximo 20 mil caracteres.')
   const corpo = await r.json().catch(() => null) as { detail?: unknown } | null
-  throw new Error(typeof corpo?.detail === 'string' ? corpo.detail : 'O servidor não respondeu. Tente de novo em instantes.')
+  // O servidor explica em português só quando "detail" é uma frase; a lista de validação fica fora da tela
+  if (typeof corpo?.detail === 'string') throw new Error(corpo.detail)
+  if (r.status === 422) throw new Error('O texto precisa ter palavras e no máximo 20 mil caracteres.')
+  throw new Error('O servidor não respondeu. Tente de novo em instantes.')
 }
 async function pedir<T>(rota: string, corpo?: unknown): Promise<T> {
   let r: Response
