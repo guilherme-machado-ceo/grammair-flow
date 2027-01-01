@@ -1,12 +1,3 @@
-
-fastapi
-uvicorn
-spacy
-textblob
-pandas
-numpy
-matplotlib
-seaborn
-textstat
-nltk
-rpy2>=3.5,<3.6  # 3.6+ exige R mais novo que o 4.2 do Debian 12
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+spacy>=3.8,<3.9

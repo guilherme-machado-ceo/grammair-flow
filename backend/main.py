@@ -1,182 +1,126 @@
-import os
-
-import matplotlib
-matplotlib.use("Agg")
-
-from r_analysis import r_stats, r_histogram, r_readability, r_cooccurrence
-
-from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-import spacy
-from textblob import TextBlob
+"""API do GrammAIr Flow. Na imagem de produção, também serve a interface."""
 import logging
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-import textstat
-import nltk
-from collections import Counter
-import io
-import base64
+import os
+import re
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, field_validator
 
-app = FastAPI()
+from grammair import clareza, dominio, estatistica, modelo, paralelismo, verbos
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-try:
-    logger.info("Carregando modelo spaCy pt_core_news_sm...")
-    nlp = spacy.load("pt_core_news_sm")
-    logger.info("Modelo spaCy carregado com sucesso.")
-except Exception as e:
-    logger.error(f"Erro ao carregar spaCy: {e}")
-    nlp = None
-
+logger = logging.getLogger("grammair")
+VERSAO = "2.0.0"
+MAXIMO = 20_000
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
+
+app = FastAPI(title="GrammAIr Flow", version=VERSAO)
+nlp = modelo.Leitor()
+
+
+@app.middleware("http")
+async def cabecalhos(request: Request, call_next):
+    resposta = await call_next(request)
+    resposta.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resposta.headers.setdefault("X-Frame-Options", "DENY")
+    resposta.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return resposta
+
+
+@app.exception_handler(RequestValidationError)
+async def entrada_invalida(request: Request, erro: RequestValidationError):
+    """Diz o que está errado sem devolver o texto recebido."""
+    return JSONResponse({"detail": [{"loc": e["loc"], "msg": e["msg"], "type": e["type"]} for e in erro.errors()]},
+                        status_code=422)
+
+
+# Caracteres que não se veem e atrapalham a leitura de texto colado de página ou de PDF
+INVISIVEIS = re.compile("[\u200b\u200c\u2060\ufeff\u00ad]")
+ESPACOS = re.compile("[\u00a0\u2007\u202f]")
+CONTROLE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff]")
+
+
+def _com_palavras(texto):
+    """Limpa o que não se vê e exige ao menos uma letra. Roda antes da conferência de tipo e de tamanho."""
+    if not isinstance(texto, str):
+        return texto
+    texto = CONTROLE.sub(" ", ESPACOS.sub(" ", INVISIVEIS.sub("", texto)))
+    if not any(c.isalpha() for c in texto):
+        raise ValueError("o texto precisa ter palavras")
+    return texto
+
+
+class Texto(BaseModel):
+    texto: str = Field(max_length=MAXIMO)
+    clave: str = "geral"
+
+    _conteudo = field_validator("texto", mode="before")(_com_palavras)
+
+    @field_validator("clave")
+    @classmethod
+    def _clave_conhecida(cls, v):
+        if v not in verbos.CLAVES:
+            raise ValueError("clave desconhecida")
+        return v
+
+
+class Par(BaseModel):
+    a: str = Field(max_length=MAXIMO)
+    b: str = Field(max_length=MAXIMO)
+
+    _conteudo = field_validator("a", "b", mode="before")(_com_palavras)
 
 
 @app.get("/health")
 def health():
-    return {"message": "Hello from grammair-flow backend!", "spacy": nlp is not None}
+    return {"status": "ok", "versao": VERSAO, "spacy": True}
 
 
-if not os.path.isdir(STATIC_DIR):
-    # Desenvolvimento local: sem interface compilada, a raiz responde como antes.
-    @app.get("/")
-    def read_root():
-        return {"message": "Hello from grammair-flow backend!"}
+@app.get("/api/claves")
+def claves():
+    base = verbos.REGENCIA["verbos"]
+    return {"claves": verbos.CLAVES, "verbos": len(base), "ocorrencias": sum(v["n"] for v in base.values()),
+            "fonte": verbos.REGENCIA["fonte"]}
 
-class AnalyzeRequest(BaseModel):
-    text: str
 
-@app.post("/analyze")
-def analyze_text(req: AnalyzeRequest):
-    logger.info("Recebendo texto para análise.")
-    if nlp is None:
-        logger.error("Modelo spaCy não carregado.")
-        return {"error": "Modelo spaCy não carregado."}
+@app.post("/api/analisar")
+def analisar(req: Texto):
+    doc = nlp(req.texto)
+    vs = verbos.analisar_verbos(doc, req.clave)
+    return {"clave": req.clave, "leitura": clareza.leitura(doc), "frases": verbos.blocos(doc, vs),
+            "verbos": vs, "achados": clareza.achados(doc, vs),
+            "paralelismos": paralelismo.paralelismos(req.texto)}
+
+
+def _r(operacao, **dados):
     try:
-        doc = nlp(req.text)
-        logger.info("spaCy processou o texto.")
-        tokens = [
-            {"text": token.text, "lemma": token.lemma_, "pos": token.pos_, "tag": token.tag_, "dep": token.dep_}
-            for token in doc
-        ]
-        sentences = [sent.text for sent in doc.sents]
-        blob = TextBlob(req.text)
-        sentiment = blob.sentiment
-        logger.info("TextBlob processou o texto.")
-
-        # Estatísticas Python
-        words = [token.text for token in doc if token.is_alpha]
-        word_lengths = [len(w) for w in words]
-        sentence_lengths = [len(sent.split()) for sent in sentences]
-        stats = {
-            "num_words": len(words),
-            "num_sentences": len(sentences),
-            "mean_word_length": np.mean(word_lengths) if word_lengths else 0,
-            "median_word_length": np.median(word_lengths) if word_lengths else 0,
-            "mean_sentence_length": np.mean(sentence_lengths) if sentence_lengths else 0,
-            "median_sentence_length": np.median(sentence_lengths) if sentence_lengths else 0,
-            "word_length_variance": np.var(word_lengths) if word_lengths else 0,
-            "sentence_length_variance": np.var(sentence_lengths) if sentence_lengths else 0
-        }
-
-        # Histogramas (palavras por frase)
-        plt.figure(figsize=(6, 3))
-        sns.histplot(sentence_lengths, bins=10, kde=False, color='#00eaff')
-        plt.title('Distribuição do comprimento das frases')
-        plt.xlabel('Palavras por frase')
-        plt.ylabel('Frequência')
-        buf = io.BytesIO()
-        plt.tight_layout()
-        plt.savefig(buf, format='png')
-        plt.close()
-        buf.seek(0)
-        hist_base64 = base64.b64encode(buf.read()).decode('utf-8')
-
-        # Legibilidade
-        readability = {
-            "flesch_reading_ease": textstat.flesch_reading_ease(req.text),
-            "gunning_fog": textstat.gunning_fog(req.text),
-            "smog_index": textstat.smog_index(req.text),
-            "automated_readability_index": textstat.automated_readability_index(req.text)
-        }
-
-        # Coocorrência (pares de palavras)
-        bigrams = list(nltk.bigrams(words))
-        bigram_freq = Counter(bigrams).most_common(10)
-        bigram_freq = [
-            {"pair": f"{w1} {w2}", "count": count}
-            for (w1, w2), count in bigram_freq
-        ]
-
-        # N-gramas (trigramas)
-        trigrams = list(nltk.trigrams(words))
-        trigram_freq = Counter(trigrams).most_common(10)
-        trigram_freq = [
-            {"trigram": f"{w1} {w2} {w3}", "count": count}
-            for (w1, w2, w3), count in trigram_freq
-        ]
-
-        # Sugestão contextual simples: identificar frases longas
-        suggestions = []
-        for sent in doc.sents:
-            if len(sent.text.split()) > 25:
-                suggestions.append(f"Frase longa detectada: '{sent.text[:40]}...' Considere dividir para maior clareza.")
-
-        # --- Análises R robustas e isoladas ---
-        r_results = {}
-        # Estatísticas R
-        try:
-            r_results['stats_r'] = r_stats(words, sentences)
-        except Exception as e:
-            r_results['stats_r'] = {'error': str(e)}
-        # Histograma R
-        try:
-            r_results['histogram_r'] = r_histogram(sentence_lengths)
-        except Exception as e:
-            r_results['histogram_r'] = {'error': str(e)}
-        # Legibilidade R
-        try:
-            r_results['readability_r'] = r_readability(req.text)
-        except Exception as e:
-            r_results['readability_r'] = {'error': str(e)}
-        # Coocorrência R
-        try:
-            r_results['cooccurrence_r'] = r_cooccurrence(words)
-        except Exception as e:
-            r_results['cooccurrence_r'] = {'error': str(e)}
-
-        return {
-            "tokens": tokens,
-            "sentences": sentences,
-            "sentiment": {"polarity": sentiment.polarity, "subjectivity": sentiment.subjectivity},
-            "suggestions": suggestions,
-            "stats": stats,
-            "histogram_base64": hist_base64,
-            "readability": readability,
-            "bigrams": bigram_freq,
-            "trigrams": trigram_freq,
-            "r_analysis": r_results
-        }
-    except Exception as e:
-        logger.error(f"Erro na análise: {e}")
-        return {"error": str(e)}
+        return estatistica.rodar(operacao, **dados)
+    except estatistica.ErroR as erro:
+        # Só o motivo, sem a saída do R, que pode repetir palavras do texto
+        logger.error("falha no R em %s: %s", operacao, erro)
+        raise HTTPException(503, "A estatística em R não respondeu. Tente de novo em instantes.")
 
 
-# Na imagem do Lambda, a interface compilada é servida na raiz.
-# A montagem fica no fim para não encobrir as rotas da API.
+@app.post("/api/estatistica")
+def estatistica_r(req: Texto):
+    doc = nlp(req.texto)
+    return _r("perfil", palavras=[t.text for t in doc if t.is_alpha],
+              lemas=estatistica.conteudo(doc), frases=estatistica.frases(doc))
+
+
+@app.post("/api/comparar")
+def comparar(req: Par):
+    a, b = nlp(req.a), nlp(req.b)
+    la, lb = estatistica.conteudo(a), estatistica.conteudo(b)
+    if not la or not lb:
+        raise HTTPException(422, "Cada texto precisa ter substantivos, verbos ou adjetivos.")
+    return {"r": _r("comparar", a=la, b=lb),
+            "dominios": {"a": dominio.dominio(a, verbos.analisar_verbos(a), "texto-a"),
+                         "b": dominio.dominio(b, verbos.analisar_verbos(b), "texto-b")}}
+
+
+# No fim do arquivo, para não encobrir as rotas da API.
 if os.path.isdir(STATIC_DIR):
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
