@@ -1,0 +1,348 @@
+{
+ "relatorio": {
+  "nli": {
+   "limiar_da_v1": 0.9983,
+   "v1": {
+    "auc": {
+     "geral": 0.988,
+     "juridico-tecnico": 0.923,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "50/54",
+     "parcial": "4/20",
+     "outros-distintos": "0/34",
+     "juridico-tecnico": "1/6",
+     "polissemia": "0/6",
+     "precisao": 0.98,
+     "recuperacao": 0.926
+    }
+   },
+   "v2": {
+    "auc": {
+     "geral": 0.987,
+     "juridico-tecnico": 0.971,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "43/47",
+     "parcial": "11/25",
+     "outros-distintos": "0/36",
+     "juridico-tecnico": "1/26",
+     "polissemia": "0/6",
+     "precisao": 0.977,
+     "recuperacao": 0.915
+    }
+   },
+   "cego": {
+    "auc": {
+     "geral": 0.958,
+     "juridico-tecnico": 0.878
+    },
+    "no_limiar": {
+     "igual": "46/60",
+     "outros-distintos": "1/50",
+     "juridico-tecnico": "2/10",
+     "precisao": 0.939,
+     "recuperacao": 0.767
+    }
+   }
+  },
+  "emb-4b": {
+   "limiar_da_v1": 0.8555,
+   "v1": {
+    "auc": {
+     "geral": 0.955,
+     "juridico-tecnico": 0.772,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "52/54",
+     "parcial": "3/20",
+     "outros-distintos": "4/34",
+     "juridico-tecnico": "3/6",
+     "polissemia": "0/6",
+     "precisao": 0.881,
+     "recuperacao": 0.963
+    }
+   },
+   "v2": {
+    "auc": {
+     "geral": 0.972,
+     "juridico-tecnico": 0.95,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "45/47",
+     "parcial": "10/25",
+     "outros-distintos": "4/36",
+     "juridico-tecnico": "6/26",
+     "polissemia": "0/6",
+     "precisao": 0.818,
+     "recuperacao": 0.957
+    }
+   },
+   "cego": {
+    "auc": {
+     "geral": 0.928,
+     "juridico-tecnico": 0.837
+    },
+    "no_limiar": {
+     "igual": "51/60",
+     "outros-distintos": "1/50",
+     "juridico-tecnico": "2/10",
+     "precisao": 0.944,
+     "recuperacao": 0.85
+    }
+   }
+  },
+  "emb-8b": {
+   "limiar_da_v1": 0.8417,
+   "v1": {
+    "auc": {
+     "geral": 0.964,
+     "juridico-tecnico": 0.778,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "52/54",
+     "parcial": "4/20",
+     "outros-distintos": "1/34",
+     "juridico-tecnico": "3/6",
+     "polissemia": "0/6",
+     "precisao": 0.929,
+     "recuperacao": 0.963
+    }
+   },
+   "v2": {
+    "auc": {
+     "geral": 0.983,
+     "juridico-tecnico": 0.965,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "46/47",
+     "parcial": "10/25",
+     "outros-distintos": "1/36",
+     "juridico-tecnico": "6/26",
+     "polissemia": "0/6",
+     "precisao": 0.868,
+     "recuperacao": 0.979
+    }
+   },
+   "cego": {
+    "auc": {
+     "geral": 0.948,
+     "juridico-tecnico": 0.852
+    },
+    "no_limiar": {
+     "igual": "54/60",
+     "outros-distintos": "1/50",
+     "juridico-tecnico": "3/10",
+     "precisao": 0.931,
+     "recuperacao": 0.9
+    }
+   }
+  },
+  "leitor-4b": {
+   "limiar_da_v1": 5.0156,
+   "v1": {
+    "auc": {
+     "geral": 0.992,
+     "juridico-tecnico": 0.963,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "54/54",
+     "parcial": "0/20",
+     "outros-distintos": "1/34",
+     "juridico-tecnico": "2/6",
+     "polissemia": "0/6",
+     "precisao": 0.947,
+     "recuperacao": 1.0
+    }
+   },
+   "v2": {
+    "auc": {
+     "geral": 0.995,
+     "juridico-tecnico": 0.991,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "47/47",
+     "parcial": "7/25",
+     "outros-distintos": "1/36",
+     "juridico-tecnico": "4/26",
+     "polissemia": "0/6",
+     "precisao": 0.904,
+     "recuperacao": 1.0
+    }
+   },
+   "cego": {
+    "auc": {
+     "geral": 0.972,
+     "juridico-tecnico": 0.912
+    },
+    "no_limiar": {
+     "igual": "54/60",
+     "outros-distintos": "1/50",
+     "juridico-tecnico": "2/10",
+     "precisao": 0.947,
+     "recuperacao": 0.9
+    }
+   }
+  },
+  "leitor-8b": {
+   "limiar_da_v1": 3.625,
+   "v1": {
+    "auc": {
+     "geral": 0.994,
+     "juridico-tecnico": 0.951,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "53/54",
+     "parcial": "3/20",
+     "outros-distintos": "0/34",
+     "juridico-tecnico": "3/6",
+     "polissemia": "0/6",
+     "precisao": 0.946,
+     "recuperacao": 0.981
+    }
+   },
+   "v2": {
+    "auc": {
+     "geral": 0.998,
+     "juridico-tecnico": 0.994,
+     "polissemia": 1.0
+    },
+    "no_limiar": {
+     "igual": "47/47",
+     "parcial": "9/25",
+     "outros-distintos": "0/36",
+     "juridico-tecnico": "4/26",
+     "polissemia": "0/6",
+     "precisao": 0.922,
+     "recuperacao": 1.0
+    }
+   },
+   "cego": {
+    "auc": {
+     "geral": 0.988,
+     "juridico-tecnico": 0.962
+    },
+    "no_limiar": {
+     "igual": "56/60",
+     "outros-distintos": "1/50",
+     "juridico-tecnico": "1/10",
+     "precisao": 0.966,
+     "recuperacao": 0.933
+    }
+   }
+  },
+  "nli+leitor-4b": {
+   "v1": {
+    "igual": "50/54",
+    "parcial": "0/20",
+    "outros-distintos": "0/34",
+    "juridico-tecnico": "0/6",
+    "polissemia": "0/6",
+    "precisao": 1.0,
+    "recuperacao": 0.926,
+    "iguais_perdidos_no_1o_estagio": 4
+   },
+   "v2": {
+    "igual": "43/47",
+    "parcial": "7/25",
+    "outros-distintos": "0/36",
+    "juridico-tecnico": "0/26",
+    "polissemia": "0/6",
+    "precisao": 1.0,
+    "recuperacao": 0.915,
+    "iguais_perdidos_no_1o_estagio": 4
+   },
+   "cego": {
+    "igual": "45/60",
+    "outros-distintos": "1/50",
+    "juridico-tecnico": "1/10",
+    "precisao": 0.957,
+    "recuperacao": 0.75,
+    "iguais_perdidos_no_1o_estagio": 14
+   }
+  },
+  "nli+leitor-8b": {
+   "v1": {
+    "igual": "49/54",
+    "parcial": "3/20",
+    "outros-distintos": "0/34",
+    "juridico-tecnico": "0/6",
+    "polissemia": "0/6",
+    "precisao": 1.0,
+    "recuperacao": 0.907,
+    "iguais_perdidos_no_1o_estagio": 4
+   },
+   "v2": {
+    "igual": "43/47",
+    "parcial": "9/25",
+    "outros-distintos": "0/36",
+    "juridico-tecnico": "0/26",
+    "polissemia": "0/6",
+    "precisao": 1.0,
+    "recuperacao": 0.915,
+    "iguais_perdidos_no_1o_estagio": 4
+   },
+   "cego": {
+    "igual": "45/60",
+    "outros-distintos": "1/50",
+    "juridico-tecnico": "1/10",
+    "precisao": 0.957,
+    "recuperacao": 0.75,
+    "iguais_perdidos_no_1o_estagio": 14
+   }
+  },
+  "tabela": {
+   "verbos": 464,
+   "combinacoes": 571131,
+   "candidatos": 30000,
+   "aceitos": {
+    "leitor-4b": 15609,
+    "leitor-8b": 12771
+   },
+   "aceitos_pelos_dois": 10920,
+   "eliminados_que_o_leitor_aceitaria": {
+    "leitor-4b": "34/2000",
+    "leitor-8b": "12/2000"
+   },
+   "pares_de_verbos_para_triagem": 4288
+  }
+ },
+ "segundos": {
+  "nli": 193,
+  "emb-4b": 225,
+  "emb-8b": 278,
+  "leitor-4b": 793,
+  "leitor-8b": 1647
+ },
+ "revisoes": {
+  "nli": [
+   "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+   "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c"
+  ],
+  "emb-4b": [
+   "Qwen/Qwen3-Embedding-4B",
+   "5cf2132abc99cad020ac570b19d031efec650f2b"
+  ],
+  "emb-8b": [
+   "Qwen/Qwen3-Embedding-8B",
+   "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+  ],
+  "leitor-4b": [
+   "Qwen/Qwen3-Reranker-4B",
+   "22e683669bc0f0bd69640a1354a6d0aebcfeede5"
+  ],
+  "leitor-8b": [
+   "Qwen/Qwen3-Reranker-8B",
+   "77d193c791ed757ca307ee72715aa132723da912"
+  ]
+ }
+}
