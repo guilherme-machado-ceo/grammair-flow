@@ -22,14 +22,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libfontconfig1-dev libfreetype6-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Pacotes de R usados em backend/r_analysis.py.
+# Pacotes de R usados em backend/r/estatistica.R.
 # O Posit Package Manager entrega binários para Debian 12 quando existem.
-RUN Rscript -e "options(repos=c(CRAN='https://packagemanager.posit.co/cran/__linux__/bookworm/latest'), HTTPUserAgent=sprintf('R/%s R (%s)', getRversion(), paste(getRversion(), R.version\$platform, R.version\$arch, R.version\$os))); install.packages(c('quanteda','quanteda.textstats'), Ncpus=4); stopifnot(requireNamespace('quanteda.textstats', quietly=TRUE))"
+RUN Rscript -e "options(repos=c(CRAN='https://packagemanager.posit.co/cran/__linux__/bookworm/latest'), HTTPUserAgent=sprintf('R/%s R (%s)', getRversion(), paste(getRversion(), R.version\$platform, R.version\$arch, R.version\$os))); install.packages(c('jsonlite','quanteda','quanteda.textstats'), Ncpus=4); stopifnot(requireNamespace('quanteda.textstats', quietly=TRUE))"
 
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt \
-    && python -m spacy download pt_core_news_sm \
-    && python -m nltk.downloader -d /usr/local/share/nltk_data cmudict
+    && python -m spacy download pt_core_news_md
 
 COPY backend/ ./
 COPY --from=frontend /frontend/dist ./static
@@ -38,7 +37,7 @@ COPY --from=frontend /frontend/dist ./static
 COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
 ENV AWS_LWA_PORT=8000 \
     AWS_LWA_READINESS_CHECK_PATH=/health \
-    HOME=/tmp TMPDIR=/tmp MPLCONFIGDIR=/tmp/matplotlib MPLBACKEND=Agg \
+    HOME=/tmp TMPDIR=/tmp LC_ALL=C.UTF-8 \
     PYTHONUNBUFFERED=1
 
 # Roda sem root (o Lambda já usa um usuário próprio)

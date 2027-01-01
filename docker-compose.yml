@@ -1,16 +1,5 @@
-version: '3.8'
 services:
-  backend:
-    build: ./backend
+  grammair-flow:
+    build: .
     ports:
       - "127.0.0.1:8000:8000"
-    volumes:
-      - ./backend:/app
-  frontend:
-    build: ./frontend
-    ports:
-      - "127.0.0.1:5173:5173"
-    volumes:
-      - ./frontend:/app
-    depends_on:
-      - backend

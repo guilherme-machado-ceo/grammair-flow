@@ -1,58 +1,58 @@
-
 # GrammAIr Flow
 
-GrammAIr® Flow é uma plataforma híbrida de análise gramatical, projetada para unir linguística de corpus, inteligência artificial e ciência de dados em um ambiente web moderno. O projeto nasce da necessidade de automatizar e aprofundar a compreensão da linguagem natural, oferecendo recursos avançados para pesquisadores, educadores, desenvolvedores e empresas EdTech.
+O GrammAIr Flow lê textos em português a partir do verbo. Para cada verbo, mostra quem age, o que recebe a ação e o que a frase deixou de dizer. É um projeto da [Hubstry](https://hubstry.dev), Deep Tech Operating Venture Builder participante do NVIDIA Inception.
 
-## Propósito e Diferenciais
+No ar: https://grammair-flow.hubstry.dev
 
-O objetivo central do GrammAIr® Flow é proporcionar uma análise linguística robusta, combinando técnicas de PLN (Processamento de Linguagem Natural) com modelos estatísticos e preditivos. A plataforma integra o poder do Python (FastAPI, spaCy, TextBlob) com o ecossistema científico do R, permitindo análises descritivas, preditivas e prescritivas, além de visualizações e relatórios customizados.
+## O que faz
 
-**Diferenciais:**
-- Suporte completo ao português (spaCy pt_core_news_sm)
-- Pipeline linguístico expansível: análise gramatical, sentimento, sugestões contextuais e integração com R
-- Interface web responsiva e estilizada (React + Vite)
-- Containerização via Docker para fácil deploy
-- CI/CD automatizado com GitHub Actions
-- Pronto para integração com APIs externas e módulos de IA
+- **Verbos e casos.** Cada verbo vira uma relação, com participantes marcados pelos casos da GuruDev, linguagem de programação em português da Hubstry. Exemplo: `comunicar(NOM: controlador, ACU: incidente, DAT: titular);`.
+- **Clave.** O campo do saber escolhido afunila o sentido do verbo, do geral ao particular. O dicionário é um só.
+- **Clareza.** Aponta voz passiva sem responsável, regência a conferir, frases longas e siglas sem explicação. Calcula o índice Flesch na adaptação ao português (Martins e colaboradores, 1996).
+- **Paralelismo.** O algoritmo PANVIEIRA separa o que se repete do que varia em frases seguidas.
+- **Comparação.** O HexaSign, motor de analogias da Hubstry, encontra quem exerce o mesmo papel em dois textos.
+- **Estatística em R.** O pacote quanteda mede ritmo das frases, vocabulário, palavras que andam juntas e palavras que marcam cada texto.
 
-## Tecnologias Utilizadas
+## Estrutura
 
-- **Backend:** FastAPI (Python), spaCy, TextBlob, rpy2 (integração com R)
-- **Frontend:** React (TypeScript, Vite), CSS customizado
-- **Infraestrutura:** Docker, GitHub Actions (CI/CD)
+```
+backend/
+  main.py               API (FastAPI)
+  grammair/             verbos, clareza, paralelismo, ponte com o R
+  grammair/gurudev/     cópia da GuruMatrix da GuruDev
+  grammair/panvieira/   cópia do identificador do PANVIEIRA
+  dados/regencia.json   uso de 1.565 verbos, gerado de corpus
+  dados/sentidos.json   sentidos por clave e regras de regência (edição manual)
+  r/estatistica.R       estatística em R
+frontend/src/           interface (React)
+frontend/src/hexasign/  cópia do motor do HexaSign
+```
 
-## Benefícios
+Para acrescentar um verbo ou um sentido, edite `backend/dados/sentidos.json`. Nenhum código muda.
 
-- Automatiza a análise e correção gramatical baseada em evidência empírica
-- Permite integração com scripts e pacotes estatísticos do R
-- Gera insights linguísticos para pesquisa, ensino e aplicações EdTech
-- Facilidade de uso via API RESTful e interface web
+## Rodar
 
-## Como rodar localmente
+```
+docker compose up --build
+```
 
-1. Clone o repositório:
-	```
-	git clone https://github.com/guilherme-machado-ceo/grammair-flow.git
-	```
-2. Instale as dependências do backend:
-	```
-	cd backend
-	python -m venv venv
-	venv\Scripts\activate  # Windows
-	pip install -r requirements.txt
-	python -m spacy download pt_core_news_sm
-	```
-3. Instale as dependências do frontend:
-	```
-	cd ../frontend
-	npm install
-	npm run dev
-	```
-4. Inicie o backend:
-	```
-	cd ../backend
-	uvicorn main:app --reload --host 0.0.0.0 --port 8000
-	```
+Depois, abra http://localhost:8000.
 
-## Autor
-Guilherme Gonçalves Machado | Hubstry Deep Tech 2025
+Testes:
+
+```
+cd backend && python -m pytest
+cd frontend && npm test
+```
+
+Os testes de estatística exigem R com `jsonlite`, `quanteda` e `quanteda.textstats`. A variável `RSCRIPT` indica outro executável do R, se preciso.
+
+## Publicação
+
+Cada merge na `main` testa, constrói a imagem e atualiza a função no AWS Lambda, pelo workflow `deploy-aws.yml`.
+
+## Licença
+
+O código próprio está sob a licença MIT. Algumas partes têm termos próprios, listados em [NOTICE.md](NOTICE.md).
+
+Guilherme Gonçalves Machado, Hubstry Deep Tech.

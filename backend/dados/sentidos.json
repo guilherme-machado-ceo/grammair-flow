@@ -1,0 +1,49 @@
+{
+  "claves": {
+    "geral": "Geral",
+    "arte": "Arte",
+    "ciencia": "Ciência",
+    "ciencia.direito": "Ciência: direito",
+    "ciencia.economia": "Ciência: economia",
+    "ciencia.saude": "Ciência: saúde",
+    "ciencia.tecnologia": "Ciência: tecnologia",
+    "filosofia": "Filosofia",
+    "filosofia.direito": "Filosofia: direito",
+    "tradicao_espiritual": "Tradição espiritual"
+  },
+  "verbos": {
+    "assistir": [["geral", "ver, presenciar (a algo)"], ["ciencia.saude", "prestar assistência a um paciente"], ["ciencia.direito", "acompanhar e amparar alguém em ato ou processo; caber um direito a alguém"]],
+    "citar": [["geral", "mencionar"], ["ciencia.direito", "chamar o réu ou o interessado ao processo"]],
+    "compor": [["geral", "formar um todo com partes"], ["arte", "criar uma obra"], ["ciencia.direito", "encerrar um conflito por acordo"]],
+    "constituir": [["geral", "formar, ser parte de"], ["ciencia.direito", "criar direito, empresa ou representante por ato formal"]],
+    "conservar": [["geral", "manter em bom estado"], ["ciencia.tecnologia", "manter dados guardados"], ["ciencia.direito", "guardar documento ou dado pelo prazo legal"]],
+    "converter": [["geral", "transformar"], ["ciencia.tecnologia", "mudar o formato de um dado"], ["tradicao_espiritual", "levar a uma fé"], ["ciencia.direito", "transformar uma medida ou obrigação em outra"]],
+    "delegar": [["geral", "confiar uma tarefa a alguém"], ["ciencia.direito", "transferir o exercício de uma competência"], ["ciencia.tecnologia", "passar uma operação a outro componente ou agente"]],
+    "executar": [["geral", "realizar"], ["arte", "interpretar uma peça"], ["ciencia.direito", "cobrar em juízo uma obrigação"], ["ciencia.tecnologia", "rodar um programa"]],
+    "interpretar": [["geral", "atribuir sentido"], ["arte", "representar um papel ou executar uma peça"], ["ciencia.direito", "fixar o alcance de uma norma"], ["ciencia.tecnologia", "ler e executar código instrução a instrução"]],
+    "julgar": [["geral", "formar opinião"], ["ciencia.direito", "decidir um processo"], ["filosofia", "ligar um conceito a outro em uma proposição"]],
+    "liquidar": [["geral", "acabar com"], ["ciencia.economia", "pagar uma obrigação; vender um ativo"], ["ciencia.direito", "apurar o valor de uma condenação"]],
+    "notificar": [["geral", "avisar"], ["ciencia.direito", "dar ciência formal de um ato"], ["ciencia.saude", "comunicar um caso à vigilância"], ["ciencia.tecnologia", "enviar um aviso automático"]],
+    "operar": [["geral", "fazer funcionar"], ["ciencia.saude", "fazer cirurgia"], ["ciencia.economia", "negociar ativos"], ["ciencia.direito", "tratar dados em nome do controlador"]],
+    "processar": [["geral", "submeter a um processo"], ["ciencia.direito", "mover ação contra alguém"], ["ciencia.tecnologia", "transformar dados por computador"]],
+    "regular": [["geral", "ajustar"], ["ciencia.direito", "estabelecer normas para uma atividade"], ["ciencia.saude", "manter uma função do corpo em equilíbrio"]],
+    "representar": [["geral", "ser imagem ou símbolo de"], ["arte", "interpretar um papel"], ["ciencia.direito", "agir em nome de alguém, com poderes para isso"], ["filosofia", "tornar presente à consciência"]],
+    "responder": [["geral", "dar resposta (a alguém)"], ["ciencia.direito", "ser responsável (por algo)"], ["ciencia.saude", "reagir a um tratamento"]],
+    "revelar": [["geral", "tornar conhecido"], ["arte", "tornar visível a imagem de um filme fotográfico"], ["tradicao_espiritual", "manifestar uma verdade divina"]],
+    "suspender": [["geral", "pendurar; interromper"], ["ciencia.direito", "interromper temporariamente efeito, prazo ou contrato"]],
+    "tratar": [["geral", "lidar com; falar de"], ["ciencia.saude", "cuidar de paciente ou doença"], ["ciencia.direito", "realizar operação com dado pessoal; dispor sobre um tema"], ["ciencia.tecnologia", "preparar e transformar dados"]],
+    "validar": [["geral", "confirmar"], ["ciencia.direito", "tornar juridicamente eficaz"], ["ciencia.tecnologia", "conferir se um dado segue a regra"]]
+  },
+  "regencia": {
+    "aderir": {"exige": "a", "nota": "\"aderir\" pede a preposição \"a\""},
+    "consistir": {"exige": "em", "evita": ["de"], "nota": "\"consistir\" pede a preposição \"em\""},
+    "depender": {"exige": "de", "nota": "\"depender\" pede a preposição \"de\""},
+    "desobedecer": {"exige": "a", "nota": "na norma-padrão, desobedece-se a alguém ou a algo"},
+    "gostar": {"exige": "de", "nota": "\"gostar\" pede a preposição \"de\""},
+    "implicar": {"evita": ["em"], "nota": "no sentido de acarretar, a norma-padrão usa \"implicar\" sem preposição"},
+    "obedecer": {"exige": "a", "nota": "na norma-padrão, obedece-se a alguém ou a algo"},
+    "proceder": {"exige": "a", "nota": "no sentido de realizar, procede-se a algo"},
+    "chegar": {"evita": ["em"], "nota": "na norma-padrão, chega-se a um lugar"},
+    "assistir": {"exige": "a", "so_com": ["aula", "apresentação", "audiência", "espetáculo", "filme", "jogo", "palestra", "partida", "peça", "programa", "reunião", "sessão", "série", "show", "vídeo"], "nota": "no sentido de ver, a norma-padrão usa \"assistir a\""}
+  }
+}

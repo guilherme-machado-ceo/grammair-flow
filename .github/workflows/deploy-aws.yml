@@ -22,6 +22,20 @@ env:
   LAMBDA_ROLE_NAME: grammair-flow-lambda
 
 jobs:
+  interface:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
   build-test:
     runs-on: ubuntu-24.04
     steps:
@@ -46,25 +60,25 @@ jobs:
           done
           curl -sf http://localhost:8000/health
           curl -sf http://localhost:8000/ | grep -qi '<html'
-          curl -sf -X POST http://localhost:8000/analyze \
-            -H 'Content-Type: application/json' \
-            -d '{"text":"O gato subiu no telhado. Depois ele dormiu ao sol da tarde."}' > out.json
+          docker run --rm --user root -v "$PWD/backend/tests:/app/tests" grammair-flow:test \
+            sh -c "pip install -q pytest httpx && python -m pytest -q -p no:cacheprovider tests"
+          for rota in analisar estatistica; do
+            curl -sf -X POST "http://localhost:8000/api/$rota" -H 'Content-Type: application/json' \
+              -d '{"texto":"O operador trata os dados. Os dados são tratados pelo operador."}' > "$rota.json"
+          done
           python3 - <<'EOF'
           import json
-          d = json.load(open("out.json"))
-          assert "error" not in d, d.get("error")
-          assert d["tokens"], "sem tokens"
-          r = d["r_analysis"]
-          print(json.dumps(r, ensure_ascii=False)[:600])
-          assert "flesch_readability_r" in r["readability_r"], r["readability_r"]
-          print("OK: spaCy, textstat e R funcionando")
+          a, e = json.load(open("analisar.json")), json.load(open("estatistica.json"))
+          assert [v["lema"] for v in a["verbos"]] == ["tratar", "tratar"], a["verbos"]
+          assert e["frequentes"] and "quanteda" in e["r"], e
+          print("OK: verbos e estatística em", e["r"])
           EOF
       - name: Logs em caso de falha
         if: failure()
         run: docker logs gf || true
 
   deploy:
-    needs: build-test
+    needs: [interface, build-test]
     if: github.event_name != 'pull_request' && vars.AWS_ROLE_ARN != ''
     runs-on: ubuntu-24.04
     concurrency: deploy-aws
