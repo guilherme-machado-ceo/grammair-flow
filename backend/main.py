@@ -1,8 +1,11 @@
 """API do GrammAIr Flow. Na imagem de produção, também serve a interface."""
 import logging
 import os
+import re
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
@@ -26,7 +29,24 @@ async def cabecalhos(request: Request, call_next):
     return resposta
 
 
+@app.exception_handler(RequestValidationError)
+async def entrada_invalida(request: Request, erro: RequestValidationError):
+    """Diz o que está errado sem devolver o texto recebido."""
+    return JSONResponse({"detail": [{"loc": e["loc"], "msg": e["msg"], "type": e["type"]} for e in erro.errors()]},
+                        status_code=422)
+
+
+# Caracteres que não se veem e atrapalham a leitura de texto colado de página ou de PDF
+INVISIVEIS = re.compile("[\u200b\u200c\u2060\ufeff\u00ad]")
+ESPACOS = re.compile("[\u00a0\u2007\u202f]")
+CONTROLE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff]")
+
+
 def _com_palavras(texto):
+    """Limpa o que não se vê e exige ao menos uma letra. Roda antes da conferência de tipo e de tamanho."""
+    if not isinstance(texto, str):
+        return texto
+    texto = CONTROLE.sub(" ", ESPACOS.sub(" ", INVISIVEIS.sub("", texto)))
     if not any(c.isalpha() for c in texto):
         raise ValueError("o texto precisa ter palavras")
     return texto
@@ -36,7 +56,7 @@ class Texto(BaseModel):
     texto: str = Field(max_length=MAXIMO)
     clave: str = "geral"
 
-    _conteudo = field_validator("texto")(_com_palavras)
+    _conteudo = field_validator("texto", mode="before")(_com_palavras)
 
     @field_validator("clave")
     @classmethod
@@ -50,7 +70,7 @@ class Par(BaseModel):
     a: str = Field(max_length=MAXIMO)
     b: str = Field(max_length=MAXIMO)
 
-    _conteudo = field_validator("a", "b")(_com_palavras)
+    _conteudo = field_validator("a", "b", mode="before")(_com_palavras)
 
 
 @app.get("/health")
@@ -77,8 +97,9 @@ def analisar(req: Texto):
 def _r(operacao, **dados):
     try:
         return estatistica.rodar(operacao, **dados)
-    except estatistica.ErroR:
-        logger.exception("falha no R")
+    except estatistica.ErroR as erro:
+        # Só o motivo, sem a saída do R, que pode repetir palavras do texto
+        logger.error("falha no R em %s: %s", operacao, erro)
         raise HTTPException(503, "A estatística em R não respondeu. Tente de novo em instantes.")
 
 

@@ -19,7 +19,9 @@ perfil <- function(e) {
   riqueza <- as.list(textstat_lexdiv(toks, measure = medidas, MATTR_window = janela,
                                      remove_punct = FALSE)[1, medidas, drop = FALSE])
 
-  freq <- head(textstat_frequency(dfm(as.tokens(list(t = lemas)))), 12)
+  # Texto só com pronomes e palavras gramaticais não tem lema de conteúdo
+  freq <- if (length(lemas) > 0) head(textstat_frequency(dfm(as.tokens(list(t = lemas)))), 12)
+          else data.frame(feature = character(), frequency = numeric())
 
   # Colocações: pares de lemas que andam juntos mais do que o acaso explicaria
   col <- tryCatch(
@@ -35,7 +37,7 @@ perfil <- function(e) {
   list(
     riqueza = lapply(riqueza, function(x) round(x, 3)),
     janela = janela,
-    frequentes = data.frame(termo = freq$feature, n = freq$frequency),
+    frequentes = if (nrow(freq) > 0) data.frame(termo = freq$feature, n = freq$frequency) else list(),
     colocacoes = if (nrow(col) > 0)
       data.frame(par = col$collocation, n = col$count, z = round(col$z, 2)) else list(),
     frases = list(
