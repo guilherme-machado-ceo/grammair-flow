@@ -1,0 +1,121 @@
+a	b	rotulo
+coletar dados	recolher dados	igual
+coletar dados	captar dados	igual
+coletar informações	reunir informações	igual
+armazenar dados	guardar dados	igual
+armazenar dados	conservar dados	igual
+armazenar arquivos	salvar arquivos	igual
+eliminar dados	apagar dados	igual
+eliminar dados	excluir dados	igual
+deletar a conta	excluir a conta	igual
+apagar o registro	remover o registro	igual
+utilizar cookies	usar cookies	igual
+empregar medidas de segurança	adotar medidas de segurança	igual
+comunicar o incidente ao titular	informar o incidente ao titular	igual
+comunicar o incidente	notificar o incidente	igual
+avisar o cliente	informar o cliente	igual
+solicitar a exclusão	pedir a exclusão	igual
+requerer a cópia	solicitar a cópia	igual
+corrigir os dados	retificar os dados	igual
+alterar o contrato	modificar o contrato	igual
+atualizar os termos	revisar os termos	igual
+encerrar a conta	fechar a conta	igual
+encerrar o contrato	terminar o contrato	igual
+rescindir o contrato	romper o contrato	igual
+cancelar o pedido	desfazer o pedido	igual
+celebrar o contrato	firmar o contrato	igual
+firmar o acordo	assinar o acordo	igual
+cumprir a lei	obedecer à lei	igual
+respeitar a norma	observar a norma	igual
+descumprir a lei	violar a lei	igual
+infringir a norma	transgredir a norma	igual
+garantir a segurança	assegurar a segurança	igual
+proteger os dados	resguardar os dados	igual
+permitir o acesso	autorizar o acesso	igual
+conceder a licença	outorgar a licença	igual
+proibir o uso	vedar o uso	igual
+impedir o acesso	bloquear o acesso	igual
+fiscalizar o serviço	inspecionar o serviço	igual
+analisar o pedido	examinar o pedido	igual
+avaliar o risco	analisar o risco	igual
+pagar a dívida	quitar a dívida	igual
+cobrar a taxa	exigir a taxa	igual
+contratar o funcionário	admitir o funcionário	igual
+demitir o funcionário	dispensar o funcionário	igual
+fornecer informações	prestar informações	igual
+entregar o produto	fornecer o produto	igual
+enviar o documento	mandar o documento	igual
+receber o pagamento	obter o pagamento	igual
+criar uma conta	abrir uma conta	igual
+iniciar o processo	começar o processo	igual
+concluir o tratamento	finalizar o tratamento	igual
+tratar o paciente	cuidar do paciente	igual
+examinar o paciente	avaliar o paciente	igual
+reparar o dano	ressarcir o dano	igual
+indenizar a vítima	compensar a vítima	igual
+compartilhar dados	transferir dados	parcial
+compartilhar dados	divulgar dados	parcial
+compartilhar dados	vender dados	parcial
+coletar dados	tratar dados	parcial
+armazenar dados	tratar dados	parcial
+acessar dados	consultar dados	parcial
+anonimizar dados	eliminar dados	parcial
+criptografar dados	proteger dados	parcial
+monitorar o usuário	identificar o usuário	parcial
+bloquear a conta	encerrar a conta	parcial
+informar o titular	consultar o titular	parcial
+recomendar a medida	exigir a medida	parcial
+regular o setor	fiscalizar o setor	parcial
+revisar a decisão	anular a decisão	parcial
+atualizar os termos	substituir os termos	parcial
+contratar o serviço	utilizar o serviço	parcial
+emprestar o livro	entregar o livro	parcial
+examinar o paciente	tratar o paciente	parcial
+investigar o fato	comprovar o fato	parcial
+pagar a dívida	negociar a dívida	parcial
+suspender o prazo	interromper o prazo	distinto
+citar o réu	intimar o réu	distinto
+citar o réu	notificar o réu	distinto
+tratar o paciente	tratar os dados	distinto
+revogar a lei	anular a lei	distinto
+revogar o ato	anular o ato	distinto
+prescrever o direito	decair do direito	distinto
+absolver o réu	condenar o réu	distinto
+acusar o réu	defender o réu	distinto
+deferir o pedido	indeferir o pedido	distinto
+coletar dados	eliminar dados	distinto
+coletar dados	compartilhar dados	distinto
+armazenar dados	apagar dados	distinto
+permitir o acesso	proibir o acesso	distinto
+autorizar o uso	vedar o uso	distinto
+conceder a licença	cassar a licença	distinto
+cumprir a lei	descumprir a lei	distinto
+respeitar a norma	violar a norma	distinto
+celebrar o contrato	rescindir o contrato	distinto
+contratar o funcionário	demitir o funcionário	distinto
+abrir a conta	encerrar a conta	distinto
+pagar a dívida	cobrar a dívida	distinto
+comprar o imóvel	vender o imóvel	distinto
+comprar o imóvel	alugar o imóvel	distinto
+emprestar dinheiro	tomar dinheiro emprestado	distinto
+enviar o documento	receber o documento	distinto
+fornecer informações	solicitar informações	distinto
+perguntar ao cliente	responder ao cliente	distinto
+aceitar os termos	recusar os termos	distinto
+ativar os cookies	desativar os cookies	distinto
+bloquear o acesso	liberar o acesso	distinto
+divulgar a informação	ocultar a informação	distinto
+aumentar o prazo	reduzir o prazo	distinto
+iniciar o processo	encerrar o processo	distinto
+aprovar o projeto	rejeitar o projeto	distinto
+proteger os dados	expor os dados	distinto
+criptografar os dados	descriptografar os dados	distinto
+operar o paciente	operar a máquina	distinto
+executar o programa	executar a dívida	distinto
+representar o cliente	representar o personagem	distinto
+processar os dados	processar a empresa	distinto
+assistir ao filme	assistir o paciente	distinto
+liquidar a dívida	contrair a dívida	distinto
+confirmar o pedido	cancelar o pedido	distinto
+incluir o nome	excluir o nome	distinto
+garantir o direito	negar o direito	distinto
