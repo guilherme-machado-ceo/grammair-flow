@@ -75,8 +75,21 @@ def _comparacao_do_que(token):
                for a in token.subtree)
 
 
+# "Chegou no Natal" é data; "chegou em Natal" é a cidade. O artigo separa os dois.
+DATAS = set("natal páscoa carnaval réveillon ano-novo janeiro fevereiro março abril maio junho julho agosto "
+            "setembro outubro novembro dezembro segunda terça quarta quinta sexta sábado domingo".split())
+
+
+def _e_data(o):
+    if o.text.lower() not in DATAS:
+        return False
+    return o.text.lower() != "natal" or any(f.dep_ == "case" and f.text.lower() == "no" for f in o.children)
+
+
 def _fora_da_regra(regra, v, t, o):
     """A regra vale para uma acepção. Aqui saem os complementos de outras acepções."""
+    if _e_data(o):
+        return True
     if regra.get("so_com") and o.lemma_.lower() not in regra["so_com"]:
         if not (regra.get("nome_proprio") and o.pos_ == "PROPN"):
             return True

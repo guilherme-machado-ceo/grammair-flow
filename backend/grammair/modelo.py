@@ -3,7 +3,7 @@
 "Coleta", "consulta" e "processa" são lidos pelo modelo como substantivo ou
 adjetivo mesmo em "a empresa coleta dados". Quando o contexto indica verbo, a
 análise é feita com um verbo inequívoco no lugar, e o texto original é devolvido.
-O mesmo vale para "assiste ao réu o direito", lido como "cabe ao réu o direito".
+O mesmo vale para "assiste ao réu o direito", lido como "compete ao réu o direito".
 """
 from __future__ import annotations
 
@@ -27,19 +27,27 @@ ANTES_DE_NOME = set("o a os as um uma uns umas de do da dos das em no na nos nas
 DEPOIS_DE_NOME = set("de do da dos das . , ; : ) é foi será".split())
 
 
-CABIMENTO = {"assiste": "cabe", "assistem": "cabem"}
+CABIMENTO = {"assiste": "compete", "assistem": "competem"}
 
 
-def _cabe_direito(t):
-    """Há "o direito" ou "razão" perto do verbo, na mesma frase."""
-    fim = next((k for k in range(t.i, len(t.doc)) if t.doc[k].text in ".;!?"), len(t.doc))
-    for k in range(t.i + 1, min(fim, t.i + 12)):
-        antes = t.doc[k - 1].text.lower()
-        if t.doc[k].text.lower() in ("direito", "direitos") and antes in ("o", "os", "esse", "tal", "igual"):
-            return True
-        if t.doc[k].text.lower() == "razão":
-            return True
-    return False
+CABIVEIS = {"direito", "razão"}
+
+
+def _termo_cabivel(doc, i):
+    """Confere, na leitura com "compete", se a sintaxe é mesmo a do cabimento.
+
+    "O direito" ou "razão" precisa ser termo direto do verbo, sem preposição. Precisa
+    haver alguém a quem ele cabe, e nenhum outro sujeito. "Assiste ao filme sobre o
+    direito" falha na primeira condição; "o advogado assiste o réu", nas demais.
+    Devolve a posição do termo, ou None.
+    """
+    def preposicao(t):
+        return next((f.lemma_.lower().split()[0] for f in t.children if f.dep_ == "case"), None)
+    termos = [f for f in doc[i].children if f.dep_ in ("nsubj", "obj", "obl", "iobj")]
+    cabiveis = [f for f in termos if f.lemma_.lower() in CABIVEIS and preposicao(f) is None]
+    a_quem = [f for f in termos if f.text.lower() in ("lhe", "lhes") or preposicao(f) == "a"]
+    outro_sujeito = [f for f in termos if f.dep_ == "nsubj" and f not in cabiveis + a_quem]
+    return cabiveis[0].i if len(cabiveis) == 1 and a_quem and not outro_sujeito else None
 
 
 class Leitor:
@@ -55,20 +63,37 @@ class Leitor:
                     and (antes.is_alpha and antes.text.lower() not in ANTES_DE_NOME
                          or antes.text == "e" and t.i - 2 in achados)):
                 achados[t.i] = (HOMOGRAFOS[forma], SUBSTITUTO)
-        for t in doc:
-            forma = t.text.lower()
-            if forma in CABIMENTO and _cabe_direito(t):
-                achados[t.i] = ("assistir", CABIMENTO[forma].capitalize() if t.is_title else CABIMENTO[forma])
         return achados
 
-    def __call__(self, texto):
-        cru = self.nlp.make_doc(texto)
-        trocas = self._verbos(cru)
+    @staticmethod
+    def _cabimentos(doc):
+        """Candidatos a cabimento. A sintaxe decide depois, em _e_cabimento."""
+        if not any(t.text.lower() in CABIVEIS | {"direitos"} for t in doc):
+            return {}
+        return {t.i: ("assistir", CABIMENTO[t.text.lower()].capitalize() if t.is_title else CABIMENTO[t.text.lower()])
+                for t in doc if t.text.lower() in CABIMENTO}
+
+    def _ler(self, cru, trocas):
+        """Lê com os substitutos e devolve o texto original com essa análise."""
         if not trocas:
-            return self.nlp(cru)
+            return self.nlp(cru.copy())
         espacos = [bool(t.whitespace_) for t in cru]
         lido = self.nlp(Doc(self.nlp.vocab, [trocas[t.i][1] if t.i in trocas else t.text for t in cru], espacos))
         return Doc(self.nlp.vocab, [t.text for t in cru], espacos,
                    pos=[t.pos_ for t in lido], morphs=[str(t.morph) for t in lido],
                    lemmas=[trocas[t.i][0] if t.i in trocas else t.lemma_ for t in lido],
                    heads=[t.head.i for t in lido], deps=[t.dep_ for t in lido])
+
+    def __call__(self, texto):
+        cru = self.nlp.make_doc(texto)
+        trocas, cabimentos = self._verbos(cru), self._cabimentos(cru)
+        if cabimentos:
+            lido = self._ler(cru, {**trocas, **cabimentos})
+            termos = {i: _termo_cabivel(lido, i) for i in cabimentos}
+            trocas.update({i: c for i, c in cabimentos.items() if termos[i] is not None})
+            doc = self._ler(cru, trocas)
+            for i, k in termos.items():
+                if k is not None and doc[k].head.i == i:
+                    doc[k].dep_ = "nsubj"  # o que cabe é o sujeito
+            return doc
+        return self._ler(cru, trocas)

@@ -138,6 +138,11 @@ os direitos já concedidos permanecem. O texto está em LICENSE-MIT. Isso inclui
 o material de desenvolvimento da versão 2.0.0 publicado antes da entrada desta
 licença. Esta licença não revoga nem reduz esses direitos.
 
+Para referência histórica, as últimas publicações sob a licença MIT são o commit
+e139d4c9de6f8fcf3bdf7537e11b24a5f05d28db, na ramificação principal, e o commit
+8dfa66b83e336e588051adcdd70be1168d1496dc, na ramificação de desenvolvimento da
+versão 2.0.0.
+
 O material publicado pela primeira vez sob esta licença não é oferecido sob a
 licença anterior.
 

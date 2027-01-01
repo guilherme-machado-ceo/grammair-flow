@@ -69,7 +69,12 @@ def sentido(texto, lema, clave="geral"):
 def test_participantes_valem_mais_que_a_clave(clave):
     s = sentido("O médico trata o paciente.", "tratar", clave)
     assert s["base"] == "participantes" and s["escolhido"]["id"] == "tratar-3"
-    assert s["sinais"] == ["O médico", "o paciente"]
+    assert s["escolhido"]["sinais"] == ["O médico", "o paciente"] and s["sustentadas"] == []
+
+
+def test_lema_inventado_pelo_modelo_e_corrigido():
+    for texto in ("O estudante assiste à palestra.", "O estudante assistia à palestra sobre o tema."):
+        assert verbo(analisar(texto), "assistir")
 
 
 def test_clave_sugere_quando_a_frase_nao_decide():
@@ -82,7 +87,7 @@ def test_clave_sugere_quando_a_frase_nao_decide():
 def test_clave_desempata_acepcoes_compativeis():
     frase = "A empresa trata os dados."
     juridico = sentido(frase, "tratar", "ciencia.direito")
-    assert juridico["base"] == "clave" and juridico["escolhido"]["clave"] == "ciencia.direito"
+    assert juridico["base"] == "desempate" and juridico["escolhido"]["clave"] == "ciencia.direito"
     assert sentido(frase, "tratar", "ciencia.tecnologia")["escolhido"]["clave"] == "ciencia.tecnologia"
     sem_campo = sentido(frase, "tratar", "arte")
     assert sem_campo["base"] == "ambiguo" and len(sem_campo["possiveis"]) == 2
@@ -95,6 +100,32 @@ def test_duas_acepcoes_na_mesma_clave():
     assert cabimento["escolhido"]["id"] == "assistir-4"
     invertida = sentido("Ao réu assiste o direito de defesa.", "assistir", "ciencia.direito")
     assert invertida["escolhido"]["id"] == "assistir-4"
+
+
+def test_desempate_preserva_as_acepcoes_sustentadas():
+    s = sentido("A empresa trata os dados.", "tratar", "ciencia.direito")
+    assert [a["id"] for a in s["sustentadas"]] == ["tratar-6"]
+    assert s["sustentadas"][0]["sinais"] == s["escolhido"]["sinais"] == ["os dados"]
+    assert all(a["sinais"] == [] for a in s["outros"])
+    # A clave troca a preferência, mas não o conjunto que a frase sustenta
+    t = sentido("A empresa trata os dados.", "tratar", "ciencia.tecnologia")
+    assert {s["escolhido"]["id"], "tratar-6"} == {t["escolhido"]["id"], t["sustentadas"][0]["id"]}
+
+
+@pytest.mark.parametrize("texto,acepcao", [
+    ("O aluno assiste ao filme sobre o direito penal.", "assistir-1"),
+    ("O estudante assiste à palestra sobre a razão humana.", "assistir-1"),
+    ("O advogado assiste o réu que reivindica o direito à defesa.", "assistir-3"),
+    ("O aluno de direito assiste à aula.", "assistir-1"),
+    ("O médico assiste o paciente, e o direito garante isso.", "assistir-2"),
+    ("Assiste ao réu o direito de defesa.", "assistir-4"),
+    ("Assiste razão ao autor.", "assistir-4"),
+    ("Não lhe assiste razão.", "assistir-4"),
+])
+@pytest.mark.parametrize("clave", ["geral", "ciencia.direito"])
+def test_cabimento_exige_sintaxe(texto, acepcao, clave):
+    s = sentido(texto, "assistir", clave)
+    assert s["escolhido"] and s["escolhido"]["id"] == acepcao and s["base"] == "participantes"
 
 
 def test_ambiguidade_declarada():
@@ -116,6 +147,7 @@ REGENCIA_A_CONFERIR = [
     "O cliente aderiu o contrato.", "O plano consiste de três fases.", "O filho desobedeceu o pai.",
     "O motorista obedece o regulamento.", "O tutor assistiu o filme.", "A mudança implica em custos.",
     "O juiz procedeu o julgamento.", "A empresa chegou na cidade.",
+    "O navio chegou em Natal.",
 ]
 REGENCIA_CORRETA = [
     "O cliente aderiu ao contrato.", "O plano consiste em três fases.", "O resultado depende do juiz.",
@@ -123,7 +155,7 @@ REGENCIA_CORRETA = [
     "O médico assiste o paciente.", "A mudança implica custos.", "O professor implica com o aluno.",
     "O depoimento implicou o deputado em fraude.", "O juiz procedeu à análise.",
     "O documento procede de Brasília.", "A empresa chegou em dezembro.", "A empresa chegou em 2026.",
-    "A empresa chegou à cidade.",
+    "A empresa chegou à cidade.", "O primo chegou no Natal.", "O pedido chegou em Dezembro.",
 ]
 
 

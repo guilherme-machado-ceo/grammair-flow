@@ -73,13 +73,32 @@ def chave(token):
     return _identificador(p.text if p.pos_ == "PROPN" else p.lemma_ for p in _partes_do_nome(token))
 
 
+TERMINACOES = {
+    "ar": set("o a amos am ei ou aram ava avam ará arão aria ariam e em asse assem ando ado ada ados adas".split()),
+    "er": set("o e emos em i eu eram ia iam erá erão eria eriam a am esse essem endo ido ida idos idas".split()),
+    "ir": set("o e imos em i iu iram ia iam irá irão iria iriam a am isse issem indo ido ida idos idas".split()),
+}
+CONHECIDOS = set(REGENCIA["verbos"]) | set(SENTIDOS["verbos"]) | set(SENTIDOS["regencia"])
+
+
+def _pela_terminacao(forma):
+    """Infinitivo conhecido cuja conjugação regular produz a forma, se houver um só."""
+    achados = {forma[:k] + fim for k in range(2, len(forma)) for fim, t in TERMINACOES.items()
+               if forma[k:] in t and forma[:k] + fim in CONHECIDOS}
+    return achados.pop() if len(achados) == 1 else None
+
+
 def lema(token):
-    """Lema em minúsculas, com correção de infinitivos que o modelo erra ("excluír", "coletamos")."""
+    """Lema em minúsculas. Corrige infinitivos que o modelo inventa ("assister", "excluír")."""
     l = token.lemma_.lower()
-    if token.pos_ == "VERB":
-        for fim, infinitivo in (("amos", "ar"), ("emos", "er"), ("imos", "ir"), ("ír", "ir")):
-            if l.endswith(fim):
-                return l[:-len(fim)] + infinitivo
+    if token.pos_ != "VERB" or l in CONHECIDOS:
+        return l
+    regular = _pela_terminacao(token.text.lower())
+    if regular:
+        return regular
+    for fim, infinitivo in (("amos", "ar"), ("emos", "er"), ("imos", "ir"), ("ír", "ir")):
+        if l.endswith(fim):
+            return l[:-len(fim)] + infinitivo
     return l
 
 
@@ -217,35 +236,40 @@ def _linhagem(clave):
 def sentidos(verbo, clave, participantes=(), preposicoes=()):
     """Acepção do verbo: primeiro o que a frase mostra, depois o que a clave sugere.
 
-    base: "participantes" (a frase aponta a acepção), "clave" (só o campo escolhido a
-    sugere), "geral" (nem a frase nem a clave) ou "ambiguo" (mais de uma cabe).
+    base:
+      "participantes"  a frase aponta uma única acepção;
+      "desempate"      a frase sustenta mais de uma, e a clave prefere esta;
+      "clave"          a frase não decide, e só o campo escolhido a sugere;
+      "geral"          nem a frase nem a clave decidem;
+      "ambiguo"        mais de uma cabe, e nada as separa.
+    A clave dá preferência, sem eliminar evidência: "sustentadas" traz as demais
+    acepções que a frase apoia com a mesma força. "outros" traz o resto.
     """
     lista = SENTIDOS["verbos"].get(verbo, [])
-    linha = _linhagem(clave)
     sinais = {a["id"]: _sinais(a, participantes, preposicoes) for a in lista}
     mais = max((len(s) for s in sinais.values()), default=0)
-    if mais:
-        base, cabem = "participantes", [a for a in lista if len(sinais[a["id"]]) == mais]
-    else:
-        base, cabem = "clave", lista
-    campo = next((c for c in linha if any(a["clave"] == c for a in cabem)), None)
+    apoiadas = [a for a in lista if mais and len(sinais[a["id"]]) == mais]
+    cabem = apoiadas or lista
+    campo = next((c for c in _linhagem(clave) if any(a["clave"] == c for a in cabem)), None)
     if campo is not None:
-        desempate = mais and len(cabem) > 1
         cabem = [a for a in cabem if a["clave"] == campo]
-        if desempate:
-            base = "clave"  # a frase permite mais de uma; quem decide é a clave
-        if campo == "geral" and not mais:
-            base = "geral"
     escolhida = cabem[0] if len(cabem) == 1 else None
-    if escolhida is None:
-        base = "ambiguo" if lista else None
+    if not lista:
+        base = None
+    elif escolhida is None:
+        base = "ambiguo"
+    elif apoiadas:
+        base = "participantes" if len(apoiadas) == 1 else "desempate"
+    else:
+        base = "geral" if campo == "geral" else "clave"
 
     def publica(a):
-        return {"id": a["id"], "clave": a["clave"], "sentido": a["sentido"]}
+        return {"id": a["id"], "clave": a["clave"], "sentido": a["sentido"], "sinais": sinais[a["id"]]}
+    sustentadas = [a for a in apoiadas if a not in cabem]
     return {"base": base, "escolhido": publica(escolhida) if escolhida else None,
-            "sinais": sinais[escolhida["id"]] if escolhida else [],
             "possiveis": [publica(a) for a in cabem] if lista and not escolhida else [],
-            "outros": [publica(a) for a in lista if a not in cabem]}
+            "sustentadas": [publica(a) for a in sustentadas],
+            "outros": [publica(a) for a in lista if a not in cabem and a not in sustentadas]}
 
 
 def uso_observado(lema):

@@ -7,6 +7,7 @@ export function ComoFunciona() {
       <h2>Verbos e casos, da GuruDev</h2>
       <p>A GuruDev é a linguagem de programação em português criada pela Hubstry. Ela usa casos gramaticais para dizer o papel de cada termo, como fazia o latim. O GrammAIr Flow aplica a mesma ideia a textos: cada verbo vira uma relação, e cada participante recebe um caso.</p>
       <p>O sentido do verbo vem primeiro dos participantes. Em "o médico trata o paciente", o verbo é cuidar, mesmo dentro de uma sentença judicial. Quando a frase não decide, entra a clave, o campo do saber em que o texto se situa. Ela afunila do geral ao particular e aparece como sugestão. Se mais de um sentido ainda couber, o GrammAIr Flow mostra todos.</p>
+      <p>O método é heurístico: reconhece participantes por listas de palavras, abertas e ampliáveis.</p>
       <p>A clave e a categoria de Aristóteles formam a posição do verbo na GuruMatrix, a tabela de classificação da GuruDev. Um verbo na voz ativa é ação. Na voz passiva, é paixão, no sentido de sofrer a ação.</p>
       <p>O uso de cada verbo foi extraído de 17.104 ocorrências em textos de jornal, que somam 1.565 verbos.</p>
 

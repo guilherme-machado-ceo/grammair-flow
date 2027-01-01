@@ -51,9 +51,15 @@ Os testes de estatística exigem R com `jsonlite`, `quanteda` e `quanteda.textst
 
 Cada merge na `main` testa, constrói a imagem e atualiza a função no AWS Lambda, pelo workflow `deploy-aws.yml`.
 
+## Limites conhecidos
+
+- **Sentido do verbo.** O método é heurístico: reconhece participantes por listas de lemas, sem compreensão semântica plena.
+- **Publicação.** O workflow testa uma imagem e reconstrói outra ao publicar. A evolução prevista é promover a mesma imagem, identificada por *digest*, a impressão digital do arquivo.
+- **Licença do PANVIEIRA.** O texto copiado será atualizado quando o repositório de origem harmonizar as cláusulas de uso comercial.
+
 ## Licença
 
-A partir da versão 2.0.0, vale a [Licença GrammAIr Flow 1.0](LICENSE). O código é público. Estudo, ensino, pesquisa acadêmica e projeto pessoal sem fim comercial são livres. O uso comercial depende de contrato: guilhermemachado.ceo@hubstry.dev.
+A partir da versão 2.0.0, vale a [Licença GrammAIr Flow 1.0](LICENSE). O código é aberto à consulta (*source-available*), sem ser de código aberto (*open source*). Estudo, ensino, pesquisa acadêmica e projeto pessoal sem fim comercial são livres. O uso comercial depende de contrato: guilhermemachado.ceo@hubstry.dev.
 
 O material publicado antes dessa licença segue sob a [MIT](LICENSE-MIT). Algumas partes têm termos próprios, listados em [NOTICE.md](NOTICE.md).
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { analisar, CASOS, estatistica, lerBase, mensagem, numero, type Analise as Resultado, type Base, type Bloco, type Caso, type Estatistica, type Verbo } from './api'
+import { analisar, CASOS, estatistica, lerBase, mensagem, numero, type Acepcao, type Analise as Resultado, type Base, type Bloco, type Caso, type Estatistica, type Verbo } from './api'
 import { Glosa } from './Glosa'
 
 const EXEMPLOS: Record<string, { clave: string; texto: string }> = {
@@ -21,19 +21,34 @@ const ABERTURA: Bloco[] = [
   { tipo: null, caso: null, verbo: null, verbos: [], texto: '.' },
 ]
 
-const BASES = {
-  participantes: 'Sentido indicado por', clave: 'Sentido sugerido pela clave', geral: 'Sentido geral',
-  ambiguo: 'Mais de um sentido possível',
+function rotuloDoSentido({ base, escolhido }: Verbo['sentidos']) {
+  const sinais = escolhido?.sinais.join(' e ')
+  switch (base) {
+    case 'participantes': return `Sentido indicado por ${sinais}`
+    case 'desempate': return `${sinais} permite mais de um sentido; a clave prefere este`
+    case 'clave': return 'Sentido sugerido pela clave'
+    case 'geral': return 'Sentido geral'
+    default: return 'Mais de um sentido possível'
+  }
+}
+
+function Acepcoes({ lista, claves }: { lista: Acepcao[]; claves: Record<string, string> }) {
+  return <ul>{lista.map(a => <li key={a.id}>{claves[a.clave]}: {a.sentido}</li>)}</ul>
 }
 
 function Sentido({ v, claves }: { v: Verbo; claves: Record<string, string> }) {
   const s = v.sentidos
   if (!s.base) return null
+  const rotulo = rotuloDoSentido(s)
   return (
     <div>
-      <p className="nota"><b>{BASES[s.base]}{s.base === 'participantes' ? ` ${s.sinais.join(' e ')}` : ''}</b></p>
+      <p className="nota"><b>{rotulo[0].toUpperCase() + rotulo.slice(1)}</b></p>
       {s.escolhido && <p>{claves[s.escolhido.clave]}: {s.escolhido.sentido}.</p>}
-      {s.possiveis.length > 0 && <ul>{s.possiveis.map(a => <li key={a.id}>{claves[a.clave]}: {a.sentido}</li>)}</ul>}
+      {s.possiveis.length > 0 && <Acepcoes lista={s.possiveis} claves={claves} />}
+      {s.sustentadas.length > 0 && <>
+        <p className="nota"><b>A frase também sustenta</b></p>
+        <Acepcoes lista={s.sustentadas} claves={claves} />
+      </>}
     </div>
   )
 }
@@ -55,8 +70,8 @@ function FichaVerbo({ v, claves }: { v: Verbo; claves: Record<string, string> })
           {u.preposicoes.length > 0 && <>; com {u.preposicoes.map(p => `"${p.prep}"`).join(', ')}</>}.</p>
       )}
       {v.sentidos.outros.length > 0 && (
-        <details><summary>Outros sentidos</summary>
-          <ul>{v.sentidos.outros.map(s => <li key={s.id}><b>{claves[s.clave]}:</b> {s.sentido}</li>)}</ul>
+        <details><summary>Outros sentidos do dicionário</summary>
+          <Acepcoes lista={v.sentidos.outros} claves={claves} />
         </details>
       )}
     </article>
